@@ -39,3 +39,5 @@
 .inspector70 .i70-slice input[type=range] { appearance:none; -webkit-appearance:none; background:#2f2f2f; height:24px; border:0; border-radius:6px; margin:0; padding:0; }
 .inspector70 .i70-slice input[type=range]::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:16px; height:24px; border:0; border-radius:6px; background:#555; cursor:ew-resize; }
 .inspector70 .i70-slice input[type=range]::-moz-range-thumb { width:16px; height:24px; border:0; border-radius:6px; background:#555; cursor:ew-resize; }
+
+.i70-error:empty{display:none}.i70-error{grid-column:1/-1;padding:6px;background:#39242a;color:#ffb9ad;white-space:normal;line-height:1.4}

@@ -75,3 +75,8 @@
 
 .t70-zoom-menu button:disabled { opacity: .4; cursor: default; }
 .t70-zoom-menu button:disabled:hover { background: transparent; }
+
+.t70-camera-review { margin-top:16px; padding:12px; border:1px solid #555; border-radius:8px; font-size:13px; line-height:1.45; }
+.t70-camera-review select,.t70-camera-review button { background:#333; color:#eee; border:1px solid #666; border-radius:6px; padding:8px; margin:4px 6px 0 0; max-width:100%; }
+.t70-camera-review select:focus-visible,.t70-camera-review button:focus-visible { outline:2px solid #9177ff; }
+.t70-camera-clear { background:#333; color:#eee; border:1px solid #666; border-radius:6px; padding:8px; margin-top:12px; }

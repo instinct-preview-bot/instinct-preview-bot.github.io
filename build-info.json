@@ -1,6 +1,7 @@
 {
-  "checkpoint": 655,
+  "checkpoint": "829-preview",
   "startupSha256": "2624ce026d4ba0eebc71fbbc2c1d7d15630615146494e1353ad3f889b109d4a3",
   "status": "parity-fidelity-in-progress",
-  "renderApi": "webgl2"
+  "renderApi": "webgl2",
+  "note": "wip829-light + shadow829 + home Spline template cards (preview829 branch)"
 }
