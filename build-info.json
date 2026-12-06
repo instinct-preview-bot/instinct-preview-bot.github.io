@@ -1,7 +1,7 @@
 {
-  "checkpoint": "wip829-light@ef1f4fd",
-  "startupSha256": "2624ce026d4ba0eebc71fbbc2c1d7d15630615146494e1353ad3f889b109d4a3",
+  "checkpoint": "wip829-light@f35aa56",
+  "startupSha256": "3d436585f35bb306a3669c6a02209316075cad76f2f441ed9cd531473be85ab9",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
-  "note": "file-lit room: no injected env for imported scenes without an HDRI, ambient x PI, PI on phong direct, directionals aimed along their own -Y (aim inlined in gl.js)"
+  "note": "ambient ground from the runtime's own hex (0x828282 -> 0.2538 working, was 0.5098 linear = 2.01x)"
 }
