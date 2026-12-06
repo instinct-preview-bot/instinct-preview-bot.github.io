@@ -1,6 +1,6 @@
 {
-  "checkpoint": "832k default base colour white",
-  "startupSha256": "c32243ce3fc26d3730a354d70659cc357046cf8706c2100c1a09deb539c3308d",
+  "checkpoint": "832o no-backdrop",
+  "startupSha256": "0f21e36559e347864921e23a6be2b9a3e0447be0da5ff01d1e6e6a50385a672c",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
