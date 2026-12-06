@@ -1,6 +1,6 @@
 {
-  "checkpoint": "830w texel law",
-  "startupSha256": "0e49bd59d72debe79f8425f180a4e838e008cd61db816ac976217a62581bc973",
+  "checkpoint": "830y stack order + 830z census",
+  "startupSha256": "6be355023e9b21031f80f22e39dd2b6fde622a2789e62e54428230e296bc6098",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
