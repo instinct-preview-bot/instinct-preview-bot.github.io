@@ -1,6 +1,6 @@
 {
-  "checkpoint": "census proven/dispatched 5c21db5",
-  "startupSha256": "52f01eabf0c512f4f1d999daf1e3e73abcddf335fa03656b40cb8a2e9fe56734",
+  "checkpoint": "fresnel fixed + proven aaec6c5",
+  "startupSha256": "ba28133e7e63e4ec939784dadec25065022ee5ca2855cb32f1e65ae4180d73fd",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
