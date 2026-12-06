@@ -1,7 +1,7 @@
 {
-  "checkpoint": "census-in-summary+timeouts wip829-light",
+  "checkpoint": "banner one-line gate 59a507d",
   "startupSha256": "6a808991c4d12e01d7de566361dae7976a6583708c37f91f775eb61918883ddf",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
-  "note": "template fetch/import timeouts 60s"
+  "note": "published after local banner gate"
 }
