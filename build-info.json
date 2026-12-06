@@ -1,7 +1,7 @@
 {
-  "checkpoint": "wip829-light@f35aa56",
-  "startupSha256": "3d436585f35bb306a3669c6a02209316075cad76f2f441ed9cd531473be85ab9",
+  "checkpoint": "wip829-light@704349c",
+  "startupSha256": "6a808991c4d12e01d7de566361dae7976a6583708c37f91f775eb61918883ddf",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
-  "note": "ambient ground from the runtime's own hex (0x828282 -> 0.2538 working, was 0.5098 linear = 2.01x)"
+  "note": "Verre transmission for every schema, phong program-cache key names the injected code, transmission target decoded to display"
 }
