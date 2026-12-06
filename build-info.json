@@ -1,6 +1,6 @@
 {
-  "checkpoint": "fresnel fixed + proven aaec6c5",
-  "startupSha256": "ba28133e7e63e4ec939784dadec25065022ee5ca2855cb32f1e65ae4180d73fd",
+  "checkpoint": "shader audit + triplanar fix 1b3528a",
+  "startupSha256": "0da50e38da37896cf735432df62e2a63c780433bb15957d152d57974cdf32225",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
