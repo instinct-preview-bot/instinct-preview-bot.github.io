@@ -1,7 +1,7 @@
 {
-  "checkpoint": "a567169 wip829-light",
+  "checkpoint": "census+versioned-startup wip829-light",
   "startupSha256": "6a808991c4d12e01d7de566361dae7976a6583708c37f91f775eb61918883ddf",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
-  "note": "material layer census: 116 present, 94 drawn, 3 refused, 19 not modelled"
+  "note": "census 116 present / 94 drawn / 3 refused / 19 not modelled; startup content-hashed 76feefb8ba"
 }
