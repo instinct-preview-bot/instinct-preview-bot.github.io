@@ -1,6 +1,6 @@
 {
-  "checkpoint": "proven 0 82a61f7",
-  "startupSha256": "0da50e38da37896cf735432df62e2a63c780433bb15957d152d57974cdf32225",
+  "checkpoint": "830w texel law",
+  "startupSha256": "0e49bd59d72debe79f8425f180a4e838e008cd61db816ac976217a62581bc973",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
