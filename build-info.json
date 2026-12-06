@@ -1,5 +1,5 @@
 {
-  "checkpoint": "shader audit + triplanar fix 1b3528a",
+  "checkpoint": "proven 0 82a61f7",
   "startupSha256": "0da50e38da37896cf735432df62e2a63c780433bb15957d152d57974cdf32225",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
