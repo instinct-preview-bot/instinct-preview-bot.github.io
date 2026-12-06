@@ -1,6 +1,6 @@
 {
-  "checkpoint": "banner build-hash d0b0330",
-  "startupSha256": "6a808991c4d12e01d7de566361dae7976a6583708c37f91f775eb61918883ddf",
+  "checkpoint": "triplanar 4c7638a",
+  "startupSha256": "ee120819850c13516834a3bbbbd4fe9b72aaf619c40bba8e584e3a3f2cde4630",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
