@@ -1,6 +1,6 @@
 {
-  "checkpoint": "832x post master flag honoured: full-frame Laplacian 29.3 -> 641.5 (ref 783.8), desk 66.9 -> 1712.7 (ref 2100.7)",
-  "startupSha256": "9fed4c50883a81ebebb7b3d14282b455c74231ab4280b15e00d4b26c2e1c5fa5",
+  "checkpoint": "832x counters always printed + no-reader rule audited: 4 no-reader claims, 2 re-checked, 2 wrong",
+  "startupSha256": "eff4035a39c93b7cc8dfe9603302a564292b83ffa22dd6c3ef08f140a0c25704",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
