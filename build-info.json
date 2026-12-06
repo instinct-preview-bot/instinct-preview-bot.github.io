@@ -1,6 +1,6 @@
 {
-  "checkpoint": "robust card + home versioning 7f7322e",
-  "startupSha256": "ee120819850c13516834a3bbbbd4fe9b72aaf619c40bba8e584e3a3f2cde4630",
+  "checkpoint": "fresnel + calpha weights 2de872e",
+  "startupSha256": "a014e31487419d134c23ff2af570b80e8654d89ecc576875b5cad49749ddc492",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
