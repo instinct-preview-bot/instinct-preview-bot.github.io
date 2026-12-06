@@ -1,7 +1,7 @@
-import{a as i}from"./chunk-DX2QSCLL.js";import{c as r}from"./chunk-HUKVC45B.js";import"./chunk-NDZ3Z3TC.js";import"./chunk-WOT6VMZA.js";function c(a,n,o){n.onBeforeCompile=e=>{if(typeof window<"u"&&(window.__aoCompiles=(window.__aoCompiles??0)+1),typeof window<"u"){let t=n.isMeshPhongMaterial?"phong":"other";(window.__frag136=window.__frag136||{})[t]=e.fragmentShader,window.__uni136=window.__uni136||{},window.__uni136[t]=e.uniforms}if((typeof window>"u"||window.__envPresent136)&&(e.fragmentShader=e.fragmentShader.replace("#include <lights_fragment_begin>",`#include <lights_fragment_begin>
-	irradiance = vec3( 0.0 );`)),e.fragmentShader=e.fragmentShader.replace("#include <lights_fragment_end>",`#include <lights_fragment_end>
+import{a as i}from"./chunk-DX2QSCLL.js";import{c as r}from"./chunk-HUKVC45B.js";import"./chunk-NDZ3Z3TC.js";import"./chunk-WOT6VMZA.js";function c(a,n,o){n.onBeforeCompile=e=>{if(typeof window<"u"&&(window.__aoCompiles=(window.__aoCompiles??0)+1),typeof window<"u"){let t=n.isMeshPhongMaterial?"phong":"other";(window.__frag136=window.__frag136||{})[t]=e.fragmentShader,window.__uni136=window.__uni136||{},window.__uni136[t]=e.uniforms}if(e.fragmentShader=e.fragmentShader.replace("#include <lights_fragment_begin>",`#include <lights_fragment_begin>
+	irradiance = vec3( 0.0 );`),n.isMeshPhongMaterial||(e.fragmentShader=e.fragmentShader.replace("#include <lights_fragment_end>",`#include <lights_fragment_end>
       reflectedLight.directDiffuse *= PI;
-      reflectedLight.directSpecular *= PI;`),n.isMeshPhongMaterial){e.uniforms.aoMap136=i.aoMap136,e.uniforms.aoOn136=i.aoOn136,e.uniforms.aoColor136=i.aoColor136,e.uniforms.aoRes136=i.aoRes136,e.fragmentShader=`uniform sampler2D aoMap136;
+      reflectedLight.directSpecular *= PI;`)),n.isMeshPhongMaterial){e.uniforms.aoMap136=i.aoMap136,e.uniforms.aoOn136=i.aoOn136,e.uniforms.aoColor136=i.aoColor136,e.uniforms.aoRes136=i.aoRes136,e.fragmentShader=`uniform sampler2D aoMap136;
 uniform float aoOn136;
 uniform vec3 aoColor136;
 uniform vec2 aoRes136;
