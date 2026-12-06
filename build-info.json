@@ -1,7 +1,7 @@
 {
-  "checkpoint": "wip829-light@a8f3ccc",
+  "checkpoint": "wip829-light@b0b18e3",
   "startupSha256": "2624ce026d4ba0eebc71fbbc2c1d7d15630615146494e1353ad3f889b109d4a3",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
-  "note": "wip829-light HEAD: matcap bare multiply (frame 102.14), probe bridge moved out of the shell, Room card in source"
+  "note": "no injected studio env for imported scenes without an HDRI; ambient x PI; PI on phong direct; directionals aimed along their own -Y"
 }
