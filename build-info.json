@@ -1,6 +1,6 @@
 {
-  "checkpoint": "fresnel + calpha weights 2de872e",
-  "startupSha256": "a014e31487419d134c23ff2af570b80e8654d89ecc576875b5cad49749ddc492",
+  "checkpoint": "census proven/dispatched 5c21db5",
+  "startupSha256": "52f01eabf0c512f4f1d999daf1e3e73abcddf335fa03656b40cb8a2e9fe56734",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
