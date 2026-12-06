@@ -1,6 +1,6 @@
 {
-  "checkpoint": "831b phong key chain",
-  "startupSha256": "87830e516d22871a4fae54ecd8ff44d832ea1a309392e6d255ea3eb979422a29",
+  "checkpoint": "832d stable program count, narrowed gate",
+  "startupSha256": "2e3b5c714a2d3c7e8115a2a7082d746c0f2762df3ad8aad9e941f69e8092c143",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
