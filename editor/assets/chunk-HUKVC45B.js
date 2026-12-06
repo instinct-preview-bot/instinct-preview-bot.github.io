@@ -1,1 +1,0 @@
-var t={anchorFailed:0,decodeFailed:0,applied:0,lightingFailed:0,pointLightsDropped:0},o=new Set,n=()=>{},d=e=>(o.add(e),()=>o.delete(e)),p=e=>{t[e]++,o.forEach(r=>r(t)),n()},a=(e,r)=>{t[e]!==r&&(t[e]=r,o.forEach(s=>s(t)),n())},c=e=>{n=typeof e=="function"?e:()=>{}},x=()=>n();export{t as a,d as b,p as c,a as d,c as e,x as f};

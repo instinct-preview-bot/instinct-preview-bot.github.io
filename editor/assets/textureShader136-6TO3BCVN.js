@@ -1,4 +1,4 @@
-import{a as o,b as u,c as x}from"./chunk-5YWRCDS2.js";import"./chunk-LWCJJVCI.js";import"./chunk-HUKVC45B.js";import"./chunk-WOT6VMZA.js";var i="vec3 x = (E + vec3(sp)) * albLin",a="void main(){",p=`uniform sampler2D tex136; uniform mat3 texM136; uniform float texA136; uniform float texSrgb136; varying vec2 vUv136;
+import{a as o,b as u,c as x}from"./chunk-5PLA6Z4D.js";import"./chunk-LWCJJVCI.js";import"./chunk-BMBULMGN.js";import"./chunk-WOT6VMZA.js";var i="vec3 x = (E + vec3(sp)) * albLin",a="void main(){",p=`uniform sampler2D tex136; uniform mat3 texM136; uniform float texA136; uniform float texSrgb136; varying vec2 vUv136;
 vec3 l2s136(vec3 c){ c=clamp(c,0.0,1.0); return mix(c*12.92, 1.055*pow(c,vec3(1.0/2.4))-0.055, step(vec3(0.0031308), c)); }
 vec3 s2l136(vec3 c){ return mix(c/12.92, pow((c+0.055)/1.055, vec3(2.4)), step(vec3(0.04045), c)); }
 vec3 alb136(vec3 a){ vec3 t = texture2D(tex136, (texM136 * vec3(vUv136, 1.0)).xy).rgb;

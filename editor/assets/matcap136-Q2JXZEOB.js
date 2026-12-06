@@ -1,4 +1,4 @@
-import{a as r,b as s,c as p}from"./chunk-5YWRCDS2.js";import"./chunk-LWCJJVCI.js";import{a as n,d as c}from"./chunk-HUKVC45B.js";import"./chunk-WOT6VMZA.js";var g=`#include <normal_fragment_begin>
+import{a as r,b as s,c as p}from"./chunk-5PLA6Z4D.js";import"./chunk-LWCJJVCI.js";import{a as n,e as c}from"./chunk-BMBULMGN.js";import"./chunk-WOT6VMZA.js";var g=`#include <normal_fragment_begin>
   {
     vec3 vd136 = normalize( vViewPosition );
     vec3 xa136 = normalize( vec3( vd136.z, 0.0, - vd136.x ) );
