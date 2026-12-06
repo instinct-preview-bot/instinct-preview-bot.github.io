@@ -1,7 +1,7 @@
 {
-  "checkpoint": "829-preview",
+  "checkpoint": "wip829-light@d0abbb8",
   "startupSha256": "2624ce026d4ba0eebc71fbbc2c1d7d15630615146494e1353ad3f889b109d4a3",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
-  "note": "wip829-light + shadow829 + home Spline template cards (preview829 branch)"
+  "note": "wip829-light HEAD: matcap bare multiply (frame 102.14), probe bridge moved out of the shell, Room card in source"
 }
