@@ -1,6 +1,6 @@
 {
-  "checkpoint": "832t settled patches",
-  "startupSha256": "b316b02a188f00b87ce209c3b7e94697e9ca42dbd04b43549da7e0859a81edd5",
+  "checkpoint": "832x post master flag honoured: full-frame Laplacian 29.3 -> 641.5 (ref 783.8), desk 66.9 -> 1712.7 (ref 2100.7)",
+  "startupSha256": "9fed4c50883a81ebebb7b3d14282b455c74231ab4280b15e00d4b26c2e1c5fa5",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
