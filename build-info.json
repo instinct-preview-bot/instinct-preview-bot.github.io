@@ -1,5 +1,5 @@
 {
-  "checkpoint": "830y stack order + 830z census",
+  "checkpoint": "831a hashed stamp",
   "startupSha256": "6be355023e9b21031f80f22e39dd2b6fde622a2789e62e54428230e296bc6098",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
