@@ -1,5 +1,5 @@
 {
-  "checkpoint": "triplanar 4c7638a",
+  "checkpoint": "robust card + home versioning 7f7322e",
   "startupSha256": "ee120819850c13516834a3bbbbd4fe9b72aaf619c40bba8e584e3a3f2cde4630",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
