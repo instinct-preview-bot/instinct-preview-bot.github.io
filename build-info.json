@@ -1,5 +1,5 @@
 {
-  "checkpoint": "832x progress metric: laws proven to reach the render = 2, printed in the banner",
+  "checkpoint": "832x proven laws 3: camera.near moves 5,157 px on the sharp frame; probe829.sh makes one probe one command",
   "startupSha256": "eff4035a39c93b7cc8dfe9603302a564292b83ffa22dd6c3ef08f140a0c25704",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
