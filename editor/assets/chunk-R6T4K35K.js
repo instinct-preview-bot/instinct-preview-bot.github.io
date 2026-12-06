@@ -1,1 +1,0 @@
-var t=new Map,u=0,f=0,c=67108864;function g(e,r,s,n=null){if((f+=(e?.byteLength??0)+(r?.byteLength??0)+(n?.byteLength??0))>c)throw Error("decoded geometry budget exceeded");let o="buf"+ ++u;return t.set(o,{positions:e,normals:r,itemSize:s,uvs:n??null}),o}function b(e){return t.get(e)??null}function i(){t.clear(),u=0,f=0}var l=t;export{c as a,g as b,b as c,i as d,l as e};
