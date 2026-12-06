@@ -1,5 +1,5 @@
 {
-  "checkpoint": "832f revert card guard, keep chunk retention",
+  "checkpoint": "832f restored with retention, no prune",
   "startupSha256": "2e3b5c714a2d3c7e8115a2a7082d746c0f2762df3ad8aad9e941f69e8092c143",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
