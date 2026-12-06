@@ -1,6 +1,6 @@
 {
-  "checkpoint": "831a hashed stamp",
-  "startupSha256": "6be355023e9b21031f80f22e39dd2b6fde622a2789e62e54428230e296bc6098",
+  "checkpoint": "831b phong key chain",
+  "startupSha256": "87830e516d22871a4fae54ecd8ff44d832ea1a309392e6d255ea3eb979422a29",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
