@@ -1,6 +1,6 @@
 {
-  "checkpoint": "832o no-backdrop",
-  "startupSha256": "0f21e36559e347864921e23a6be2b9a3e0447be0da5ff01d1e6e6a50385a672c",
+  "checkpoint": "832t settled patches",
+  "startupSha256": "b316b02a188f00b87ce209c3b7e94697e9ca42dbd04b43549da7e0859a81edd5",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
