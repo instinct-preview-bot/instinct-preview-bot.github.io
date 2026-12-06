@@ -1,5 +1,5 @@
 {
-  "checkpoint": "banner one-line gate 59a507d",
+  "checkpoint": "banner build-hash d0b0330",
   "startupSha256": "6a808991c4d12e01d7de566361dae7976a6583708c37f91f775eb61918883ddf",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
