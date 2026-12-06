@@ -4292,8 +4292,10 @@ uniform vec2 aoRes136;
 `+n.fragmentShader;let s=Number.isFinite(t.alphaMix138)?Math.min(Math.max(t.alphaMix138,0),1):1;if(s<1){let a=new i.Color(t.color??"#cccccc");n.uniforms.uAlphaMix136={value:s},typeof window<"u"&&(window.__mixList136=window.__mixList136||[]).push({f:n.fragmentShader,u:n.uniforms}),n.uniforms.uUnlit136={value:new i.Vector3(a.r,a.g,a.b)},n.fragmentShader=`uniform float uAlphaMix136;
 uniform vec3 uUnlit136;
 `+n.fragmentShader;let c=`
- gl_FragColor.rgb = mix( uUnlit136, gl_FragColor.rgb, uAlphaMix136 );
-`;n.fragmentShader.includes("#include <opaque_fragment>")?n.fragmentShader=n.fragmentShader.replace("#include <opaque_fragment>","#include <opaque_fragment>"+c):n.fragmentShader=n.fragmentShader.replace("#include <output_fragment>","#include <output_fragment>"+c)}let r=t.transmission136;if(r&&Number.isFinite(r.alpha)&&r.alpha>0){n.uniforms.tMixA136={value:Math.min(1,r.alpha)};let a=l=>l<=.04045?l/12.92:Math.pow((l+.055)/1.055,2.4);n.uniforms.tMixC136={value:new i.Vector3(...(Array.isArray(r.target)&&r.target.length===3?r.target:[0,0,0]).map(a))},n.fragmentShader=`uniform float tMixA136;
+ vec3 alb136 = diffuseColor.rgb;
+`;n.fragmentShader.includes("#include <map_fragment>")?n.fragmentShader=n.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>"+c):n.fragmentShader=n.fragmentShader.replace("#include <color_fragment>","#include <color_fragment>"+c);let l=`
+ gl_FragColor.rgb = mix( alb136, gl_FragColor.rgb, uAlphaMix136 );
+`;n.fragmentShader.includes("#include <opaque_fragment>")?n.fragmentShader=n.fragmentShader.replace("#include <opaque_fragment>","#include <opaque_fragment>"+l):n.fragmentShader=n.fragmentShader.replace("#include <output_fragment>","#include <output_fragment>"+l)}let r=t.transmission136;if(r&&Number.isFinite(r.alpha)&&r.alpha>0){n.uniforms.tMixA136={value:Math.min(1,r.alpha)};let a=l=>l<=.04045?l/12.92:Math.pow((l+.055)/1.055,2.4);n.uniforms.tMixC136={value:new i.Vector3(...(Array.isArray(r.target)&&r.target.length===3?r.target:[0,0,0]).map(a))},n.fragmentShader=`uniform float tMixA136;
 uniform vec3 tMixC136;
 `+n.fragmentShader;let c=`
  if ( tMixA136 > 0.0 ) gl_FragColor.rgb = clamp( mix( gl_FragColor.rgb, tMixC136, tMixA136 ), 0.0, 1.0 );
