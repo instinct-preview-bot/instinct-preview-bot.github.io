@@ -1,6 +1,6 @@
 {
-  "checkpoint": "834bp: perspective camera keeps its own depth range",
-  "startupSha256": "f948053d96ab531a5546a48beca2a7c75c8b9da9d79e433bc37d51b336a8c3f6",
+  "checkpoint": "834bt: soft shadow kernel in the drawing path (14.98/14.25 vs 15.03/14.29)",
+  "startupSha256": "736dbcfc90222245c5cd028511e126d5d372166c3031aafed80057d8f36d11d8",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
