@@ -1,6 +1,6 @@
 {
-  "checkpoint": "833e real transmission",
-  "startupSha256": "f3c18c4f5e26f51e3b7d86f4e8cd53b0b5b81d5628b3e50ecf5a7a617f71b411",
+  "checkpoint": "834f: matcap+texture post point",
+  "startupSha256": "9dc82247e883bb15c89955453d3d6afa1b96d2ed0b981c2b3a75cd02154d71f0",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
