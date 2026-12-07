@@ -1,5 +1,5 @@
 {
-  "checkpoint": "834bx/by: states kept through import and merged by the runtime's rule (frame byte-identical to the previous build)",
+  "checkpoint": "834bz: state list carried on the node, selection recorded (frame byte-identical: a1127015)",
   "startupSha256": "8a1c94dd4660948035c03ec9430fb9dc9ac459d448fad955e50943707dda6cb3",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
