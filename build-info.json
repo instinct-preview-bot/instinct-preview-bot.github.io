@@ -1,6 +1,6 @@
 {
-  "checkpoint": "832x light intensity x PI",
-  "startupSha256": "8b451e1eb00191c4bc4222c734f7f942e5ecb325980e0c61f6b9cf47a5ea7027",
+  "checkpoint": "832x albedo textures decoded",
+  "startupSha256": "bdfed9ec089dc1cbb77783743104bc058231f7dd01f31df66adfe5f76e2151b9",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
