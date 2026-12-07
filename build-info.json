@@ -1,6 +1,6 @@
 {
-  "checkpoint": "832y projection 1 as plain UV",
-  "startupSha256": "20a005b8c1133e911253a0c32d8e9a1a009404f51ab452a51f840f1c492c6f4f",
+  "checkpoint": "833e real transmission",
+  "startupSha256": "f3c18c4f5e26f51e3b7d86f4e8cd53b0b5b81d5628b3e50ecf5a7a617f71b411",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
