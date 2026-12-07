@@ -1,6 +1,6 @@
 {
-  "checkpoint": "834h: scene opens at its page camera",
-  "startupSha256": "ce9ad5947143fc2e6dc1915f57c64c1eb96f1de1087c1b0c01c36655eee44706",
+  "checkpoint": "834q hbao full-res",
+  "startupSha256": "d5c96b60db94869eefb0c3dd6edba17b932e1e1ca9ccb4f474b720d002c84d96",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
