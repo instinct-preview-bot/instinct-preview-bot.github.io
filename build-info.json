@@ -1,6 +1,6 @@
 {
-  "checkpoint": "834f: matcap+texture post point",
-  "startupSha256": "9dc82247e883bb15c89955453d3d6afa1b96d2ed0b981c2b3a75cd02154d71f0",
+  "checkpoint": "834h: scene opens at its page camera",
+  "startupSha256": "ce9ad5947143fc2e6dc1915f57c64c1eb96f1de1087c1b0c01c36655eee44706",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
