@@ -1,6 +1,6 @@
 {
-  "checkpoint": "834w AO gated by the file's ao record",
-  "startupSha256": "bbc620838a26174b8fa58eedd385fd935d379a7db6fa29127f30e4785980bdb5",
+  "checkpoint": "834y no double PI on direct light",
+  "startupSha256": "16c55f3196702222877903a3bbb2bdad5f9caaa5b38fa682f287823e896fd611",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
