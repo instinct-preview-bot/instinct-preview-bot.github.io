@@ -1,5 +1,5 @@
 {
-  "checkpoint": "834bz: state list carried on the node, selection recorded (frame byte-identical: a1127015)",
+  "checkpoint": "834cb: state selection recorded, rebuild measured and gated (frame byte-identical a1127015)",
   "startupSha256": "8a1c94dd4660948035c03ec9430fb9dc9ac459d448fad955e50943707dda6cb3",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
