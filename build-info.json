@@ -1,5 +1,5 @@
 {
-  "checkpoint": "832x albedo textures decoded",
+  "checkpoint": "832x component and instance nodes",
   "startupSha256": "bdfed9ec089dc1cbb77783743104bc058231f7dd01f31df66adfe5f76e2151b9",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
