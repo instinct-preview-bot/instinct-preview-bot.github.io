@@ -1,6 +1,6 @@
 {
-  "checkpoint": "832x proven laws 6: the four light laws landed; camera zeros withdrawn as unproven",
-  "startupSha256": "eff4035a39c93b7cc8dfe9603302a564292b83ffa22dd6c3ef08f140a0c25704",
+  "checkpoint": "832x proven laws 11: corrected single-force numbers, controls passing",
+  "startupSha256": "cdb9d9ce2eff705aeb938f705540da295f6c161aaed3caee42d60cdb0971f13d",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
