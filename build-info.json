@@ -1,6 +1,6 @@
 {
-  "checkpoint": "834q hbao full-res",
-  "startupSha256": "d5c96b60db94869eefb0c3dd6edba17b932e1e1ca9ccb4f474b720d002c84d96",
+  "checkpoint": "834u faithful AO + wood stack",
+  "startupSha256": "45fcb3fb39d0c3946036e529a041a9ccb153fa32ee83c4c8202adab5f84350e6",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
