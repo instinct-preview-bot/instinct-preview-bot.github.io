@@ -1,6 +1,6 @@
 {
-  "checkpoint": "834ao flat-shape uv 0..1 over shape bounds + crop window on placed uv + material alpha = layer alpha",
-  "startupSha256": "e9ae06c5da611f394c15ed187360d4ecca2d8655df596dfe478fea0c4a033c28",
+  "checkpoint": "834ap planar projection for layer projection 1, axis string mapped to the enum",
+  "startupSha256": "89c63f911066d547ddbc5d8a7d3df2e2656ed4f59654d01ff81f20cda4651a3e",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
