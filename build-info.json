@@ -1,7 +1,39 @@
 {
-  "checkpoint": "836light5 mode-3 light layer no longer blends after lighting",
-  "startupSha256": "e71931835ed137e1931ae549b94c9d07bb2ef0c22894cd76577a695f12b03bf9",
+  "checkpoint": "836probe1 matcap walk probe + decode guards; product path unchanged, unarmed frame bit-identical",
+  "startupSha256": "eb87f5ee5fad5f87b43061fc9f5efbc2f17ff513a247a878272418623462ad76",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
-  "note": "published after local banner gate"
+  "note": "published after local banner gate",
+  "reachedStack": {
+    "material": "MeshStandardMaterial",
+    "seed": "grey 0.8877 colour layer (bottom)",
+    "noise": [
+      0.79,
+      0.79,
+      0.24
+    ],
+    "matcaps": [
+      {
+        "i": 0,
+        "alpha": 0.35,
+        "mode": 3
+      },
+      {
+        "i": 1,
+        "alpha": 0.18,
+        "mode": 3
+      },
+      {
+        "i": 2,
+        "alpha": 0.11,
+        "mode": 3
+      },
+      {
+        "i": 3,
+        "alpha": 0.05,
+        "mode": 1
+      }
+    ],
+    "note": "four matcap layers over three noise layers and a grey seed; the walk applies all four"
+  }
 }
