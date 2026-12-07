@@ -1,6 +1,6 @@
 {
-  "checkpoint": "834al dead texture layer drawn",
-  "startupSha256": "3b9a7c804073c6d530d62f8c50a4612d055ba4fa366a5ad08b95b0c00cb11463",
+  "checkpoint": "834ao flat-shape uv 0..1 over shape bounds + crop window on placed uv + material alpha = layer alpha",
+  "startupSha256": "e9ae06c5da611f394c15ed187360d4ecca2d8655df596dfe478fea0c4a033c28",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
