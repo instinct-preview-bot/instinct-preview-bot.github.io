@@ -1,6 +1,6 @@
 {
-  "checkpoint": "834aq crop layer installed synchronously before first capture",
-  "startupSha256": "20962aebae698f7e3d9bc925fbc615ee3c44247dc92248b302262357d1238633",
+  "checkpoint": "834bi-834bj-834bk-834bm-834bn: perspective camera kept across ortho switches; matcap wrap default; shadow filter from the record; encode proven by build",
+  "startupSha256": "4a0b6fde8e1fdee68e77483d1414e68c987f1675187ee79584b261b045df893c",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
