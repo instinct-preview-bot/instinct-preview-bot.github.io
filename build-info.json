@@ -1,6 +1,6 @@
 {
-  "checkpoint": "834af: a phong material's texture layer reaches the albedo",
-  "startupSha256": "6d90517ba6a92769b0d4d437856e42290a01e3c1c0ba44614509a396d239a304",
+  "checkpoint": "834ag: the layer's own uv matrix",
+  "startupSha256": "b63063caba5081f8041f6500c67b384d7306dfb40f8199707afff660ad22bee3",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
