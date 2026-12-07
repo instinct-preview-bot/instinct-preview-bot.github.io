@@ -1,6 +1,6 @@
 {
-  "checkpoint": "836stack1: composed layer stack on phong materials (frame 11.01 all / 10.76 masked; chair regression documented)",
-  "startupSha256": "83259c027784b8a1859f5211986a6b372d646c1cada57c722256db838df99934",
+  "checkpoint": "836light5 mode-3 light layer no longer blends after lighting",
+  "startupSha256": "e71931835ed137e1931ae549b94c9d07bb2ef0c22894cd76577a695f12b03bf9",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
