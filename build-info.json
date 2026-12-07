@@ -1,6 +1,6 @@
 {
-  "checkpoint": "834bi-834bj-834bk-834bm-834bn: perspective camera kept across ortho switches; matcap wrap default; shadow filter from the record; encode proven by build",
-  "startupSha256": "4a0b6fde8e1fdee68e77483d1414e68c987f1675187ee79584b261b045df893c",
+  "checkpoint": "834bo: projection switch repaints (dirty flag); 834bl soft shadow kernel committed",
+  "startupSha256": "0173de2c0fb68d51de4bcd6df3b207be1c931214c512c2fbcdd24c4d773dfdf7",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
