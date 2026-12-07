@@ -1,6 +1,6 @@
 {
-  "checkpoint": "834ap planar projection for layer projection 1, axis string mapped to the enum",
-  "startupSha256": "89c63f911066d547ddbc5d8a7d3df2e2656ed4f59654d01ff81f20cda4651a3e",
+  "checkpoint": "834aq crop layer installed synchronously before first capture",
+  "startupSha256": "20962aebae698f7e3d9bc925fbc615ee3c44247dc92248b302262357d1238633",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate"
