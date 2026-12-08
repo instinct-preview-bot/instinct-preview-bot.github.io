@@ -1,5 +1,5 @@
 {
-  "checkpoint": "measured shadow programs compile (duplicate spShadowSamples fixed); frames unchanged with shadows off",
+  "checkpoint": "import report names only real defects; cloner count limits removed",
   "startupSha256": "61f24b99ed34c40a25379fbf84613984771b3b063421070050c4171ac1b4cbbb",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
