@@ -1,5 +1,5 @@
 {
-  "checkpoint": "hemisphere-ambient-restored",
+  "checkpoint": "ui-parity-merge",
   "startupSha256": "a633f1dac05cab0a8c43140463c2420ffaae5ceea1bc585934fb78c80ed52c85",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
