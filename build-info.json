@@ -1,6 +1,6 @@
 {
-  "checkpoint": "UI parity green + inspector stylesheets shipped (build copied only inspector.css)",
-  "startupSha256": "fe8b8c2a0c49643cde4c07f3fb39d7b637880c3024395aa4c08bc4ddaf6470b8",
+  "checkpoint": "camera: the scene's own camera entity outranks the page record",
+  "startupSha256": "a7f4fdbe250576ed0ad48d5b2e303228011b0b82c194882d8ad043479775d186",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
