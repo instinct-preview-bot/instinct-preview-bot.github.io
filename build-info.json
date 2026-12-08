@@ -1,6 +1,6 @@
 {
-  "checkpoint": "gizmo: axis proportions 1.2 / 0.015 / 1.0-1.2",
-  "startupSha256": "bd479c344ed733d34139e5c2afb92158de3069a099308c9b90f0fa0c686794ce",
+  "checkpoint": "gizmo: one gizmo on screen",
+  "startupSha256": "43f82edc7b6a1946d996df661d3939b6c9f028e45cbae7c7d668d8a23101fd48",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
