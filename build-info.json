@@ -1,6 +1,6 @@
 {
-  "checkpoint": "import report names only real defects; cloner count limits removed",
-  "startupSha256": "61f24b99ed34c40a25379fbf84613984771b3b063421070050c4171ac1b4cbbb",
+  "checkpoint": "UI parity green: Material body mounts, their seven top-bar items, right-click menus, measured sliders, hemisphere ambient",
+  "startupSha256": "fe8b8c2a0c49643cde4c07f3fb39d7b637880c3024395aa4c08bc4ddaf6470b8",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
