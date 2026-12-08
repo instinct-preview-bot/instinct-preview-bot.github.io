@@ -1,6 +1,6 @@
 {
-  "checkpoint": "837refit: settle armed by caster count, box returns on removal",
-  "startupSha256": "f1153634103e718103728bf970f5689f88cea963270de2930e6f05f6f7903ab0",
+  "checkpoint": "838law shadow box from L2.4, refit deleted",
+  "startupSha256": "c0c8055dd667a33dff7bed07881da2c9022d27c2476838167dafa8c03bb5991e",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
