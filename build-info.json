@@ -1,6 +1,6 @@
 {
-  "checkpoint": "gizmo: joint beads over the arcs",
-  "startupSha256": "071f5b014c04bd13bd0fb7b212cee047a92254e0cd6194699c8cecc4a7ef37cc",
+  "checkpoint": "gizmo: axis proportions 1.2 / 0.015 / 1.0-1.2",
+  "startupSha256": "bd479c344ed733d34139e5c2afb92158de3069a099308c9b90f0fa0c686794ce",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
