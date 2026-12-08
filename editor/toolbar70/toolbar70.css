@@ -40,9 +40,7 @@
 /* أزرار الشريط 28×28 شفافة (ui-measurements.json) — محصور بمركز الشريط فقط */
 #toolbar-center .iconbtn { width: 28px; height: 28px; border-radius: 6px; }
 #toolbar-center { display: flex; align-items: center; gap: 8px; }
-#toolbar-center .iconbtn.t70-wide, #toolbar-center .iconbtn[data-action="timeline-toggle"] { width: auto; min-width: 28px; padding: 0 6px; gap: 4px; }
 .t70-sep { width: 1px; height: 18px; background: var(--border, #30333a); margin: 0 2px; align-self: center; flex: none; }
-.t70-tl-badge { font-size: 10px; font-weight: 600; color: #7ec27d; }
 #toolbar-center .iconbtn[data-action="timeline-toggle"].active { background: rgba(255, 255, 255, .08); color: #7ec27d; }
 
 /* قوائم منسدلة بمقاسات المصدر: خلفية #252525، صف ~30px، خط Spline Sans ثم بدائل */
@@ -66,7 +64,7 @@
 .t70-feedback77 button { margin: 4px 8px 0 0; padding: 7px 12px; background: #333; color: #eee; border: 1px solid #666; border-radius: 6px; cursor: pointer; }
 .t70-feedback77 button:focus-visible { outline: 2px solid #9177ff; outline-offset: 2px; }
 
-@media (min-width: 1280px) { #toolbar-center { left: calc(50% - 59px); } #toolbar-center .t70-sep { display: none; } }
+@media (min-width: 1280px) { #toolbar-center .t70-sep { display: none; } }
 
 .t70-create-menu { max-height: 440px; overflow-y: auto; min-width: 198px; }
 

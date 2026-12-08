@@ -1,5 +1,5 @@
 {
-  "checkpoint": "gizmo: one gizmo on screen",
+  "checkpoint": "top bar: cluster, timeline switch, right end; dead CSS removed",
   "startupSha256": "43f82edc7b6a1946d996df661d3939b6c9f028e45cbae7c7d668d8a23101fd48",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",

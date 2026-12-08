@@ -26,7 +26,6 @@
 .tl70-tlrow:hover { background: var(--row-hover, #26282d); }
 .tl70-tlrow.active { background: var(--bg-panel2, #222428); color: var(--text, #e8eaee); }
 
-.tl70-group { border-top: 1px solid #232529; }
 .tl70-grow, .tl70-lane-grow { height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 10px; cursor: pointer; color: var(--text, #e8eaee); }
 .tl70-grow .tl70-chev { width: 12px; color: var(--text-dim, #9aa0aa); font-size: 9px; }
 .tl70-grow.orphan { color: var(--text-dim, #9aa0aa); font-style: italic; }
@@ -39,7 +38,6 @@
 .tl70-chip.keyed { border-color: #41d97e; }
 
 .tl70-lane { position: relative; border-bottom: 1px solid #232529; cursor: ew-resize; }
-.tl70-lane.past-duration { background: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.015) 6px, rgba(255,255,255,0.015) 12px); }
 .tl70-spanbar { position: absolute; top: 8px; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.10); pointer-events: none; }
 .tl-key { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; padding: 0; border: none; border-radius: 2.5px; background: #b9bec8; transform: rotate(45deg); cursor: grab; }
 .tl-key:hover { background: #e8eaee; }
