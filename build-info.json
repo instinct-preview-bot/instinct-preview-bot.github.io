@@ -1,6 +1,6 @@
 {
-  "checkpoint": "836vogel2: constant vogel rotation",
-  "startupSha256": "2cf5acbac46fd7586aa7f6a229fa18d397b0dcfc49075ec8907fbf182a7b5cc0",
+  "checkpoint": "836shdir1 - shadow coverage investigation; import notice out of the canvas (bb1d0e9), footprint test register (e93e702)",
+  "startupSha256": "0a15112ae7d6be93194668ca68af6de3a72c654ed074153b8aad7bc9dd77840a",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
