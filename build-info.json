@@ -1,6 +1,6 @@
 {
-  "checkpoint": "840size4: geometry size baked into vertices, Scale row carries the record scale",
-  "startupSha256": "c73f7b19227fab4d6b23e9ab085a70fb769ec81b147b68e8b5fdf063b28cbff8",
+  "checkpoint": "840matshape1: material rows wired to the drawn material, labels and 2dp printing",
+  "startupSha256": "8bd01e49254f56f9b0f8d7c10e85481f48217e28f6446de38cbab65804518105",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
