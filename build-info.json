@@ -1,6 +1,6 @@
 {
-  "checkpoint": "836probe1 matcap walk probe + decode guards; product path unchanged, unarmed frame bit-identical",
-  "startupSha256": "eb87f5ee5fad5f87b43061fc9f5efbc2f17ff513a247a878272418623462ad76",
+  "checkpoint": "836vogel1: per-frame shadow rotation",
+  "startupSha256": "cf12521e28aec6a765efa4fbceec37fd6f8f3b18110c0fd68a6f43a1cdced9db",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
