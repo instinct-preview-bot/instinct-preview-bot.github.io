@@ -1,5 +1,5 @@
 {
-  "checkpoint": "linear cloner: window slats, meshes 487 -> 541",
+  "checkpoint": "scaled linear cloners: 281 meshes, frame 4.929 -> 4.922",
   "startupSha256": "c0c8055dd667a33dff7bed07881da2c9022d27c2476838167dafa8c03bb5991e",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
