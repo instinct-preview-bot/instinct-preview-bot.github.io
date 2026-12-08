@@ -1,6 +1,6 @@
 {
-  "checkpoint": "840verre16 footprint-minimum refraction bound",
-  "startupSha256": "e094218f9ac5deaae0b1f268beccf45bee086d27f39abcef3ac114af442cc482",
+  "checkpoint": "840size4: geometry size baked into vertices, Scale row carries the record scale",
+  "startupSha256": "c73f7b19227fab4d6b23e9ab085a70fb769ec81b147b68e8b5fdf063b28cbff8",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
