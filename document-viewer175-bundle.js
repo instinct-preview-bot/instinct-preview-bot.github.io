@@ -4861,6 +4861,8 @@ float fxNoise(vec3 p) {
   vec2( 0.250000, 0.555556), vec2(-0.250000,-0.555556), vec2( 0.750000, 0.111112), vec2(-0.875000, 0.777778),
   vec2( 0.125000,-0.925926), vec2(-0.375000,-0.259260), vec2( 0.625000, 0.407408), vec2(-0.625000,-0.703704),
   vec2( 0.375000,-0.037038), vec2(-0.125000, 0.629630), vec2( 0.875000,-0.481482), vec2(-0.937500, 0.185186));`;function Vg(n="low"){let[e,t]=jE[n]??jE.low,i=typeof globalThis<"u"&&globalThis.__PCSSPZ136!==void 0?Number(globalThis.__PCSSPZ136):null;return`
+#ifndef SP_PCSS136
+#define SP_PCSS136 1
 const int spShadowSamples = ${e};
 const int spPenumbraSamples = ${t};
 const float spShadowSamplesRpc = 1.0 / float(spShadowSamples);
@@ -4936,6 +4938,7 @@ float spGetShadow136(int index, sampler2D map, vec2 mapSize, float intensity, fl
   if (all(bvec2(all(inXY), coord.z <= 1.0))) return spVogelShadow(index, map, coord.xy, 1.0 / mapSize.x, coord.z, radius, dzduv);
   return 1.0;
 }
+#endif
 `}var aV="low";var $E=()=>({...Ad.clone(_e.lights),spPenumbraSize:{value:[.5,.5,.5,.5,.5]},spFrameIndex:{value:0},spHaltonOffset:{value:new W(0,-.333334)}});function YE(n){return n.replace("varying vec3 vN;",`#include <common>
 #include <shadowmap_pars_vertex>
 varying vec3 vN;`).replace("void main(){",`void main(){ vec4 worldPosition = modelMatrix * vec4(position,1.0); vec4 mvPosition = modelViewMatrix * vec4(position,1.0); vec3 transformedNormal = normalMatrix * normal;
@@ -4947,7 +4950,15 @@ varying vec3 vN;`).replace("void main(){",`void main(){ vec4 worldPosition = mod
 #include <shadowmap_pars_fragment>
 `+Vg(aV)).replace("float ndl = max(dot(n, L), 0.0);",`float sh829 = 1.0;
 #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+  // three declares directionalShadowMap as sampler2DShadow under SHADOWMAP_TYPE_PCF (three 0.187
+  // shadowmap_pars_fragment:53) and the kernel takes a plain sampler2D, so under PCF the call is "no matching overloaded
+  // function found" and the program does not compile. Same split the chunk patch makes at three's own call site
+  // (pcssInstall136:57): three's filter under PCF, the kernel everywhere else.
+#if defined( SHADOWMAP_TYPE_PCF )
+  sh829 = receiveShadow ? getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]) : 1.0;
+#else
   sh829 = receiveShadow ? spGetShadow136(0, directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]) : 1.0;
+#endif
 #endif
   float ndl = max(dot(n, L), 0.0) * sh829;`)}function Vl(n,e,t={}){let i=[];t.texture136&&i.push("texture"),t.matcap136&&i.push("matcap"),t.fresnel136&&i.push("fresnel"),Number.isFinite(t.alphaMix138)&&i.push("alphaMix"),t.schema33Mix!=null&&i.push("s33mix"),t.transmission136&&Number.isFinite(t.transmission136.alpha)&&t.transmission136.alpha>0&&i.push("transmission"),Number.isFinite(t.lightAlpha136)&&i.push("lightAlpha");let r=Array.isArray(t.layerDetail136)?t.layerDetail136:null,s={builder:n,cls:e?.type??null,name:t.matName136??null,key:null,patches:i,detail:r,reasons:t.shadowReasons136??null,texSkipped:t.texSkipped136===!0,texBumped:t.texBumped136===!0,texLayers:t.texLayerInfo136??null,layers:t.layerTypes136??null,fallback:t.fallbackProfile!=null&&t.fallbackProfile!==!1,color:t.color??null,opacity:t.opacity??null};try{s.key=typeof e?.customProgramCacheKey=="function"?e.customProgramCacheKey():null}catch{s.key="key-threw"}return(globalThis.__matReg136??=[]).push(s),s}var so=l_.length,cV=`varying vec3 vN; varying vec3 vW; uniform mat3 nMat;
 void main(){ vN = normalize(nMat * normal); vW = (modelMatrix * vec4(position,1.0)).xyz;
