@@ -1,6 +1,6 @@
 {
-  "checkpoint": "albedo-linear-colour-layer",
-  "startupSha256": "9b55a4dd2a92d7221d5033796e09d0e6a5c31e19cfecb9233b673b6221d24931",
+  "checkpoint": "hemisphere-ambient-restored",
+  "startupSha256": "a633f1dac05cab0a8c43140463c2420ffaae5ceea1bc585934fb78c80ed52c85",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
