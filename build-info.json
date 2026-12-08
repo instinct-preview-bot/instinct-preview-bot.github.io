@@ -1,6 +1,6 @@
 {
-  "checkpoint": "census-mirrors-render-path",
-  "startupSha256": "a633f1dac05cab0a8c43140463c2420ffaae5ceea1bc585934fb78c80ed52c85",
+  "checkpoint": "physical-albedo-preserved",
+  "startupSha256": "89c4ed9e97bf730b7d754b832576ca18349aa64fe59251aef1829759eec2e66a",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
