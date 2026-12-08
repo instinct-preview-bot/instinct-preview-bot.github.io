@@ -4821,12 +4821,12 @@ float spVogelShadow(int index, sampler2D map, vec2 uv, float texel, float compar
   // a const array can only be indexed by a constant expression in GLSL, and the frame index is pinned anyway: a still
   // capture has to be reproducible, so the rotation is entry 0.
   vec2 halton = spHaltonOffset;
-  // 836vogel1: the rotation is per FRAME, not per pixel. spIgn over gl_FragCoord is a screen-space dither that needs
-  // many taps or temporal accumulation to average out; at the runtime's low quality (8 taps) it is the source of the
-  // broadband pixel noise on a large receiver. Measured on the Floor of gen_KulznjKEU9TVD98k at 1x: detail sd 10.00
-  // dithered, 2.97 with the per-pixel dither removed and the taps unchanged, mean 238.99 -> 238.66 (darkening kept).
-  // The halton offset still rotates the disk between frames, which is what it is for.
-  float angle = fract(halton.x * 0.6180339887498949 + halton.y) * 6.283185307179586;
+  // 836vogel2: the disk rotation is CONSTANT, not per pixel and not per frame. The runtime rotates the vogel disk by
+  // spIgn over gl_FragCoord (a screen-space dither that needs many taps or accumulation to average out) and, when that
+  // was replaced with a per-frame halton angle, the rotation VALUE itself still moved the estimator: on the Floor of
+  // gen_KulznjKEU9TVD98k at 1x, 8 taps, detail sd 3.91 at the halton angle against 2.88 pinned on axis. With 8 taps the
+  // disk's orientation decides how evenly the penumbra is sampled, and the on-axis disk is the even one.
+  float angle = 0.0;
   float scalar = spPenumbraFilterSize / (texel * 1024.0);
   float penumbra = spPenumbra(index, map, angle, texel, uv, compare, scalar, dzduv);
     penumbra = ${n===null?"penumbra":n.toFixed(3)};

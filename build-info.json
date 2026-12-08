@@ -1,6 +1,6 @@
 {
-  "checkpoint": "836vogel1: per-frame shadow rotation",
-  "startupSha256": "cf12521e28aec6a765efa4fbceec37fd6f8f3b18110c0fd68a6f43a1cdced9db",
+  "checkpoint": "836vogel2: constant vogel rotation",
+  "startupSha256": "2cf5acbac46fd7586aa7f6a229fa18d397b0dcfc49075ec8907fbf182a7b5cc0",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
