@@ -1,6 +1,6 @@
 {
-  "checkpoint": "scaled linear cloners: 281 meshes, frame 4.929 -> 4.922",
-  "startupSha256": "c0c8055dd667a33dff7bed07881da2c9022d27c2476838167dafa8c03bb5991e",
+  "checkpoint": "840verre15 bounded refraction offset",
+  "startupSha256": "00dea0e4b28cabe85223e571c9f8b38dd11a95a82e7c2a486b8cce08dd0f6e57",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
