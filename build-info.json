@@ -1,6 +1,6 @@
 {
-  "checkpoint": "gizmo: their arc radii, flat cones, no cubes at rest",
-  "startupSha256": "3e5f2dbcede804981273cdd2bbffbf1fc1b4bc0acaf18ae178b8307970763555",
+  "checkpoint": "gizmo: joint beads over the arcs",
+  "startupSha256": "071f5b014c04bd13bd0fb7b212cee047a92254e0cd6194699c8cecc4a7ef37cc",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
