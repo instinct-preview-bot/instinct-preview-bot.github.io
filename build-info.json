@@ -1,5 +1,5 @@
 {
-  "checkpoint": "gizmo draw set: their handles replace three stock visuals",
+  "checkpoint": "gizmo: record plane-disc contradiction",
   "startupSha256": "e76e78cf40d157fd9f5e969e5c339b44af73e1b823aed3a297abc0a0a16f1fb1",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
