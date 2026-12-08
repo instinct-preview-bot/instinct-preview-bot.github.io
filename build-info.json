@@ -1,5 +1,5 @@
 {
-  "checkpoint": "837f4 - shadow box fitted to the casters (record size as fallback); acne wash removed, footprint matches the reference; DIRECTION STILL OPEN",
+  "checkpoint": "837refit: shadow box follows a moved caster, self-heals on settle",
   "startupSha256": "762aa3b662fe5f34729575a70b7f78ea1bff38cb576d608ce5edfe63a52a579c",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
