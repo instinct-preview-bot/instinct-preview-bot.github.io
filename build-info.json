@@ -1,6 +1,6 @@
 {
-  "checkpoint": "physical-albedo-preserved",
-  "startupSha256": "89c4ed9e97bf730b7d754b832576ca18349aa64fe59251aef1829759eec2e66a",
+  "checkpoint": "measured733-albedo-triple",
+  "startupSha256": "d8ea56afa702fe7217e6a35dcf58635371d5be95846451741c3c0c79a2a745cb",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
