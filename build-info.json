@@ -1,6 +1,6 @@
 {
-  "checkpoint": "camera: the scene's own camera entity outranks the page record",
-  "startupSha256": "a7f4fdbe250576ed0ad48d5b2e303228011b0b82c194882d8ad043479775d186",
+  "checkpoint": "albedo-linear-colour-layer",
+  "startupSha256": "9b55a4dd2a92d7221d5033796e09d0e6a5c31e19cfecb9233b673b6221d24931",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
