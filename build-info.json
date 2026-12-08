@@ -1,6 +1,6 @@
 {
-  "checkpoint": "gizmo: tighter arcs, cage gated to the gizmo",
-  "startupSha256": "d45f2e985fba61032da34cdc606dde3fbbc1077041ecc2c9abe59505113de310",
+  "checkpoint": "gizmo: their arc radii, flat cones, no cubes at rest",
+  "startupSha256": "3e5f2dbcede804981273cdd2bbffbf1fc1b4bc0acaf18ae178b8307970763555",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
