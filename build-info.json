@@ -1,6 +1,6 @@
 {
-  "checkpoint": "gizmo: cone tips, base joints, smaller cage corners",
-  "startupSha256": "ff273b1e9cab36205abf5c1be898c3d094a5d18a0f7e2cc9b762914d065a4d71",
+  "checkpoint": "gizmo: tighter arcs, cage gated to the gizmo",
+  "startupSha256": "d45f2e985fba61032da34cdc606dde3fbbc1077041ecc2c9abe59505113de310",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
