@@ -1,5 +1,5 @@
 {
-  "checkpoint": "UI parity green: Material body mounts, their seven top-bar items, right-click menus, measured sliders, hemisphere ambient",
+  "checkpoint": "UI parity green + inspector stylesheets shipped (build copied only inspector.css)",
   "startupSha256": "fe8b8c2a0c49643cde4c07f3fb39d7b637880c3024395aa4c08bc4ddaf6470b8",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",

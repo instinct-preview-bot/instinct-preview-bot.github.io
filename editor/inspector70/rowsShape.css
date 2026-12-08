@@ -1,0 +1,37 @@
+/* Measured shapes for the slider row and the panel header (Spline editor, 8 Dec 2026).
+   Geometry is theirs; colours use our own tokens because their capture was a light theme.
+   Number field 44x24 at x+76, track 93x24 starting at x+124 (4 px gap), thumb 16x24 inside the track,
+   thumb travel 77 px = 93 - 16. Panel header 56 px tall, 28x28 hide button at x+8, name combobox 173x24. */
+
+.inspector70 .i70-slider { display: grid; grid-template-columns: 44px 93px; gap: 4px; align-items: center; min-width: 0; }
+.inspector70 .i70-track { position: relative; height: 24px; width: 93px; border-radius: 6px; background: var(--i70-input); overflow: hidden; }
+.inspector70 .i70-thumb { position: absolute; top: 0; left: 0; width: 16px; height: 24px; border-radius: 6px; background: #ffffff; box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.1); cursor: ew-resize; touch-action: none; }
+.inspector70 .i70-scrub { flex: 0 0 8px; width: 8px; align-self: stretch; cursor: ew-resize; touch-action: none; }
+
+.inspector70 .i70-panel-header { display: flex; align-items: center; gap: 8px; padding: 0 8px; border-bottom: 1px solid var(--i70-border); }
+.inspector70 .i70-hide { display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: #d5d5d5; opacity: 0.6; font-size: 14px; cursor: pointer; }
+.inspector70 .i70-hide:hover { opacity: 1; }
+.inspector70 .i70-name { display: flex; align-items: center; justify-content: space-between; min-width: 0; border: 0; border-radius: 6px; background: var(--i70-input); color: #b3b3b3; font: 11px/12.65px InspectorSpline70, system-ui, sans-serif; padding: 4px 8px; cursor: pointer; }
+.inspector70 .i70-name-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Their combobox: trigger 141x24 in a row, 173x24 in the header, radius 6, label rgba(0,0,0,0.7), chevron
+   14x16 at opacity 0.4. Menu 173 wide, items 165 wide and 25 tall, the selected item 28, scrolls. */
+.inspector70 .i70-combo { display: inline-flex; min-width: 0; }
+.inspector70 .i70-combo > [role='combobox'] { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; padding: 0 6px; border: 0; border-radius: 6px; background: var(--i70-input); color: rgba(0, 0, 0, 0.7); font: 11px/1 InspectorSpline70, system-ui, sans-serif; cursor: pointer; }
+.inspector70 .i70-combo > [role='combobox'][disabled] { cursor: default; opacity: 0.5; }
+.inspector70 .i70-combo-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inspector70 .i70-combo-chev { display: grid; place-items: center; flex: 0 0 auto; width: 14px; height: 16px; opacity: 0.4; }
+.inspector70 .i70-combo-chev::before { content: ''; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; }
+.i70-combo-menu { position: fixed; z-index: 70; box-sizing: border-box; padding: 4px; max-height: 240px; overflow: auto; border-radius: 8px; background: var(--i70-menu, #ffffff); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+.i70-combo-item { display: flex; align-items: center; gap: 6px; width: 100%; height: 25px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: #1a1a1a; font: 11px/1 InspectorSpline70, system-ui, sans-serif; text-align: start; cursor: pointer; }
+.i70-combo-item.selected { height: 28px; }
+.i70-combo-item.selected::before { content: '\2713'; width: 12px; }
+
+/* Their Material Color row: layer combobox 61x21, puck 24x24, hex 42x24, number 46x24 with an 8 px scrub handle. */
+.inspector70 .i70-material-color { display: flex; align-items: center; gap: 6px; }
+.inspector70 .i70-puck { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+.inspector70 .i70-puck::-webkit-color-swatch-wrapper { padding: 0; }
+.inspector70 .i70-puck::-webkit-color-swatch { border: 0; border-radius: 6px; }
+.inspector70 .i70-hex { width: 42px; height: 24px; box-sizing: border-box; padding: 0 6px; border: 0; border-radius: 6px; background: var(--i70-input); color: #b3b3b3; font: 11px/1 InspectorSpline70, system-ui, sans-serif; text-transform: uppercase; }
+.inspector70 .i70-scrub-field { display: inline-flex; align-items: center; gap: 2px; }
+.inspector70 .i70-percent { width: 46px; height: 24px; box-sizing: border-box; padding: 0 6px; border: 0; border-radius: 6px; background: var(--i70-input); color: #b3b3b3; font: 11px/1 InspectorSpline70, system-ui, sans-serif; }
