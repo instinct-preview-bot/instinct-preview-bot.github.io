@@ -1,6 +1,6 @@
 {
-  "checkpoint": "837refit: shadow box follows a moved caster, self-heals on settle",
-  "startupSha256": "9200cfe6036bdffa905899071928c83125e216064cca4ae9ed9a637f42986dad",
+  "checkpoint": "837refit: settle armed by caster count, box returns on removal",
+  "startupSha256": "f1153634103e718103728bf970f5689f88cea963270de2930e6f05f6f7903ab0",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
