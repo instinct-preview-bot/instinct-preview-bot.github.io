@@ -1,6 +1,6 @@
 {
-  "checkpoint": "840verre15 bounded refraction offset",
-  "startupSha256": "00dea0e4b28cabe85223e571c9f8b38dd11a95a82e7c2a486b8cce08dd0f6e57",
+  "checkpoint": "840verre16 footprint-minimum refraction bound",
+  "startupSha256": "e094218f9ac5deaae0b1f268beccf45bee086d27f39abcef3ac114af442cc482",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
