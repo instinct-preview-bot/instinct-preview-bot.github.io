@@ -1,6 +1,6 @@
 {
-  "checkpoint": "measured733-albedo-triple",
-  "startupSha256": "d8ea56afa702fe7217e6a35dcf58635371d5be95846451741c3c0c79a2a745cb",
+  "checkpoint": "gizmo draw set: their handles replace three stock visuals",
+  "startupSha256": "e76e78cf40d157fd9f5e969e5c339b44af73e1b823aed3a297abc0a0a16f1fb1",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
