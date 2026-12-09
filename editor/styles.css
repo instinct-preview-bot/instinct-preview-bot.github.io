@@ -218,6 +218,8 @@ body.right-hidden #topbar .tb-campair { display: none; }
 #topbar .right #zoom-btn { height: 16px; min-height: 16px; line-height: 16px; font-size: 11px; padding: 0; }
 /* فاصلهم بين التكبير وPerformance 13: التكبير ينتهي 867 والزر يبدأ 880، والمجموعة على gap 8. */
 #topbar .right #perf-btn { margin-left: 5px; }
+/* فاصلهم بين Share وExport 7 لا 8: المجموع عندهم 216 من التكبير إلى حدّ Export، والحدّ على 12 من مساحة العرض. */
+#topbar .right > .btn:not(.primary) { margin-right: -1px; }
 #zoom-btn::after { flex: none; }
 
 /* the pair is a direct child of the top bar: .right is positioned at runtime from its own width */
