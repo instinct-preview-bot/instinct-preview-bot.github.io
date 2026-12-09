@@ -16,7 +16,14 @@ body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, s
 .seg button.on { background: var(--bg-panel2); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
 #toolbar-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; }
 /* مركز المجموعة يُحسب على مساحة العرض (#view) لا على النافذة — toolbar.js يضبط left بالبكسل */
-#topbar .right { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
+#topbar .right { position: absolute; top: 0; height: 56px; right: 12px; display: flex; align-items: center; gap: 8px; }
+/* Their bar is three groups: the left column spans the sidebar when it is open and collapses to its own width when it
+   hides; the mode segment starts just past that column; the middle group sits on the canvas centre; the right group is
+   pinned to the window's right edge, which is why it moves when the camera select leaves but not when a panel hides. */
+#topbar .bar-left { position: absolute; top: 0; height: 56px; left: 12px; display: flex; align-items: center; gap: 10px; }
+#topbar #mode-seg { position: absolute; top: 14px; }
+#topbar .bar-left .docname { flex: 0 1 auto; }
+#topbar .bar-left #sidebar-toggle { margin-inline-start: auto; }
 .btn { background: var(--bg-input); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 14px; cursor: pointer; font-size: 12.5px; }
 .btn.primary { background: #e8eaee; color: #17181b; border: none; font-weight: 600; }
 #work { display: grid; grid-template-columns: 320px 1fr 230px; height: calc(100vh - 56px); }
@@ -89,6 +96,10 @@ body.ui-hidden #left, body.ui-hidden #right, body.ui-hidden #timeline { display:
 
 body.left-hidden #work { grid-template-columns: 0 1fr 230px; }
 body.left-hidden #left { display: none; }
+/* Their canvas keeps a 16 px gutter against the window edge only where a panel has gone: with both panels hidden the
+   canvas runs 16..1264 on a 1280 window, and with the panels open it is flush to them. */
+body.left-hidden #stage { margin-inline-start: 16px; }
+body.right-hidden #stage { margin-inline-end: 16px; }
 
 #topbar > .iconbtn + .topmenu { max-height: calc(100vh - 64px); overflow-y: auto; }
 /* Left header cluster (menu, name, sidebar toggle) spans the 320px left column so the toggle sits at its right end (source captures: center x~297). Only where integration71 pins the mode switch at x=336 (>=1600px); narrower windows keep the natural flow so nothing overlaps the title or the 11-icon center toolbar. */

@@ -1,5 +1,5 @@
 {
-  "checkpoint": "gizmo: in-plane ring law, ring thickness 5.6% and pivot disc 14.8%",
+  "checkpoint": "topbar: left column tracks the sidebar, modes follow it, 16px canvas gutter",
   "startupSha256": "637fccf6f63e4f7a5b0870bcc201b277a4b7c49139990831058beaad82c8fd94",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
