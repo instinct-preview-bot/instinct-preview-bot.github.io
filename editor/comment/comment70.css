@@ -1,0 +1,71 @@
+/* Comment mode. Every measurement here comes from their editor: pin 24 px green disc (#539d52) inside a 3 px white
+   ring with a soft shadow and a white corner flag; composer 296x56 on #f7f7f7 with a #ebebeb edge; the panel head is
+   56 px with the count on the left and the filter plus close buttons on the right. */
+.c70-layer { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+.c70-pin { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: #539d52; color: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(0, 0, 0, .28); pointer-events: auto; cursor: pointer;
+  font: 600 11px/24px Inter, system-ui, sans-serif; text-align: center; transform: translate(-50%, -50%); }
+.c70-pin::after { content: ''; position: absolute; right: 1px; bottom: 1px; width: 8px; height: 8px; background: #fff;
+  border-radius: 1px; transform: translate(40%, 40%) rotate(45deg); z-index: -1; }
+.c70-pin.is-active { background: #3f8a3e; }
+.c70-composer { position: absolute; width: 296px; min-height: 56px; box-sizing: border-box; background: #f7f7f7;
+  border: 1px solid #ebebeb; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); pointer-events: auto;
+  display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; }
+.c70-composer textarea { flex: 1; border: 0; background: transparent; resize: none; outline: none; max-height: 96px;
+  font: 13px/18px Inter, system-ui, sans-serif; color: #0d0d0d; }
+.c70-send { width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%; border: 0; background: #ebebeb; color: #b9b9b9;
+  display: grid; place-items: center; cursor: default; }
+.c70-send.is-on { background: #539d52; color: #fff; cursor: pointer; }
+.c70-pop { position: absolute; width: 296px; box-sizing: border-box; background: #fff; color: #0d0d0d; border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .22); pointer-events: auto; padding: 10px; }
+.c70-host { height: 100%; }
+.c70-panel { display: flex; flex-direction: column; height: 100%; background: #fff; color: #0d0d0d; }
+.c70-head { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 16px;
+  font: 600 13px Inter, system-ui, sans-serif; color: #0d0d0d; }
+.c70-hacts { display: flex; gap: 2px; }
+.c70-ib { width: 28px; height: 28px; border: 0; background: transparent; border-radius: 6px; color: #5b5b5b;
+  display: grid; place-items: center; cursor: pointer; }
+.c70-ib:hover { background: #f2f2f2; }
+.c70-list { list-style: none; margin: 0; padding: 0; overflow: auto; }
+.c70-empty { margin: 8px; padding: 16px 12px; border: 1px solid #ededed; border-radius: 10px; text-align: center; }
+.c70-emptyicon { width: 28px; height: 28px; margin: 0 auto 8px; border-radius: 8px; background: #f2f2f2; color: #8a8a8a;
+  display: grid; place-items: center; }
+.c70-emptytitle { font: 600 13px Inter, system-ui, sans-serif; color: #0d0d0d; }
+.c70-emptytext { margin-top: 4px; font: 12px/16px Inter, system-ui, sans-serif; color: #8a8a8a; }
+.c70-card { margin: 8px; padding: 10px 12px; border: 1px solid #ededed; border-radius: 10px; background: #fff;
+  cursor: pointer; }
+.c70-card.is-active { border-color: #539d52; }
+.c70-card.is-resolved { opacity: .6; }
+.c70-cardhead { display: flex; align-items: center; gap: 6px; }
+.c70-meta { font: 500 12px Inter, system-ui, sans-serif; color: #8a8a8a; }
+.c70-avatars { display: flex; }
+.c70-av { width: 18px; height: 18px; border-radius: 50%; background: #539d52; color: #fff; text-align: center;
+  font: 600 10px/18px Inter, system-ui, sans-serif; }
+.c70-unread { width: 6px; height: 6px; border-radius: 50%; background: #539d52; }
+.c70-cardacts { margin-left: auto; display: flex; gap: 2px; opacity: 0; }
+.c70-card:hover .c70-cardacts, .c70-card.is-active .c70-cardacts, .c70-cardacts.is-on { opacity: 1; }
+.c70-pop .c70-cardhead { margin-bottom: 6px; }
+.c70-pop .c70-byline { margin-top: 0; }
+.c70-byline { display: flex; gap: 6px; margin-top: 8px; font: 12px Inter, system-ui, sans-serif; }
+.c70-name { font-weight: 600; color: #0d0d0d; }
+.c70-time { color: #8a8a8a; }
+.c70-msg { margin-top: 4px; font: 13px/18px Inter, system-ui, sans-serif; color: #1a1a1a; }
+.c70-replies { margin-top: 6px; font: 12px Inter, system-ui, sans-serif; color: #8a8a8a; }
+.c70-menu { position: fixed; min-width: 184px; box-sizing: border-box; background: #fff; border: 1px solid #e6e6e6;
+  border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .16); padding: 4px; z-index: 70; pointer-events: auto; }
+.c70-mi { display: flex; width: 100%; align-items: center; height: 28px; padding: 0 8px; border: 0; background: transparent;
+  border-radius: 6px; font: 13px Inter, system-ui, sans-serif; color: #1a1a1a; text-align: left; cursor: pointer; }
+.c70-mi:hover { background: #f2f2f2; }
+.c70-mi[disabled] { color: #b9b9b9; cursor: default; background: transparent; }
+.c70-mi.danger { color: #e5484d; }
+.c70-sep { height: 1px; background: #ededed; margin: 4px 0; }
+.c70-scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .18); display: grid; place-items: center; z-index: 80;
+  pointer-events: auto; }
+.c70-modal { width: 352px; box-sizing: border-box; background: #fff; border-radius: 12px; padding: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .24); font: 13px Inter, system-ui, sans-serif; color: #0d0d0d; }
+.c70-modaltitle { margin: 0 0 8px; font-size: 14px; }
+.c70-modaltext { margin: 0 0 16px; color: #3a3a3a; line-height: 18px; }
+.c70-row { display: flex; gap: 8px; }
+.c70-btn { flex: 1; height: 32px; border-radius: 8px; border: 1px solid #e6e6e6; background: #f7f7f7;
+  font: 500 13px Inter, system-ui, sans-serif; cursor: pointer; }
+.c70-btn.primary { background: #f2504b; border-color: #f2504b; color: #fff; }
