@@ -44,6 +44,12 @@
 #mode-seg button:not(.on):enabled:hover { background: rgba(255,255,255,.05); color: rgba(255,255,255,.92); }
 /* Render: الشاشة تخرج من وضع التحرير فيختفي الجيزمو. لوحة المود نفسها لسه مواصفتها ما وصلتش. */
 body[data-editor-tab="render"] #gizmo { display: none; }
+/* شرائح المعاينة من نفس ملف CSS عندهم: .R_qsTq_chips { display:flex; align-items:center; gap:8px; margin-left:6px }
+   و.R_qsTq_chip { 28x28، radius 6، background var(--color-toolbar)، colour secondary }، والأيقونة 14x14. */
+#mode-seg .mode-chips { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
+#mode-seg .mode-chip { width: 28px; height: 28px; border-radius: 6px; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--bg-panel, rgba(255,255,255,.06)); color: rgba(255,255,255,.7); cursor: pointer; }
+#mode-seg .mode-chip:hover { color: rgba(255,255,255,.92); }
+#mode-seg .mode-chip svg { width: 14px; height: 14px; }
 @media (min-width: 1600px) { #mode-seg { position: absolute; left: 336px; } }
 
 /* Measured desktop action group ends at the viewport/inspector boundary. */
