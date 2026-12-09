@@ -216,6 +216,8 @@ body.right-hidden #topbar .right .tb-campair { display: none; }
 body.right-hidden #topbar .tb-campair { display: none; }
 #topbar .bar-left .docname { flex: none; width: 239px; min-width: 239px; max-width: 239px; }
 #topbar .right #zoom-btn { height: 16px; min-height: 16px; line-height: 16px; font-size: 11px; padding: 0; }
+/* فاصلهم بين التكبير وPerformance 13: التكبير ينتهي 867 والزر يبدأ 880، والمجموعة على gap 8. */
+#topbar .right #perf-btn { margin-left: 5px; }
 #zoom-btn::after { flex: none; }
 
 /* the pair is a direct child of the top bar: .right is positioned at runtime from its own width */
