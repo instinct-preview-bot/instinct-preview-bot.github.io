@@ -25,7 +25,8 @@
 }
 * { box-sizing: border-box }
 body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, sans-serif; background: var(--sp-root-bg); color: var(--text); overflow: hidden; }
-#topbar { position: relative; z-index: 20; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--shell-bg); border-bottom: 1px solid var(--border); }
+/* chrome batch 1: their bar is 44 px, transparent, controls at y=8. Measured in their page at 1280x720 dpr 1. */
+#topbar { position: relative; z-index: 20; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: transparent; }
 #topbar .docname { font-weight: 600; color: var(--text); }
 .iconbtn { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: none; border: none; border-radius: 7px; color: var(--text-dim); cursor: pointer; }
 .iconbtn:hover { background: var(--row-hover); color: var(--text); }
@@ -36,20 +37,22 @@ body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, s
 .seg button.on { background: #ffffff1a; color: var(--text); box-shadow: none; }
 #toolbar-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; }
 /* مركز المجموعة يُحسب على مساحة العرض (#view) لا على النافذة — toolbar.js يضبط left بالبكسل */
-#topbar .right { position: absolute; top: 0; height: 56px; right: 12px; display: flex; align-items: center; gap: 8px; }
+#topbar .right { position: absolute; top: 0; height: 44px; right: 12px; display: flex; align-items: center; gap: 8px; }
 /* Their bar is three groups: the left column spans the sidebar when it is open and collapses to its own width when it
    hides; the mode segment starts just past that column; the middle group sits on the canvas centre; the right group is
    pinned to the window's right edge, which is why it moves when the camera select leaves but not when a panel hides. */
-#topbar .bar-left { position: absolute; top: 0; height: 56px; left: 12px; display: flex; align-items: center; gap: 10px; }
-#topbar #mode-seg { position: absolute; top: 14px; }
+#topbar .bar-left { position: absolute; top: 0; height: 44px; left: 8px; display: flex; align-items: center; gap: 10px; }
+#topbar #mode-seg { position: absolute; top: 8px; }
 #topbar .bar-left .docname { flex: 0 1 auto; }
 #topbar .bar-left #sidebar-toggle { margin-inline-start: auto; }
 /* Their hidden cells carry no Menu button and no document name: the left cluster is the toggle alone, so the modes
    keep the same relationship to the edge they have when the sidebar is open. */
 body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hidden #topbar .docname { display: none; }
-.btn { background: var(--bg-input); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 14px; cursor: pointer; font-size: 12.5px; }
+/* chrome batch 1: their Share is 55x28, 11 px weight 500, text rgba(255,255,255,.7) on rgba(255,255,255,.08),
+   padding 6px 12px. Ours was 53x28 at 11 px weight 400 with 70 percent BLACK text on the dark bar. */
+.btn { background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 11px; font-weight: 500; min-width: 55px; height: 28px; }
 .btn.primary { background: var(--sp-elev-5); color: var(--sp-text); border: none; font-weight: 600; }
-#work { display: grid; grid-template-columns: 320px 1fr 230px; height: calc(100vh - 56px); }
+#work { display: grid; grid-template-columns: 320px 1fr 230px; height: calc(100vh - 44px); }
 .panel { background: var(--bg-panel); overflow-y: auto; }
 #left { background: var(--shell-bg); border-inline-end: 1px solid var(--border); display: flex; flex-direction: column; }
 .tabs { display: flex; gap: 4px; padding: 8px 10px 4px; }
@@ -192,7 +195,7 @@ body.inserts-off #toolbar-center .t70-insert { display: none; }
 #topbar .right .tb-campair .cam-select { width: 173px; min-width: 173px; max-width: 173px; height: 24px; border: none; border-radius: 6px; background: #ffffff0d; color: #ffffffb3; font-size: 11px; font-weight: 400; letter-spacing: .3px; padding: 4px 8px; }
 body.right-hidden #topbar .right .tb-campair { display: none; }
 #right .ins-head:empty { display: none; }
-#zoom-btn { width: 45px; height: 16px; padding: 0; background: none; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: #ffffffeb; cursor: pointer; }
+#zoom-btn { width: 45px; height: 16px; padding: 0; background: none; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; color: rgba(255,255,255,.95); cursor: pointer; }
 #zoom-btn::after { content: ""; width: 8px; height: 8px; background: currentColor; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8'><path d='M4 6l4 4 4-4'/></svg>") center / 8px 8px no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8'><path d='M4 6l4 4 4-4'/></svg>") center / 8px 8px no-repeat; }
 /* outliner search row: their 261x32 field, 6 px gap, 32x32 filter button ending 8 px from the panel edge */
 #left .search { position: relative; margin: 4px 8px 8px 12px; gap: 6px; align-items: center; }
@@ -206,15 +209,15 @@ body.right-hidden #topbar .right .tb-campair { display: none; }
 
 /* measured placement: the right-hand pair is pinned to the top bar's right edge (12 px), not to .right,
    whose offset is set at runtime. Their numbers: Hide Inspector 28x28 at x1059, 8 px gap, select 173x24 ending at 1268. */
-#topbar .tb-campair { position: absolute; top: 0; right: 12px; height: 56px; display: flex; align-items: center; gap: 8px; }
+#topbar .tb-campair { position: absolute; top: 0; right: 12px; height: 44px; display: flex; align-items: center; gap: 8px; }
 #topbar .right .tb-campair { position: absolute; right: 12px; }
 body.right-hidden #topbar .tb-campair { display: none; }
 #topbar .bar-left .docname { flex: none; width: 239px; min-width: 239px; max-width: 239px; }
-#topbar .right #zoom-btn { height: 16px; min-height: 16px; line-height: 16px; font-size: 12px; padding: 0; }
+#topbar .right #zoom-btn { height: 16px; min-height: 16px; line-height: 16px; font-size: 11px; padding: 0; }
 #zoom-btn::after { flex: none; }
 
 /* the pair is a direct child of the top bar: .right is positioned at runtime from its own width */
-#topbar > .tb-campair { position: absolute; top: 0; right: 12px; height: 56px; display: flex; align-items: center; gap: 8px; }
+#topbar > .tb-campair { position: absolute; top: 0; right: 12px; height: 44px; display: flex; align-items: center; gap: 8px; }
 #left .search .filter-menu .frow { border: none; background: none; width: 100%; text-align: start; cursor: pointer; }
 #left .search .filter-menu .frow:hover { background: #ffffff08; }
 #left .search .filter-menu .frow.on { background: #ffffff0d; }

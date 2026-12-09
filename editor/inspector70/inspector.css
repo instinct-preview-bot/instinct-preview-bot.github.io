@@ -42,3 +42,23 @@
 .inspector70 .i70-slice input[type=range]::-moz-range-thumb { width:16px; height:24px; border:0; border-radius:6px; background:var(--border); cursor:ew-resize; }
 
 .i70-error:empty{display:none}.i70-error{grid-column:1/-1;padding:6px;background:#39242a;color:#ffb9ad;white-space:normal;line-height:1.4}
+
+/* inspector batch 1: the rows their scene panel carries - section switch, BG colour puck + hex + percent, the Play
+   Camera row, and the two measured widths for Auto Zoom and Snapping. Toggle geometry is the measured 32x16 radius 20
+   with a 12 px knob on a 16 px travel; the ON fill was never captured, so the track keeps its rest fill. */
+.inspector70 .rsec > header { display:flex; align-items:center; }
+.inspector70 .i70-toggle { width:32px; height:16px; border:0; border-radius:20px; background:rgba(255,255,255,.08); position:relative; padding:0; margin-left:auto; cursor:pointer; flex:none; }
+.inspector70 .i70-toggle::after { content:''; position:absolute; top:2px; left:2px; width:12px; height:12px; border-radius:50%; background:#fff; transition:left .12s ease; }
+.inspector70 .i70-toggle[aria-checked=true]::after { left:18px; }
+.inspector70 .i70-toggle:disabled { opacity:.45; cursor:not-allowed; }
+.inspector70 .i70-bg-row { display:flex; align-items:center; gap:6px; }
+.inspector70 .i70-bg-row > span:first-child { flex:1; }
+.inspector70 .i70-puck { width:15px; height:15px; border-radius:50%; overflow:hidden; border:1px solid var(--text-dim); flex:none; position:relative; }
+.inspector70 .i70-puck-input { width:24px; height:24px; border:0; padding:0; margin:-4px; background:none; cursor:pointer; }
+.inspector70 .i70-hex { width:64px; height:24px; border:0; border-radius:6px; background:var(--bg-input); color:var(--text); font:11px InspectorSpline70,system-ui,sans-serif; padding:2px 6px; text-align:left; }
+.inspector70 .i70-pct { width:44px; text-align:right; }
+.inspector70 .i70-camera-row { display:flex; align-items:center; gap:6px; padding:6px 12px; border-bottom:1px solid var(--i70-border); }
+.inspector70 .i70-cam-icon { width:16px; height:16px; border:1px solid var(--text-dim); border-radius:3px; flex:none; position:relative; }
+.inspector70 .i70-cam-icon::after { content:''; position:absolute; right:-5px; top:4px; border:4px solid transparent; border-left-color:var(--text-dim); }
+.inspector70 .i70-auto-zoom { max-width:80px; }
+.inspector70 .i70-snapping { min-width:120px; }
