@@ -50,7 +50,7 @@ body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, s
 body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hidden #topbar .docname { display: none; }
 /* chrome batch 1: their Share is 55x28, 11 px weight 500, text rgba(255,255,255,.7) on rgba(255,255,255,.08),
    padding 6px 12px. Ours was 53x28 at 11 px weight 400 with 70 percent BLACK text on the dark bar. */
-.btn { background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 11px; font-weight: 500; min-width: 55px; height: 28px; }
+.btn { background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 11px; font-weight: 500; height: 28px; }
 .btn.primary { background: var(--sp-elev-5); color: var(--sp-text); border: none; font-weight: 600; }
 #work { display: grid; grid-template-columns: 320px 1fr 230px; height: calc(100vh - 44px); }
 .panel { background: var(--bg-panel); overflow-y: auto; }

@@ -50,6 +50,9 @@
 @media (min-width: 1600px) { #topbar .right { margin-right: 234px; } }
 /* chrome batch 1: this rule was painting Share and Export 70 percent BLACK on the dark bar - the readability defect.
    Their Share is text rgba(255,255,255,.7) on rgba(255,255,255,.08), padding 6px 12px, 11 px weight 500, 55x28. */
-#topbar .right > .btn { border-radius: 6px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); font-size: 11px; font-weight: 500; padding: 6px 12px; height: 28px; min-width: 55px; border: none; }
+#topbar .right > .btn { border-radius: 6px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); font-size: 11px;
+  font-weight: 500; padding: 6px 12px; height: 28px; width: 55px; border: none; }
+/* their Export is 60x28 with 4px 12px padding; Share is 55x28 with 6px 12px. */
+#topbar .right > .btn.primary { width: 60px; padding: 4px 12px; }
 #topbar .right > .btn.primary { background: var(--sp-elev-5); color: var(--sp-text); }
-#topbar .right > #zoom-btn { background: transparent; color: rgba(255,255,255,.95); font-size: 11px; font-weight: 400; }
+#topbar .right > #zoom-btn { background: transparent; color: rgba(255,255,255,.95); font-size: 11px; font-weight: 400; width: 45px; }
