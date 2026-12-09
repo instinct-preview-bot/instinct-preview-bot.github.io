@@ -56,3 +56,16 @@
 #topbar .right > .btn.primary { width: 60px; padding: 4px 12px; }
 #topbar .right > .btn.primary { background: var(--sp-elev-5); color: var(--sp-text); }
 #topbar .right > #zoom-btn { background: transparent; color: rgba(255,255,255,.95); font-size: 11px; font-weight: 400; width: 45px; }
+
+/* chrome batch 1: their object selector is a button plus popover, 173x24, radius 6, background #ffffff0d, text 11px
+   #ffffffb3, chevron at the right. The popover is theirs in shape only where it was measured: an anchored panel with
+   25 px rows and the current row marked. */
+#topbar .cam-holder { position: relative; display: inline-flex; }
+#topbar .cam-btn { width: 173px; height: 24px; border: 0; border-radius: 6px; background: #ffffff0d; color: #ffffffb3; font: 11px InspectorSpline70, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; cursor: pointer; }
+#topbar .cam-btn-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+#topbar .cam-btn-chev { width: 8px; height: 8px; flex: none; background: currentColor; opacity: .6; clip-path: polygon(0 25%, 100% 25%, 50% 75%); }
+#topbar .cam-menu { position: absolute; top: 28px; right: 0; z-index: 40; min-width: 173px; padding: 6px; background: var(--sp-menu-bg); border: 1px solid var(--sp-border-strong); border-radius: 8px; box-shadow: 0 6px 24px #00000080; }
+#topbar .cam-row { display: block; width: 100%; height: 25px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: #ffffffb3; font: 11px InspectorSpline70, system-ui, sans-serif; text-align: left; cursor: pointer; }
+#topbar .cam-row:hover { background: #ffffff0d; }
+#topbar .cam-row[aria-selected="true"] { color: #ffffff; }
+#topbar .tb-campair #inspector-toggle { width: 28px; height: 28px; }
