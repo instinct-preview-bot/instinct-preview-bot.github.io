@@ -140,3 +140,14 @@ body[data-editor-tab="shader"] #timeline { display: none; }
 .m70-list { display: flex; flex-direction: column; gap: 1px; margin-top: 6px; }
 .m70-item { text-align: start; border: 0; background: none; color: rgba(255,255,255,.86); font-size: 11px; height: 22px; padding: 0 8px; border-radius: 4px; cursor: pointer; letter-spacing: inherit; }
 .m70-item:hover { background: rgba(255,255,255,.08); }
+.m70-card { position: absolute; left: 176px; top: 226px; width: 266px; background: #1d1d1d; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 6px 0; }
+.m70-cardhead { height: 34px; display: flex; align-items: center; padding: 0 14px; color: rgba(255,255,255,.92); font-size: 12px; font-weight: 600; }
+.m70-nrow { height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 14px; color: rgba(255,255,255,.86); font-size: 11px; }
+.m70-nrow > span:nth-child(2) { flex: 1 1 auto; }
+.m70-dot { width: 8px; height: 8px; border-radius: 50%; background: #8a8f98; }
+.m70-dot.color { background: #e0a33a; } .m70-dot.socket { background: #3ba55d; }
+.m70-swatch { width: 76px; height: 22px; border-radius: 5px; background: #4a4f57; }
+.m70-field { width: 76px; height: 22px; border: 0; border-radius: 5px; background: rgba(255,255,255,.06); color: rgba(255,255,255,.92); font-size: 11px; padding: 0 8px; letter-spacing: inherit; }
+.m70-group { height: 34px; display: flex; align-items: center; padding: 0 14px; margin-top: 6px; border-top: 1px solid rgba(255,255,255,.06); color: rgba(255,255,255,.86); font-size: 11px; }
+.m70-matname { width: 124px; height: 23px; display: flex; align-items: center; padding: 0 10px; border-radius: 6px; background: rgba(255,255,255,.06); color: rgba(255,255,255,.92); font-size: 11px; }
+.m70-unpin { width: 46px; height: 26px; border: 0; border-radius: 6px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.92); font-size: 11px; cursor: pointer; letter-spacing: inherit; }
