@@ -1,6 +1,6 @@
 {
-  "checkpoint": "gizmo: their handles drawn in sRGB",
-  "startupSha256": "b2bb98622b0db451e2839ca7721569e19cf92a364c3b01533fb37912b29c1b44",
+  "checkpoint": "gizmo size 0.602",
+  "startupSha256": "ed501251ac8ac1d14d6a343168368c89525f1e771eb3dd012a1071723d42bba9",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
