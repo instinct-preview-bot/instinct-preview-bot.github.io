@@ -100,6 +100,8 @@ body[data-editor-tab="render"] #view { visibility: hidden; }
 .r70-select, .r70-num { background: rgba(255,255,255,.06); border: 0; border-radius: 6px; color: rgba(255,255,255,.92); font-size: 11px; height: 24px; padding: 0 8px; letter-spacing: inherit; }
 .r70-num { width: 64px; text-align: right; }
 .r70-slider { display: flex; align-items: center; gap: 6px; }
+.r70-array { display: flex; align-items: center; gap: 6px; }
+.r70-array .r70-num { width: 56px; }
 .r70-slider .r70-num { width: 44px; }
 .r70-track { width: 93px; height: 24px; display: flex; align-items: center; }
 .r70-range { width: 93px; height: 24px; margin: 0; }
