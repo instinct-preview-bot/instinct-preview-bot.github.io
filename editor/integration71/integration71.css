@@ -113,3 +113,10 @@ body[data-editor-tab="render"] #view { visibility: hidden; }
 .r70-stage { position: relative; }
 .r70-surface { position: absolute; left: 0; top: 0; width: 700px; height: 676px; background: #101010; }
 .r70-preview { position: absolute; left: 0; top: 0; width: 400px; height: 225px; background: #181818; }
+
+.r70-bares { padding: 0 10px; }
+.r70-sw { width: 26px; height: 16px; border-radius: 8px; border: 0; background: rgba(255,255,255,.16); padding: 1px; display: flex; align-items: center; cursor: pointer; }
+.r70-sw.on { background: rgba(255,255,255,.5); }
+.r70-knob { width: 14px; height: 14px; border-radius: 50%; background: #e6e6e6; transition: transform .12s; }
+.r70-sw.on .r70-knob { transform: translateX(10px); }
+.r70-blank { width: 64px; height: 24px; border-radius: 6px; background: rgba(255,255,255,.04); }
