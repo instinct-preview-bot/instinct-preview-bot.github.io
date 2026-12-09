@@ -89,3 +89,6 @@
 .ctx70 .t70-menu-sep { height: 1px; flex: none; margin: 3px 0 4px; background: rgb(44,44,44); }
 .ctx70.is-canvas { width: 210px; min-width: 210px; }
 .ctx70.is-scene { width: 85px; min-width: 85px; }
+
+/* Create New Object menu, their measured box: [619,54,210,472], 1151 px of rows scrolling inside it */
+.t70-create-menu { width: 210px; min-width: 210px; max-height: 472px; left: 103px !important; top: 40px !important; }

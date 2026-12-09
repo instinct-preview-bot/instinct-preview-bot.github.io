@@ -210,3 +210,5 @@ body.right-hidden #topbar .tb-campair { display: none; }
 #left .search .filter-menu .frow { border: none; background: none; width: 100%; text-align: start; cursor: pointer; }
 #left .search .filter-menu .frow:hover { background: rgba(0,0,0,.03); }
 #left .search .filter-menu .frow.on { background: rgba(0,0,0,.05); }
+#left .search .filter-btn[data-badge]::after { content: attr(data-badge); position: absolute; top: 2px; right: 2px; min-width: 12px; height: 12px; padding: 0 3px; border-radius: 6px; background: #000; color: #fff; font-size: 9px; line-height: 12px; text-align: center; }
+#left .search .filter-btn { position: relative; }
