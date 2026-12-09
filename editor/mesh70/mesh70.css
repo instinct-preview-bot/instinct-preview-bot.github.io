@@ -1,6 +1,6 @@
 /* mesh70: أنماط محصورة بالميزة — متغيرات مع fallbacks محلية من قياسات الدليل (لقطات Dark 22 نوفمبر) */
 .mesh70-panel { display: flex; flex-direction: column; gap: 6px; padding: 6px 0; color: var(--mesh70-text, #c1c1c1); font-size: 12px; }
-.mesh70-btn { background: var(--mesh70-btn-bg, #2f2f2f); color: var(--mesh70-text, #c1c1c1); border: 1px solid var(--mesh70-btn-border, #1d1d1d); border-radius: 6px; height: 28px; padding: 0 10px; cursor: pointer; font-size: 12px; }
+.mesh70-btn { background: var(--mesh70-btn-bg, var(--bg-input)); color: var(--mesh70-text, #c1c1c1); border: 1px solid var(--mesh70-btn-border, #1d1d1d); border-radius: 6px; height: 28px; padding: 0 10px; cursor: pointer; font-size: 12px; }
 .mesh70-btn:hover { background: var(--mesh70-btn-hover, #3a3a3a); }
 .mesh70-btn--active { background: var(--mesh70-accent, #22c55e); color: #0b0f0c; border-color: var(--mesh70-accent, #22c55e); }
 .mesh70-btn--primary { background: var(--mesh70-accent, #22c55e); color: #0b0f0c; border-color: var(--mesh70-accent, #22c55e); }

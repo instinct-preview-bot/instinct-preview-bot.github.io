@@ -1,15 +1,30 @@
 /* قشرة المحرر — لغة بصرية مطابقة لبنية محرر Spline المرجعي (دراسة شكل فقط؛ كل العناصر مرسومة نظيفة) */
+/* Their token table, taken from their editor: black alpha over white, 348 resolved properties on :root. The palette is
+   the tokens, not the rendered greys, so every surface here is one of their steps and none is a colour of ours. */
 :root {
-  --bg-panel: #1e1e1e; --bg-panel2: #252525; --bg-input: #292929; --border: #292929;
-  --text: #d5d5d5; --text-dim: #a1a1a1; --accent: #4f7cff; --row-hover: #292929; --row-active: #2d3547;
+  color-scheme: light;
+  --sp-elev-1: rgba(0,0,0,.031); --sp-elev-2: rgba(0,0,0,.051); --sp-elev-3: rgba(0,0,0,.078);
+  --sp-elev-4: rgba(0,0,0,.122); --sp-elev-5: rgba(0,0,0,.2); --sp-elev-6: rgba(0,0,0,.4);
+  --sp-text: #000; --sp-text-primary: rgba(0,0,0,.929); --sp-text-secondary: rgba(0,0,0,.8);
+  --sp-text-tertiary: rgba(0,0,0,.631); --sp-placeholder: rgba(0,0,0,.439); --sp-label: rgba(0,0,0,.302);
+  --sp-label-group: rgba(0,0,0,.6); --sp-accent: rgba(0,0,0,.2); --sp-accent-text: #000;
+  --sp-separator: rgba(0,0,0,.078); --sp-border: rgba(0,0,0,.051); --sp-border-strong: rgba(0,0,0,.078);
+  --sp-sidebar-edge: rgba(0,0,0,.122); --sp-panel-shadow: rgba(0,0,0,.102);
+  --sp-menu-bg: #fff; --sp-menu-hover: rgba(220,220,220,.949);
+  --sp-input-bg: rgba(0,0,0,.051); --sp-input-hover: rgba(0,0,0,.09); --sp-thumb: #a0a0a0;
+  --sp-root-bg: #fafafa;
+  /* our semantic names, mapped onto their steps so the whole shell follows one ladder */
+  --bg-panel: var(--sp-menu-bg); --bg-panel2: var(--sp-root-bg); --bg-input: var(--sp-input-bg); --border: var(--sp-border-strong);
+  --text: var(--sp-text-primary); --text-dim: var(--sp-text-tertiary); --accent: var(--sp-accent-text);
+  --row-hover: var(--sp-elev-1); --row-active: var(--sp-accent);
 }
 * { box-sizing: border-box }
-body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, sans-serif; background: #101114; color: var(--text); overflow: hidden; }
+body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, sans-serif; background: var(--sp-root-bg); color: var(--text); overflow: hidden; }
 #topbar { position: relative; z-index: 20; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--bg-panel); border-bottom: 1px solid var(--border); }
 #topbar .docname { font-weight: 600; color: var(--text); }
 .iconbtn { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: none; border: none; border-radius: 7px; color: var(--text-dim); cursor: pointer; }
 .iconbtn:hover { background: var(--row-hover); color: var(--text); }
-.iconbtn.active { background: #2b3346; color: #7aa2ff; }
+.iconbtn.active { background: var(--sp-elev-5); color: var(--sp-text); }
 .iconbtn svg { width: 17px; height: 17px; }
 .seg { display: flex; background: var(--bg-input); border-radius: 8px; padding: 2px; }
 .seg button { border: none; background: none; color: var(--text-dim); padding: 4px 14px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
@@ -28,7 +43,7 @@ body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, s
    keep the same relationship to the edge they have when the sidebar is open. */
 body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hidden #topbar .docname { display: none; }
 .btn { background: var(--bg-input); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 14px; cursor: pointer; font-size: 12.5px; }
-.btn.primary { background: #e8eaee; color: #17181b; border: none; font-weight: 600; }
+.btn.primary { background: var(--sp-elev-5); color: var(--sp-text); border: none; font-weight: 600; }
 #work { display: grid; grid-template-columns: 320px 1fr 230px; height: calc(100vh - 56px); }
 .panel { background: var(--bg-panel); overflow-y: auto; }
 #left { border-inline-end: 1px solid var(--border); display: flex; flex-direction: column; }
@@ -41,8 +56,13 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
 #outliner { flex: 1; padding: 2px 6px; }
 #outliner .node { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; cursor: pointer; color: var(--text-dim); }
 #outliner .node svg { width: 15px; height: 15px; flex: none; }
-#outliner .node:hover { background: var(--row-hover); color: var(--text); }
-#outliner .node.selected { background: var(--row-active); color: var(--text); }
+#outliner .node:hover { background: var(--sp-elev-1); color: var(--sp-text); }
+#outliner .node.selected { background: var(--sp-accent); color: var(--sp-accent-text); }
+/* scene rows carry class "sel", not "selected", and they live in #sceneList outside #outliner - without these they had
+   no row styling at all, so a selected scene row showed nothing. Same fill and hover as their rows. */
+#outliner .node.sel, #sceneList .node.sel { background: var(--sp-accent); color: var(--sp-accent-text); }
+#sceneList .node { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; cursor: pointer; color: var(--text-dim); }
+#sceneList .node:hover { background: var(--sp-elev-1); color: var(--sp-text); }
 #outliner .rename { flex: 1; background: var(--bg-input); color: var(--text); border: 1px solid var(--accent); border-radius: 5px; padding: 2px 6px; font-size: 12.5px; }
 #right { border-inline-start: 1px solid var(--border); }
 .rsec { border-bottom: 1px solid var(--border); }
@@ -67,7 +87,7 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
 #gizmo { position: absolute; bottom: 126px; inset-inline-end: 14px; width: 74px; height: 74px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; display: grid; place-items: center; opacity: .92; }
 #stage .roundbtns { position: absolute; bottom: 208px; inset-inline-end: 14px; display: flex; gap: 8px; }
 #stage .roundbtns button { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; display: grid; place-items: center; }
-#hud { position: absolute; bottom: 122px; inset-inline-start: 12px; font-size: 11.5px; color: var(--text-dim); background: rgba(27,28,31,.85); padding: 4px 10px; border-radius: 6px; }
+#hud { position: absolute; bottom: 122px; inset-inline-start: 12px; font-size: 11.5px; color: var(--text-dim); background: rgba(255,255,255,.92); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; }
 .tbmenu { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); background: var(--bg-panel2); border: 1px solid var(--border); border-radius: 9px; padding: 5px; display: flex; flex-direction: column; min-width: 150px; box-shadow: 0 8px 24px rgba(0,0,0,.5); z-index: 30; }
 .tbmenu button { background: none; border: none; color: var(--text); text-align: start; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
 .tbmenu button:hover { background: var(--row-hover); }
@@ -76,7 +96,7 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
 
 #timeline { position: absolute; bottom: 0; left: 0; right: 0; height: 112px; background: var(--bg-panel); border-top: 1px solid var(--border); display: flex; flex-direction: column; }
 .tl-key { position: absolute; top: 9px; width: 11px; height: 11px; padding: 0; border: none; border-radius: 3px; background: var(--accent); transform: rotate(45deg); cursor: pointer; }
-.tl-key:hover { background: #7aa2ff; }
+.tl-key:hover { background: var(--sp-text); }
 #outliner .node .nicon svg { width: 15px; height: 15px; display: block; }
 #outliner .node .nname { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #outliner .node .eye { opacity: 0; background: none; border: none; color: var(--text-dim); cursor: pointer; width: 22px; height: 22px; padding: 2px; }
@@ -93,7 +113,7 @@ body.ui-hidden #left, body.ui-hidden #right, body.ui-hidden #timeline { display:
 #codepanel[hidden] { display: none; }
 .cp-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--border); }
 .cp-bar span { flex: 1; font-weight: 600; }
-#code-editor { flex: 1; background: #14171d; color: #d5dbe5; border: none; outline: none; resize: none; padding: 10px; font: 12px/1.5 ui-monospace, monospace; }
+#code-editor { flex: 1; background: #14171d; color: var(--text); border: none; outline: none; resize: none; padding: 10px; font: 12px/1.5 ui-monospace, monospace; }
 #code-output { max-height: 90px; overflow: auto; margin: 0; padding: 8px 10px; border-top: 1px solid var(--border); font: 11px ui-monospace, monospace; white-space: pre-wrap; }
 #code-output.ok { color: #3ecf6e; } #code-output.err { color: #ff6b6b; }
 
@@ -112,7 +132,7 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 
 /* شريط Spline: مفتاح Timeline 56x28 بمقبض وأيقونتين (سهم/مؤقّت) — مقاس من عنصرهم نفسه */
 #topbar .tl-switch { position: relative; width: 56px; height: 28px; padding: 0; border: none; border-radius: 14px; background: var(--bg-input); display: flex; align-items: center; justify-content: space-around; cursor: pointer; color: var(--text-dim); }
-#topbar .tl-switch .thumb { position: absolute; top: 2px; left: 2px; width: 25px; height: 24px; border-radius: 6px; background: rgba(255, 255, 255, .16); transition: left .15s ease; }
+#topbar .tl-switch .thumb { position: absolute; top: 2px; left: 2px; width: 25px; height: 24px; border-radius: 6px; background: var(--sp-thumb); transition: left .15s ease; }
 #topbar .tl-switch[aria-checked="true"] .thumb { left: 29px; }
 #topbar .tl-switch .tl-ico { position: relative; z-index: 1; display: inline-flex; }
 #topbar .tl-switch .tl-ico svg { width: 16px; height: 16px; }
