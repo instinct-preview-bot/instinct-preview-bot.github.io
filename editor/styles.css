@@ -237,3 +237,8 @@ body { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-syst
 @font-face { font-family: "SplineSans"; src: url("./fonts/spline-sans-static-light.woff2") format("woff2"); font-display: swap; font-weight: 400; font-style: normal; }
 @font-face { font-family: "SplineSans"; src: url("./fonts/spline-sans-static-regular.woff2") format("woff2"); font-display: swap; font-weight: 500; font-style: normal; }
 @font-face { font-family: "SplineSans"; src: url("./fonts/spline-sans-static-medium.woff2") format("woff2"); font-display: swap; font-weight: 600; font-style: normal; }
+
+/* تتبّعهم: --letter-spacing .3px على مستوى الجذر، والقواعد تستهلكه مع بديل .3px للشريط والأزرار، وبديل 0 لعناوين
+   اللوحات. body عندهم يحسب normal، والشريط وما تحته يحسب .3px، فالمتغيّر يُعرَّف هنا ويُستهلك على #topbar. */
+:root { --letter-spacing: .3px; }
+#topbar { letter-spacing: var(--letter-spacing, .3px); }
