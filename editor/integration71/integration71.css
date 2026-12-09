@@ -32,18 +32,18 @@
   #topbar .docname { padding-top: 3px; }
   #hud { max-width: calc(100% - 24px); max-height: 34px; overflow: auto; }
 }
-#mode-seg { background: none; padding: 0; gap: 2px; }
-/* عرض الأزرار عندهم: Preview 71، Edit 49، Code 56، بمجاميع 180 للقطعة */
-#mode-seg button[data-mode="preview"] { width: 71px; }
-#mode-seg button[data-mode="edit"] { width: 49px; }
-#mode-seg button[data-mode="code"] { width: 56px; }
-#mode-seg button { padding: 5px 0; text-align: center; }
-#mode-seg button { font-family: Arial, sans-serif; font-size: 11px; padding: 5px 16px; height: 28px; line-height: 18px; }
-/* chrome batch 1: their active pill is white at 10 percent, not black, and their tabs are 11 px weight 500 with
-   Preview at 70 percent white and the active tab at 95 percent. */
-#mode-seg button.on { background: rgba(255,255,255,.1); box-shadow: none; }
-#mode-seg button { font-weight: 500; color: rgba(255,255,255,.7); }
-#mode-seg button.on { color: rgba(255,255,255,.95); }
+/* القطعة من CSS عندهم (editorcss/10ji2u75ztiv1.css): .R_qsTq_tabs { display:flex; align-items:center; gap:2px;
+   height:28px } ولا عرض للقطعة في أي قاعدة - 322 مجموع خمسة أزرار وأربع فواصل 2. وكل زر .R_qsTq_tab: height 100%,
+   padding 0 14px, font-size 11px, weight 500, line-height 1, radius var(--radius-button-small,6px) = 6px,
+   background شفاف، بلا إطار، colour var(--color-text-secondary). */
+#mode-seg { background: none; padding: 0; gap: 2px; display: flex; align-items: center; height: 28px; }
+#mode-seg button { text-align: center; }
+#mode-seg button { font-family: Arial, sans-serif; font-size: 11px; font-weight: 500; padding: 0 14px; height: 100%; line-height: 1; border: 0; border-radius: 6px; background: transparent; color: rgba(255,255,255,.7); cursor: pointer; }
+/* active: background var(--highlight-color) = #ffffff1a، والنص #ffffffeb. hover: color-mix(highlight 50%) = #ffffff0d. */
+#mode-seg button.on { background: rgba(255,255,255,.1); box-shadow: none; color: rgba(255,255,255,.92); }
+#mode-seg button:not(.on):enabled:hover { background: rgba(255,255,255,.05); color: rgba(255,255,255,.92); }
+/* Render: الشاشة تخرج من وضع التحرير فيختفي الجيزمو. لوحة المود نفسها لسه مواصفتها ما وصلتش. */
+body[data-editor-tab="render"] #gizmo { display: none; }
 @media (min-width: 1600px) { #mode-seg { position: absolute; left: 336px; } }
 
 /* Measured desktop action group ends at the viewport/inspector boundary. */
