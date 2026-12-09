@@ -124,4 +124,14 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 #topbar #inspector-toggle { width: 28px; height: 28px; }
 /* مُنتقي الكاميرا في طرف الشريط الأيمن كما عندهم (173x24، فتحة 6px، خط 12px) */
 #topbar .cam-select { height: 24px; min-width: 173px; max-width: 173px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text); font-size: 12px; padding: 0 6px; }
+/* their inspector header row: hide button first, camera select filling the rest of the row */
+#right .ins-head { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px 0 8px; border-bottom: 1px solid var(--border); }
+#right .ins-head .iconbtn { flex: 0 0 auto; width: 28px; height: 28px; }
+#right .ins-head .cam-select { flex: 1 1 auto; min-width: 0; max-width: none; height: 24px; }
+/* زر إظهار المفتّش: 28x28 على يمين الشريط، حدّه الأيمن 16 من حدّ النافذة، ويظهر فقط والمفتّش مخفيّ */
+#show-inspector { position: absolute; top: 14px; right: 16px; width: 28px; height: 28px; }
+#show-inspector[hidden] { display: none; }
+/* أزرار الإدراج الأربعة تظهر فقط والمفتّش مخفيّ، كما في شريطهم */
+#toolbar-center .t70-insert { display: none; }
+body.right-hidden #toolbar-center .t70-insert { display: grid; }
 #perf-btn svg { width: 16px; height: 16px; }
