@@ -15,7 +15,7 @@
 <link id="comment70-css" rel="stylesheet" href="./comment/comment70.css">
   <link rel="stylesheet" href="./integration71/integration71.css">
   <link rel="stylesheet" data-timeline70="1" href="./timeline70/timeline70.css">
-<script>(function(){var h='1ee45d30a1';fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.startup&&j.startup!==h){var k='sv'+j.startup;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.startup)}}).catch(function(){})})()</script><link rel="stylesheet" href="./offline665/status.css"></head>
+<script>(function(){var h='29a372b605';fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.startup&&j.startup!==h){var k='sv'+j.startup;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.startup)}}).catch(function(){})})()</script><link rel="stylesheet" href="./offline665/status.css"></head>
 <body>
 <header id="topbar">
   <div class="bar-left">
@@ -39,7 +39,8 @@
 <div id="work">
   <aside id="left" class="panel">
     <div class="tabs"><button class="on">Objects</button><button disabled title="Not connected: asset library is not available">Assets</button></div>
-    <div class="sec-head"><span>Scenes</span><button class="iconbtn" id="add-scene-btn" title="Add scene"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></button></div>
+    <input type="checkbox" id="scenes-fold" class="fold-cb" hidden>
+    <div class="sec-head"><span>Scenes</span><span class="sech-actions"><label class="iconbtn chevbtn" for="scenes-fold" title="Collapse scenes"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></label><button class="iconbtn" id="add-scene-btn" title="Add scene"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></button></span></div>
     <div id="sceneList"></div>
     <div class="search"><input id="outliner-search" placeholder="Search"></div>
     <div id="outliner"></div>
@@ -62,6 +63,6 @@
   <div id="timeline" hidden class="t70-hidden"></div>
 </div>
 <span id="selinfo" hidden></span>
-<script type="module" src="./assets/startup.1ee45d30a1.js"></script>
+<script type="module" src="./assets/startup.29a372b605.js"></script>
 <script defer src="./offline665/entry.js"></script></body>
 </html>

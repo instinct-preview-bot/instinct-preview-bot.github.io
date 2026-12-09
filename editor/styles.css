@@ -173,3 +173,37 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 body.right-hidden #toolbar-center .t70-insert { display: grid; }
 body.inserts-off #toolbar-center .t70-insert { display: none; }
 #perf-btn svg { width: 16px; height: 16px; }
+
+/* top bar: their measured geometry (title container, right-hand pair, zoom control) */
+#topbar .bar-left { gap: 0; }
+#topbar .bar-left > .iconbtn:first-child { width: 28px; height: 28px; }
+#topbar .docname { flex: 0 0 239px; width: 239px; max-width: 239px; margin-inline-start: 0; font-family: "Spline Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .3px; color: rgba(0,0,0,.95); }
+#topbar .bar-left #sidebar-toggle { margin-inline-start: 15px; }
+#topbar .right .tb-campair { display: flex; align-items: center; gap: 8px; }
+#topbar .right .tb-campair #inspector-toggle { width: 28px; height: 28px; border: none; border-radius: 6px; background: none; }
+#topbar .right .tb-campair .cam-select { width: 173px; min-width: 173px; max-width: 173px; height: 24px; border: none; border-radius: 6px; background: rgba(0,0,0,.05); color: rgba(0,0,0,.7); font-size: 11px; font-weight: 400; letter-spacing: .3px; padding: 4px 8px; }
+body.right-hidden #topbar .right .tb-campair { display: none; }
+#right .ins-head:empty { display: none; }
+#zoom-btn { width: 45px; height: 16px; padding: 0; background: none; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: rgba(0,0,0,.7); cursor: pointer; }
+#zoom-btn::after { content: ""; width: 8px; height: 8px; background: currentColor; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8'><path d='M4 6l4 4 4-4'/></svg>") center / 8px 8px no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8'><path d='M4 6l4 4 4-4'/></svg>") center / 8px 8px no-repeat; }
+/* outliner search row: their 261x32 field, 6 px gap, 32x32 filter button ending 8 px from the panel edge */
+#left .search { position: relative; margin: 4px 8px 8px 12px; gap: 6px; align-items: center; }
+#left .search input { width: 261px; height: 32px; padding: 0 10px; background: rgba(0,0,0,.05); border: none; border-radius: 6px; font-size: 12.5px; }
+#left .search .filter-btn { width: 32px; height: 32px; flex: none; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 6px; background: none; color: rgba(0,0,0,.63); cursor: pointer; }
+#left .search .filter-btn:hover { background: rgba(0,0,0,.03); }
+#left .search .filter-btn svg { width: 16px; height: 16px; }
+#left .search .filter-menu { position: absolute; top: 38px; right: 0; z-index: 30; min-width: 168px; padding: 6px; background: #fff; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.14); }
+#left .search .filter-menu .frow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px; border-radius: 6px; font-size: 12.5px; color: rgba(0,0,0,.7); }
+#left .search .filter-menu .frow b { font-weight: 400; color: rgba(0,0,0,.5); }
+
+/* measured placement: the right-hand pair is pinned to the top bar's right edge (12 px), not to .right,
+   whose offset is set at runtime. Their numbers: Hide Inspector 28x28 at x1059, 8 px gap, select 173x24 ending at 1268. */
+#topbar .tb-campair { position: absolute; top: 0; right: 12px; height: 56px; display: flex; align-items: center; gap: 8px; }
+#topbar .right .tb-campair { position: absolute; right: 12px; }
+body.right-hidden #topbar .tb-campair { display: none; }
+#topbar .bar-left .docname { flex: none; width: 239px; min-width: 239px; max-width: 239px; }
+#topbar .right #zoom-btn { height: 16px; min-height: 16px; line-height: 16px; font-size: 12px; padding: 0; }
+#zoom-btn::after { flex: none; }
+
+/* the pair is a direct child of the top bar: .right is positioned at runtime from its own width */
+#topbar > .tb-campair { position: absolute; top: 0; right: 12px; height: 56px; display: flex; align-items: center; gap: 8px; }
