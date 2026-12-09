@@ -1,5 +1,5 @@
 {
-  "checkpoint": "viewport navigation",
+  "checkpoint": "gizmo pickers over the drawn handles, body ground move",
   "startupSha256": "ed501251ac8ac1d14d6a343168368c89525f1e771eb3dd012a1071723d42bba9",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
