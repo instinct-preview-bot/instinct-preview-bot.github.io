@@ -51,6 +51,11 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
 .tabs button { background: none; border: none; color: rgba(0,0,0,.7); font-size: 12.5px; padding: 5px 12px; border-radius: 7px; cursor: pointer; }
 .tabs button.on { background: rgba(0,0,0,.05); color: var(--text); font-weight: 600; }
 .sec-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 6px; font-size: 12px; color: var(--text-dim); font-weight: 500; }
+.sech-actions { display: flex; align-items: center; gap: 0; }
+.chevbtn { cursor: pointer; }
+.chevbtn svg { width: 15px; height: 15px; transition: transform .15s; }
+#scenes-fold:checked ~ .sec-head .chevbtn svg { transform: rotate(-90deg); }
+#scenes-fold:checked ~ #sceneList { display: none; }
 .search { margin: 4px 10px 8px; display: flex; gap: 6px; }
 .search input { flex: 1; background: var(--bg-input); border: none; border-radius: 6px; color: var(--text); padding: 6px 10px; font-size: 12.5px; outline: none; }
 #outliner { flex: 1; padding: 2px 6px; }
