@@ -32,7 +32,12 @@
   #topbar .docname { padding-top: 3px; }
   #hud { max-width: calc(100% - 24px); max-height: 34px; overflow: auto; }
 }
-#mode-seg { background: none; padding: 0; gap: 6px; }
+#mode-seg { background: none; padding: 0; gap: 2px; }
+/* عرض الأزرار عندهم: Preview 71، Edit 49، Code 56، بمجاميع 180 للقطعة */
+#mode-seg button[data-mode="preview"] { width: 71px; }
+#mode-seg button[data-mode="edit"] { width: 49px; }
+#mode-seg button[data-mode="code"] { width: 56px; }
+#mode-seg button { padding: 5px 0; text-align: center; }
 #mode-seg button { font-family: Arial, sans-serif; font-size: 11px; padding: 5px 16px; height: 28px; line-height: 18px; }
 #mode-seg button.on { background: #333; box-shadow: none; }
 @media (min-width: 1600px) { #mode-seg { position: absolute; left: 336px; } }

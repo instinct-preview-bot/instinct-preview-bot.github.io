@@ -134,4 +134,5 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 /* أزرار الإدراج الأربعة تظهر فقط والمفتّش مخفيّ، كما في شريطهم */
 #toolbar-center .t70-insert { display: none; }
 body.right-hidden #toolbar-center .t70-insert { display: grid; }
+body.inserts-off #toolbar-center .t70-insert { display: none; }
 #perf-btn svg { width: 16px; height: 16px; }

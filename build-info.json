@@ -1,5 +1,5 @@
 {
-  "checkpoint": "topbar: inspector header, show-inspector, canvas-anchored cluster",
+  "checkpoint": "topbar: mode widths, 14/26 clearances, insert controls drop at 333",
   "startupSha256": "637fccf6f63e4f7a5b0870bcc201b277a4b7c49139990831058beaad82c8fd94",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
