@@ -38,7 +38,8 @@
    background شفاف، بلا إطار، colour var(--color-text-secondary). */
 #mode-seg { background: none; padding: 0; gap: 2px; display: flex; align-items: center; height: 28px; }
 #mode-seg button { text-align: center; }
-#mode-seg button { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, Arial, sans-serif; font-size: 11px; font-weight: 500; padding: 0 14px; height: 100%; line-height: 1; border: 0; border-radius: 6px; background: transparent; color: rgba(255,255,255,.7); cursor: pointer; }
+/* أزرار النموذج في Chrome تحمل letter-spacing: normal من ورقة الوكيل، فلا ترث .3px من الشريط - يُعاد الوراثة صريحاً. */
+#mode-seg button { letter-spacing: inherit; font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, Arial, sans-serif; font-size: 11px; font-weight: 500; padding: 0 14px; height: 100%; line-height: 1; border: 0; border-radius: 6px; background: transparent; color: rgba(255,255,255,.7); cursor: pointer; }
 /* active: background var(--highlight-color) = #ffffff1a، والنص #ffffffeb. hover: color-mix(highlight 50%) = #ffffff0d. */
 #mode-seg button.on { background: rgba(255,255,255,.1); box-shadow: none; color: rgba(255,255,255,.92); }
 #mode-seg button:not(.on):enabled:hover { background: rgba(255,255,255,.05); color: rgba(255,255,255,.92); }
