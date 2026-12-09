@@ -1,5 +1,5 @@
 {
-  "checkpoint": "selbox: off-axis anchoring",
+  "checkpoint": "selbox: four corners, size rule on both axes",
   "startupSha256": "637fccf6f63e4f7a5b0870bcc201b277a4b7c49139990831058beaad82c8fd94",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
