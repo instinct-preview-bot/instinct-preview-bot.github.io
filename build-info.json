@@ -1,5 +1,5 @@
 {
-  "checkpoint": "chrome batch 1c top bar fddebb8c82",
+  "checkpoint": "inspector batch 1",
   "startupSha256": "114c753b40dc472b0ee6d69795614bdd4b90b0953c3c7614f8bf7e4edba11d86",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
