@@ -1,6 +1,6 @@
 {
-  "checkpoint": "gizmo: Spline's TransformControlsGizmo, the only gizmo in the tree",
-  "startupSha256": "d59330cd782018f77dcc46f4bf57466155712540ddd18443e8f27a447c1809bf",
+  "checkpoint": "gizmo: their handles drawn over the scene",
+  "startupSha256": "3299e00417543e8400d3ab7cf50b2352b2f2bd2a6f1366785ba3f6380477f9de",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
