@@ -1,6 +1,6 @@
 {
-  "checkpoint": "gizmo: drawn-handle pick, arcs rotate, discs plane-move, body gate",
-  "startupSha256": "5dc11a7e94b31cc9ed167fc668e87557a9d6b8b35ed9d0c39047af942fb6a077",
+  "checkpoint": "gizmo: in-plane ring law, ring thickness 5.6% and pivot disc 14.8%",
+  "startupSha256": "637fccf6f63e4f7a5b0870bcc201b277a4b7c49139990831058beaad82c8fd94",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
