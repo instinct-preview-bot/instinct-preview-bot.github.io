@@ -1,6 +1,6 @@
 {
-  "checkpoint": "gizmo: their handles drawn over the scene",
-  "startupSha256": "3299e00417543e8400d3ab7cf50b2352b2f2bd2a6f1366785ba3f6380477f9de",
+  "checkpoint": "gizmo: their handles over the scene, and their pickers on their base",
+  "startupSha256": "1b292ca5fd6b5fd6d039dbfb7a75900e938d2047d4a2bc03a26a7bba10869e26",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
