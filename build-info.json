@@ -1,6 +1,6 @@
 {
-  "checkpoint": "viewport navigation",
-  "startupSha256": "ed501251ac8ac1d14d6a343168368c89525f1e771eb3dd012a1071723d42bba9",
+  "checkpoint": "gizmo: drawn-handle pick, arcs rotate, discs plane-move, body gate",
+  "startupSha256": "5dc11a7e94b31cc9ed167fc668e87557a9d6b8b35ed9d0c39047af942fb6a077",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
