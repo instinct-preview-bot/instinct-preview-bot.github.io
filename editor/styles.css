@@ -242,3 +242,6 @@ body { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-syst
    اللوحات. body عندهم يحسب normal، والشريط وما تحته يحسب .3px، فالمتغيّر يُعرَّف هنا ويُستهلك على #topbar. */
 :root { --letter-spacing: .3px; }
 #topbar { letter-spacing: var(--letter-spacing, .3px); }
+/* أزرار الشريط والقوائم لا ترث التتبّع من ورقة الوكيل (letter-spacing: normal على عناصر النموذج)، فتُعاد الوراثة
+   لكل عناصر النموذج في الشريط مرة واحدة بدل سطر لكل زر. */
+#topbar button, #topbar select, #topbar input { letter-spacing: inherit; }
