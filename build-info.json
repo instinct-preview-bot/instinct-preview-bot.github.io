@@ -1,6 +1,6 @@
 {
-  "checkpoint": "selbox: four corners, size rule on both axes",
-  "startupSha256": "637fccf6f63e4f7a5b0870bcc201b277a4b7c49139990831058beaad82c8fd94",
+  "checkpoint": "gizmo: remove scale cubes and plane discs",
+  "startupSha256": "6c779eec48670787147f78e3f15680e869de2a42b2352610d6a6494f4800c057",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
