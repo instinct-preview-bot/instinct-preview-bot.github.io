@@ -1,6 +1,6 @@
 {
-  "checkpoint": "gizmo: remove scale cubes and plane discs",
-  "startupSha256": "6c779eec48670787147f78e3f15680e869de2a42b2352610d6a6494f4800c057",
+  "checkpoint": "gizmo: two-tone shafts, lighter marks; ctx menu",
+  "startupSha256": "93a74595b48e96c6cb5fa5dbec6c96631de4a0edce6a4bc09e15922b90f45d0b",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
