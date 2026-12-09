@@ -232,3 +232,8 @@ body.right-hidden #topbar .tb-campair { display: none; }
 @font-face { font-family: "Spline Sans"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("./fonts/spline-sans-latin.woff2") format("woff2"); unicode-range: U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: "SplineSans Fallback"; src: local("Arial"); ascent-override: 95.85%; descent-override: 22.96%; line-gap-override: 0.0%; size-adjust: 99.74%; }
 body { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+/* العائلة الثانية عندهم: SplineSans بلا مسافة، ثلاثة ملفات ثابتة. تصريحاتهم: Light 400، Regular 500، Medium 600،
+   بلا unicode-range. أُضيفت للقياس فقط - لم يُحوَّل أي صف إليها بعد. */
+@font-face { font-family: "SplineSans"; src: url("./fonts/spline-sans-static-light.woff2") format("woff2"); font-display: swap; font-weight: 400; font-style: normal; }
+@font-face { font-family: "SplineSans"; src: url("./fonts/spline-sans-static-regular.woff2") format("woff2"); font-display: swap; font-weight: 500; font-style: normal; }
+@font-face { font-family: "SplineSans"; src: url("./fonts/spline-sans-static-medium.woff2") format("woff2"); font-display: swap; font-weight: 600; font-style: normal; }
