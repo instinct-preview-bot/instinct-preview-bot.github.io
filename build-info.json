@@ -1,6 +1,6 @@
 {
-  "checkpoint": "gizmo: two-tone shafts, lighter marks; ctx menu",
-  "startupSha256": "93a74595b48e96c6cb5fa5dbec6c96631de4a0edce6a4bc09e15922b90f45d0b",
+  "checkpoint": "gizmo ctx patch 0002 + shaft",
+  "startupSha256": "ca1a1d234c1b3da787ae75ed9243fbbb6a7e8da34f43439e9e4fb04fb7a09a86",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
   "note": "published after local banner gate",
