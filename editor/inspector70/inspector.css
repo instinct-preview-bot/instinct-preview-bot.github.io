@@ -2,7 +2,7 @@
 /* Inspector-only Dark tokens measured from the supplied reference PNG. */
 .inspector70 { --i70-panel: var(--inspector-panel, var(--sp-menu-bg)); --i70-input: var(--inspector-input, var(--bg-input)); --i70-border: var(--inspector-border, var(--bg-input)); color: var(--text); background: var(--i70-panel); font: 11px/12.65px InspectorSpline70, system-ui, sans-serif; min-height: 100%; }
 .inspector70 > .rsec { border-bottom: 1px solid var(--i70-border); }
-.inspector70 .rsec > header { padding: 14px 12px 10px; min-height: 42px; gap: 6px; font: 600 11px/12.65px InspectorSpline70, system-ui, sans-serif; color: var(--text); outline: none; }
+.inspector70 .rsec > header { padding: 14px 12px 10px; min-height: 42px; gap: 6px; font: 500 11px/12.65px InspectorSpline70, system-ui, sans-serif; color: var(--text); outline: none; }
 .inspector70 .rsec > header:focus-visible { box-shadow: inset 0 0 0 1px #54b8fb; }
 .inspector70 .rsec > header .chev { color: #888; font-size: 14px; }
 .inspector70 .rsec .body { padding: 0 12px 15px; }
@@ -17,7 +17,8 @@
 .inspector70 .i70-number.dragging { border-color: #54b8fb; }
 .inspector70 .i70-axis { color: #747474; padding-left: 5px; cursor: ew-resize; user-select: none; touch-action: none; }
 .inspector70 .i70-axis:empty { padding: 0; }
-.inspector70 .i70-number input { background: none; width: 100%; min-width: 0; border: 0; padding: 2px 4px; color: var(--text-dim); outline: none; font: 11px InspectorSpline70, system-ui, sans-serif; }
+.inspector70 .i70-number input { background: none; width: 100%; min-width: 0; border: 0; padding: 2px 4px; color: rgba(0,0,0,.7); outline: none; font: 11px InspectorSpline70, system-ui, sans-serif; }
+.inspector70 .i70-row > span:first-child { color: rgba(0,0,0,.6); }
 .inspector70 .i70-number input[aria-invalid=true] { color: #ff8d8d; }
 .inspector70 input:disabled, .inspector70 select:disabled, .inspector70 button:disabled { opacity: .45; cursor: not-allowed; }
 .inspector70 .i70-wide, .inspector70 .i70-asset { border: 0; border-radius: 7px; min-height: 25px; width: 100%; text-align: center; color: var(--text-dim); background: var(--bg-input); font: 600 11px InspectorSpline70, system-ui, sans-serif; cursor: pointer; margin-top: 11px; }

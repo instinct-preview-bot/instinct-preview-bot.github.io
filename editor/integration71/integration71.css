@@ -39,11 +39,11 @@
 #mode-seg button[data-mode="code"] { width: 56px; }
 #mode-seg button { padding: 5px 0; text-align: center; }
 #mode-seg button { font-family: Arial, sans-serif; font-size: 11px; padding: 5px 16px; height: 28px; line-height: 18px; }
-#mode-seg button.on { background: var(--bg-input); box-shadow: none; }
+#mode-seg button.on { background: rgba(0,0,0,.1); box-shadow: none; }
 @media (min-width: 1600px) { #mode-seg { position: absolute; left: 336px; } }
 
 /* Measured desktop action group ends at the viewport/inspector boundary. */
 @media (min-width: 1600px) { #topbar .right { margin-right: 234px; } }
-#topbar .right > .btn { border-radius: 6px; background: var(--bg-input); color: var(--sp-text-primary); font-size: 11px; padding: 7px 12px; height: 28px; border: none; }
+#topbar .right > .btn { border-radius: 6px; background: var(--bg-input); color: rgba(0,0,0,.7); font-size: 11px; padding: 7px 12px; height: 28px; border: none; }
 #topbar .right > .btn.primary { background: var(--sp-elev-5); color: var(--sp-text); }
 #topbar .right > #zoom-btn { background: transparent; }
