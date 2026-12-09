@@ -24,6 +24,9 @@ body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, s
 #topbar #mode-seg { position: absolute; top: 14px; }
 #topbar .bar-left .docname { flex: 0 1 auto; }
 #topbar .bar-left #sidebar-toggle { margin-inline-start: auto; }
+/* Their hidden cells carry no Menu button and no document name: the left cluster is the toggle alone, so the modes
+   keep the same relationship to the edge they have when the sidebar is open. */
+body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hidden #topbar .docname { display: none; }
 .btn { background: var(--bg-input); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 14px; cursor: pointer; font-size: 12.5px; }
 .btn.primary { background: #e8eaee; color: #17181b; border: none; font-weight: 600; }
 #work { display: grid; grid-template-columns: 320px 1fr 230px; height: calc(100vh - 56px); }
