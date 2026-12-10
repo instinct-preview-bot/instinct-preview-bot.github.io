@@ -285,3 +285,9 @@ body { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-syst
    past their single-user edge. Their Export is not bolder than Share; only its background differs. */
 #topbar .btn { border-radius: 6px; }
 #topbar .btn.primary { font-weight: 500; padding: 4px 12px; }
+
+/* our buttons were resolving to the browser's default Arial: nothing set a family on them, so the UA rule
+   (font: 400 13.333px Arial) won, while their buttons compute "Spline Sans", system-ui, ... . Measured on the
+   live build 91b186b070: our Share and Export computed font-family Arial, line-height normal, against their
+   Spline Sans and 16px. The tabs escaped it because #mode-seg button names the family itself. */
+#topbar button, #topbar select, #topbar input { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, Arial, sans-serif; }

@@ -62,3 +62,24 @@
    rows 190). Hidden here rather than narrowed, so the row geometry matches without moving the panel itself. *//* The scrollbar lives on #inspector, the mount point's parent, and it was eating 16px: the panel measured 214 with a
    190 content column against their 230 and 205. Their scroll column is 229 in a 230 panel, i.e. an overlay scrollbar
    that takes no width. Hidden here so the content column is the measured 205 and every row ends flush at x 1268. */
+/* Their Effects row, measured 10 Dec 2026: 24x24 additional-controls button, the percent field with a 16x16 blend
+   select 4px inside its right edge, then a 24x24 on/off button - 141 wide in total, the same as every other row's
+   control area. */
+.inspector70 .i70-eff-side { display: flex; align-items: center; gap: 4px; }
+.inspector70 .i70-eff-btn {
+  width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: transparent;
+  color: rgba(255, 255, 255, .75); display: inline-flex; align-items: center; justify-content: center;
+}
+.inspector70 .i70-eff-btn[disabled] { cursor: default; opacity: 1; }
+.inspector70 .i70-eff-field { position: relative; display: inline-flex; }
+.inspector70 .i70-eff-field input { padding-right: 20px; }
+.inspector70 .i70-eff-select {
+  position: absolute; right: 4px; top: 4px; width: 16px; height: 16px; padding: 0; border: 0; background: transparent;
+  color: rgba(255, 255, 255, .85); display: inline-flex; align-items: center; justify-content: center;
+}
+.inspector70 .i70-eff-select[disabled] { cursor: default; }
+
+/* BG Color is the one row with three controls: the 24px puck, their 63px hex field and the 46px percent field. */
+.inspector70 .i70-bg-row { display: grid; grid-template-columns: 60px 24px 63px 46px; column-gap: 4px; align-items: center; }
+/* Their two-segment rows fill the 141 control area: two 70.5px segments, the left one starting at 1127. */
+.inspector70 .i70-auto-zoom { width: 141px; }
