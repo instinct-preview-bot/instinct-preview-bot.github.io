@@ -83,3 +83,20 @@
 .inspector70 .i70-bg-row { display: grid; grid-template-columns: 60px 24px 63px 46px; column-gap: 4px; align-items: center; }
 /* Their two-segment rows fill the 141 control area: two 70.5px segments, the left one starting at 1127. */
 .inspector70 .i70-auto-zoom { width: 141px; }
+
+/* Their Light section, measured on their live editor 10 Dec 2026: the 205x1 separator between the light group, the
+   shadow group and the link headers is rgba(255,255,255,.05) with an 8px 0 margin; a link header is 181x16 at x1075
+   inside the 205 column, its title 54x16 at 11px/500 rgba(255,255,255,.95), and a 16x16 button with aria-label
+   "Add Object" at x1240; that button opens a listbox 200 wide and 700 tall at (1070,34). */
+.inspector70 .i70-sep { height: 1px; margin: 8px 0; border: 0; background: rgba(255, 255, 255, .05); }
+.inspector70 .i70-link-header { display: flex; align-items: center; justify-content: space-between; height: 16px; margin: 0 12px; }
+.inspector70 .i70-link-title { font: 500 11px/16px InspectorSpline70, system-ui, sans-serif; color: rgba(255, 255, 255, .95); }
+.inspector70 .i70-link-add { display: grid; place-items: center; width: 16px; height: 16px; flex: 0 0 16px; padding: 0; border: 0; border-radius: 4px; background: none; color: rgba(255, 255, 255, .75); font: 11px/16px InspectorSpline70, system-ui, sans-serif; cursor: pointer; }
+.i70-link-picker { position: fixed; z-index: 70; width: 200px; height: 700px; overflow: auto; border-radius: 8px; background: var(--i70-menu, var(--sp-menu-bg)); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+
+/* Their Light colour row, measured 10 Dec 2026: a 24x24 puck at radius 6 on rgba(255,255,255,.08), then a 113x24 hex
+   field 4 px later. The puck keeps its own class because the shared .i70-puck is the material row's 15 px circle. */
+.inspector70 .i70-light-color { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.inspector70 .i70-light-puck { width: 24px; height: 24px; flex: 0 0 24px; padding: 0; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .08); cursor: pointer; }
+.inspector70 .i70-light-puck::-webkit-color-swatch-wrapper { padding: 0; }
+.inspector70 .i70-light-puck::-webkit-color-swatch { border: 0; border-radius: 6px; }
