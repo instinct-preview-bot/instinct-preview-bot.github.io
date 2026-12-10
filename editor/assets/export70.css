@@ -172,3 +172,9 @@
 .x70-panel[data-dest="code"] .x70-row[data-field="learn"] .x70-btn{height:41px;min-height:0}
 .x70-panel[data-dest="self-hosted"] .x70-sep{margin:8px 0}
 .x70-panel[data-dest="self-hosted"] .x70-perf{margin:16px 0 0}
+.x70-info-plain.x70-info-pad{padding:8px;gap:8px;margin-top:8px}
+.x70-panel[data-dest="public-url"] .x70-sep{margin:16px 0}
+.x70-panel[data-dest="public-url"] .x70-perf{margin-top:12px}
+/* لوحات التبويبات عندهم 288 للكتل (محتواهم 312 بحشوة 12)، وملفات Files 286 */
+.x70-panel[data-dest="viewer"],.x70-panel[data-dest="apple"],.x70-panel[data-dest="android"],.x70-panel[data-dest="self-hosted"]{padding-right:10px}
+.x70-panel[data-dest="apple"] .x70-support,.x70-panel[data-dest="android"] .x70-support{width:288px}
