@@ -23,7 +23,7 @@
 .c70-composer { position: absolute; width: 300px; height: 60px; box-sizing: border-box; background: rgb(37, 37, 37);
   border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, .075);
   padding: 8px; pointer-events: auto; display: flex; }
-.c70-composer textarea { flex: 1; height: 42px; box-sizing: border-box; border: 0; resize: none; outline: none;
+.c70-composer textarea { flex: 1; height: 42px; box-sizing: border-box; border: 1px solid transparent; resize: none; outline: none;
   background: rgba(255, 255, 255, .08); border-radius: 6px; padding: 12px 44px 12px 12px;
   font: 400 11px/16px "Spline Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .95); }
 .c70-composer textarea::placeholder { color: rgba(255, 255, 255, .4); }
@@ -32,7 +32,8 @@
   display: grid; place-items: center; cursor: default; }
 .c70-send.is-on { background: rgb(255, 255, 255); color: rgb(30, 30, 30); cursor: pointer; }
 .c70-pop { position: absolute; width: 300px; box-sizing: border-box; background: rgb(37, 37, 37);
-  color: rgba(255, 255, 255, .95); border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px;
+  color: rgba(255, 255, 255, .95); font: 400 11px/12.65px "Spline Sans", system-ui, sans-serif;
+  border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .075); pointer-events: auto; padding: 8px; }
 .c70-host { height: 100%; }
 .c70-panel { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 16px 12px 0;
@@ -40,8 +41,9 @@
 .c70-head { display: flex; align-items: center; justify-content: space-between; height: 16px; gap: 4px;
   font: 500 11px/16px "Spline Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .95); }
 .c70-hacts { display: flex; gap: 8px; }
-.c70-ib { width: 16px; height: 16px; padding: 0; border: 0; background: transparent; border-radius: 4px;
-  color: rgba(255, 255, 255, .7); display: grid; place-items: center; cursor: pointer; }
+.c70-ib { width: 16px; height: 16px; padding: 0; border: 0; background: transparent; border-radius: 0;
+  color: rgba(255, 255, 255, .95); opacity: .6; font: inherit; display: grid; place-items: center; cursor: pointer; }
+.c70-ib:hover { opacity: 1; }
 .c70-list { list-style: none; margin: 0; padding: 0; overflow: auto; }
 .c70-empty { width: 205px; box-sizing: border-box; margin-top: 11px; padding: 16px; border-radius: 12px;
   background: rgba(255, 255, 255, .03); }
@@ -93,21 +95,36 @@
 .c70-btn { flex: 1; height: 32px; border-radius: 6px; border: 0; background: rgba(255, 255, 255, .03); color: inherit;
   font: 400 11px/16px "Spline Sans", system-ui, sans-serif; cursor: pointer; }
 .c70-btn.primary { background: rgb(253, 91, 93); color: #fff; }
-.c70-pophead { display: flex; align-items: center; gap: 6px; height: 24px; }
+/* Their popover's thread block is a card: 282 wide, padding 16, background rgba(255,255,255,.03), a grid with a 2px row
+   gap, so header (24) + 2 + body (15.39) + 32 = 73.39 tall. The header's two actions sit at the card's right edge, 16 in
+   from the popover's content box, which is why their Resolve thread button is at popover left+235 and not +251. */
+.c70-thread { display: flex; flex-direction: column; }
+.c70-tcard { background: rgba(255, 255, 255, .03); padding: 16px; display: grid; row-gap: 2px; }
+.c70-pophead { display: flex; align-items: center; gap: 8px; height: 24px; }
 .c70-av24 { width: 24px; height: 24px; border-radius: 100%; background: #539d52; color: #fff; text-align: center;
   font: 500 11px/24px "Spline Sans", system-ui, sans-serif; }
 .c70-pops { margin-left: auto; display: none; gap: 8px; }
 .c70-pophead:hover .c70-pops { display: flex; }
-.c70-pop .c70-msg { margin-top: 6px; }
-.c70-resolved { margin-top: 6px; font: 400 11px/16px "Spline Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .6); }
-.c70-pop .c70-sep { margin: 8px 0; }
+.c70-pop .c70-msg { margin: 0; padding-left: 32px; font: 400 11px/15.39px "Spline Sans", system-ui, sans-serif;
+  color: rgba(255, 255, 255, .95); }
+/* Resolved by: a 36 px row under the card, 8 below it, padding 10px 20px, gap 12 - icon 16, label 11px/16px .7, the time
+   inline after the name in .6. Measured on their editor: card 73.39 + 8 + row 36 = the 117 tall thread block. */
+.c70-rrow { display: flex; align-items: center; gap: 12px; box-sizing: border-box; height: 36px; margin-top: 8px;
+  padding: 10px 20px; font: 400 11px/16px "Spline Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .7); }
+.c70-ricon { flex: 0 0 16px; width: 16px; height: 16px; display: grid; place-items: center; }
+.c70-ricon svg { width: 13px; height: 13px; }
+.c70-rlabel { flex: 1; min-width: 0; }
+.c70-rtime { color: rgba(255, 255, 255, .6); }
+/* Their separator is a 282x0 transparent block with an 8 px top margin: the composer starts on its line, so it is spacing,
+   not a rule. The 1 px line we drew made the popover look divided where theirs is not. */
+.c70-pop .c70-sep { height: 0; margin: 8px 0 0; background: none; }
 /* Inside the popover the composer is the textarea itself, 282x42 with the send button on it - their popover measures
    300 wide with a 282x42 field at the bottom and no 300x60 box around it. Without this the absolute composer escaped the
    popover: the published build drew an 81 px popover with the send button 12 px below its bottom edge. */
 /* relative, not static: the send button is absolutely positioned, and inside the popover it has to be contained by the
    composer or it lands at the popover's top-right corner, on top of the header actions (measured live 10 Dec: the send
    arrow drew at 878..902 x 423..447 and the popover's More actions button could not be clicked under it). */
-.c70-pop .c70-composer { position: relative; width: auto; height: 42px; margin-top: 8px; padding: 0; background: none;
+.c70-pop .c70-composer { position: relative; width: auto; height: 42px; margin-top: 0; padding: 0; background: none;
   border: 0; box-shadow: none; }
 .c70-pop .c70-composer textarea { height: 42px; }
-.c70-pop .c70-send { right: 6px; top: 9px; }
+.c70-pop .c70-send { right: 9px; top: 9px; }
