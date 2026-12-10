@@ -66,7 +66,10 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
    column is the full 205 and every row ends flush at x 1268. A classic scrollbar here costs 16px (panel 214, rows 190). */
 #right.panel { scrollbar-width: none; -ms-overflow-style: none; padding-left: 29px; } /* the 30th pixel is the panel's 1px edge: content stays on x1051 */
 #right.panel::-webkit-scrollbar { width: 0; height: 0; }
-#left { background: var(--shell-bg); border-inline-end: 1px solid var(--border); display: flex; flex-direction: column; }
+#left { background: var(--shell-bg); display: flex; flex-direction: column;
+  /* measured: their assets panel is 320 wide. A 1px border-inline-end inside the 320 grid column left the panel's own
+     root at 319, so the divider is drawn as an inset shadow and costs the content box nothing. */
+  box-shadow: inset -1px 0 0 var(--border); }
 .tabs { display: flex; gap: 4px; padding: 8px 10px 4px; }
 .tabs button { background: none; border: none; color: #ffffffb3; font-size: 12.5px; padding: 5px 12px; border-radius: 7px; cursor: pointer; }
 .tabs button.on { background: #ffffff0d; color: var(--text); font-weight: 600; }
