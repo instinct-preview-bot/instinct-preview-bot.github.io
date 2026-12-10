@@ -67,9 +67,11 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
 #right.panel { scrollbar-width: none; -ms-overflow-style: none; padding-left: 29px; } /* the 30th pixel is the panel's 1px edge: content stays on x1051 */
 #right.panel::-webkit-scrollbar { width: 0; height: 0; }
 #left { background: var(--shell-bg); display: flex; flex-direction: column;
-  /* measured: their assets panel is 320 wide. A 1px border-inline-end inside the 320 grid column left the panel's own
-     root at 319, so the divider is drawn as an inset shadow and costs the content box nothing. */
-  box-shadow: inset -1px 0 0 var(--border); }
+  /* measured on theirs: the aside is 320 border-box and its panel root is 319, so the divider is a real border-inline-end
+     inside the 320 column. An inset shadow drew the same line but took no layout, which left the aside at 320 with a
+     319-child and carried the extra pixel into every row (wrapper 296 vs 295, row 296x32 vs 295x32, content 260 vs 259,
+     options button x286 vs 285, X x308 vs 307). Border on, shadow off: zero delta on all six. */
+  border-inline-end: 1px solid var(--border); }
 .tabs { display: flex; gap: 4px; padding: 8px 10px 4px; }
 .tabs button { background: none; border: none; color: #ffffffb3; font-size: 12.5px; padding: 5px 12px; border-radius: 7px; cursor: pointer; }
 .tabs button.on { background: #ffffff0d; color: var(--text); font-weight: 600; }
