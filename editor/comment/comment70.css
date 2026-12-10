@@ -125,6 +125,7 @@
    composer or it lands at the popover's top-right corner, on top of the header actions (measured live 10 Dec: the send
    arrow drew at 878..902 x 423..447 and the popover's More actions button could not be clicked under it). */
 .c70-pop .c70-composer { position: relative; width: auto; height: 42px; margin-top: 0; padding: 0; background: none;
-  border: 0; box-shadow: none; }
+  /* measured: the composer inside the popover is 282x42 with radius 6; the base 10 belongs to the floating composer */
+  border: 0; border-radius: 6px; box-shadow: none; }
 .c70-pop .c70-composer textarea { height: 42px; }
 .c70-pop .c70-send { right: 9px; top: 9px; }
