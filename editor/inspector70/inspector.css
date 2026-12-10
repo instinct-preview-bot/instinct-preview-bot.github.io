@@ -7,8 +7,15 @@
 .inspector70 .rsec > header .chev { color: #888; font-size: 14px; }
 .inspector70 .rsec .body { padding: 0 12px 15px; }
 .inspector70 .rsec.closed .body { display: none; }
-.inspector70 .insp-row { min-height: 28px; padding: 2px 0; gap: 4px; font: 11px/12.65px InspectorSpline70, system-ui, sans-serif; color: var(--text-dim); }
+.inspector70 .insp-row { min-height: 24px; padding: 0; gap: 4px; font: 11px/12.65px InspectorSpline70, system-ui, sans-serif; color: var(--text-dim); }
+/* 10 Dec: their row box is 24 tall on a 28 pitch with computed margin 0 on both sides, so the 4px between boxes is the
+   container's gap, not a margin. We have no row container to put a gap on (rows are direct children of .rsec .body), so the
+   same 4px sits between adjacent rows here. Measured pitch must stay 28: tops 28 apart with 24-tall boxes. */
+.inspector70 .insp-row + .insp-row { margin-top: 4px; }
 .inspector70 .i70-row { display: grid; grid-template-columns: 60px minmax(0, 1fr); }
+/* 10 Dec: their row label box measures 60x16 (Spline live panel), ours was 60x12.66 from the inherited 12.65px line box.
+   Label spans carry no class, so this targets only them and leaves the 24px controls alone. */
+.inspector70 .i70-row > span:not([class]):first-child { line-height: 16px; }
 .inspector70 .i70-triple { grid-template-columns: 60px repeat(3, minmax(0, 1fr)); }
 .inspector70 .i70-double { grid-template-columns: 60px repeat(2, minmax(0, 1fr)); }
 .inspector70 .i70-slice { grid-template-columns: 60px 44px minmax(0, 1fr); }
