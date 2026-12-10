@@ -193,7 +193,9 @@ body[data-editor-tab="shader"] #timeline { display: none; }
 .m70-dot.color { background: #e0a33a; } .m70-dot.socket { background: #3ba55d; }
 .m70-swatch { width: 76px; height: 22px; border-radius: 5px; background: #4a4f57; }
 .m70-field { width: 76px; height: 22px; border: 0; border-radius: 5px; background: rgba(255,255,255,.06); color: rgba(255,255,255,.92); font-size: 11px; padding: 0 8px; letter-spacing: inherit; }
-.m70-group { height: 34px; display: flex; align-items: center; padding: 0 14px; margin-top: 6px; border-top: 1px solid rgba(255,255,255,.06); color: rgba(255,255,255,.86); font-size: 11px; }
+/* .m70-group كان 34px وdisplay:flex وborder-top، أي ترويسة قسم لا حاوية صفوف: كل صفوف المجموعة كانت
+   تتكدّس فوق بعضها في ارتفاع 34. الحاوية الآن block بلا حدّ ولا ارتفاع، والفاصل عنصر مستقل في panel70.js. */
+.m70-group { display: block; }
 
 /* ---- Material graph: their rules, copied verbatim from app.spline.design ----
    Source: document.styleSheets on their Material tab, 10 Dec 2026, 172 rules whose selectors
