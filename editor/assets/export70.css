@@ -3,7 +3,7 @@
 /* قياسهم: 502x576 عند (389,96) في 1280x720، و502x276 عند (389,96) في 1280x420 — أي الارتفاع = ارتفاع النافذة ناقص 144 */
 .x70-dialog{position:fixed;left:50%;top:96px;transform:translateX(-50%);width:502px;height:min(576px,calc(100vh - 144px));box-sizing:border-box;display:flex;
   background:#1a1a1a;color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;
-  font:11px/1.2 'Spline Sans',system-ui,sans-serif;z-index:61;box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px)}
+  font:11px/1.2 'Spline Sans',system-ui,sans-serif;z-index:61;box-shadow:0 4px 4px rgba(0,0,0,.05);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px)}
 .x70-left{width:190px;flex:0 0 190px;padding:20px 0 0 12px;box-sizing:border-box;overflow:auto;scrollbar-width:none}
 .x70-left::-webkit-scrollbar{display:none}
 .x70-group:first-child{margin-top:0}
@@ -46,7 +46,7 @@
 .x70-btn{min-height:32px;padding:4px 12px;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;line-height:16px;border:0;border-radius:4px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);font-size:11px;cursor:pointer}
 .x70-btn.sm{min-height:24px;padding:0 12px}
 .x70-row[data-field="local"],.x70-row[data-field="zip"],.x70-row[data-field="stackblitz"]{margin:0}
-.x70-btn.lg{min-height:40px;padding:8px 12px}
+.x70-btn.lg{min-height:52px;padding:8px 12px}
 .x70-btn[disabled]{opacity:.45;cursor:default}
 .x70-btn.wide{width:100%;margin:4px 0}
 .x70-sep{height:1px;background:rgba(255,255,255,.12);margin:12px 0}
@@ -67,10 +67,24 @@
 .x70-perf .x70-appreciations{display:flex;align-items:center;gap:6px;margin:10px 0;color:rgba(255,255,255,.6)}
 .x70-perf .x70-markdot{width:8px;height:8px;border-radius:4px;background:#ffb221}
 .x70-footer{position:absolute;left:12px;right:12px;bottom:13px}
-.x70-export{width:100%;height:32px;border:0;border-radius:4px;background:#fff;color:#111;font-size:11px;font-weight:600;cursor:pointer}
+.x70-export{width:100%;height:32px;padding:4px 16px;border:0;border-radius:4px;background:#fff;color:#111;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box}
 .x70-export[disabled]{opacity:.5;cursor:default}
 /* زر الوجهات المدفوعة عندهم أزرق (--color-purple-b-100 = #5267ff) */
 .x70-export.paid{background:#5267ff;color:#fff}
+.x70-export svg{flex:0 0 16px;display:block}
+.x70-links{display:flex;gap:8px;height:24px}
+.x70-links .x70-btn{flex:1 1 0;min-height:24px;padding:4px 8px}
+.x70-panel[data-dest="viewer"] .x70-code{height:48px}
+.x70-panel[data-dest="apple"] .x70-code,.x70-panel[data-dest="android"] .x70-code{height:120px}
+.x70-panel .x70-row[data-field="local"]{margin:8px 0 0}
+.x70-panel .x70-info{margin:8px 0 0}
+.x70-panel .x70-row[data-field="logo"]{margin:0}
+.x70-panel .x70-row[data-field="learn"]{margin:0}
+.x70-panel .x70-perf{margin:16px 0 0}
+.x70-panel .x70-support{margin:12px 0 0}
+.x70-item{cursor:pointer}
+.x70-group:not(:first-child){height:12px;line-height:12px}
+.x70-left .x70-group:nth-child(9){height:13px;line-height:13px}
 .x70-statusmsg{position:absolute;left:12px;right:12px;bottom:52px;font-size:11px;color:#ff8a8a}
 .x70-spline-title{font-size:14px;letter-spacing:.12em;color:rgba(255,255,255,.95);margin:8px 0 4px}
 .x70-spline-sub{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:8px}
