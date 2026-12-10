@@ -116,6 +116,50 @@ body[data-editor-tab="render"] #view { visibility: hidden; }
 .r70-status { color: rgba(255,255,255,.5); font-size: 11px; }
 .r70-cta { height: 28px; border: 0; border-radius: 6px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); font-size: 11px; font-weight: 500; letter-spacing: inherit; }
 .r70-cta:disabled { opacity: .5; }
+/* سطح التصيير: 700x676، والمعاينة 400x225 - وEdit عنده 730x676. */
+.r70-stage { position: relative; }
+.r70-surface { position: absolute; left: 0; top: 0; width: 700px; height: 676px; background: #101010; }
+.r70-preview { position: absolute; left: 0; top: 0; width: 400px; height: 225px; background: #181818; }
+
+/* وضع Render عندهم: المفتّش يُستبدل بلوحة تصيير بثلاث تبويبات، ومساحة العرض بسطح تصيير، والشريط الزمني يبقى. */
+#render-inspector, #render-stage { display: none; }
+body[data-editor-tab="render"] #inspector { display: none; }
+body[data-editor-tab="render"] #render-inspector { display: flex; flex-direction: column; height: 100%; }
+body[data-editor-tab="render"] #render-stage { display: block; position: absolute; inset: 0; pointer-events: none; }
+body[data-editor-tab="render"] #view { visibility: hidden; }
+.r70-panel { font-size: 11px; }
+.r70-tabs { display: flex; gap: 2px; height: 28px; align-items: center; padding: 6px 8px; }
+.r70-tab { border: 0; background: transparent; color: rgba(255,255,255,.7); font-size: 11px; font-weight: 500; height: 28px; padding: 0 10px; border-radius: 6px; cursor: pointer; letter-spacing: inherit; }
+.r70-tab.on { background: rgba(255,255,255,.1); color: rgba(255,255,255,.92); }
+.r70-scroll { flex: 1 1 auto; overflow-y: auto; }
+.r70-sec { border-top: 1px solid rgba(255,255,255,.06); }
+.r70-sech { display: flex; align-items: center; justify-content: space-between; height: 28px; padding: 0 10px; cursor: pointer; }
+.r70-sect { color: rgba(255,255,255,.92); font-size: 11px; font-weight: 500; letter-spacing: 0; }
+.r70-chev { width: 6px; height: 6px; border-right: 1px solid rgba(255,255,255,.5); border-bottom: 1px solid rgba(255,255,255,.5); transform: rotate(45deg); }
+.r70-sec.closed .r70-secb { display: none; }
+.r70-secb { padding: 0 10px 8px; }
+.r70-row { display: flex; align-items: center; justify-content: space-between; min-height: 26px; gap: 8px; }
+.r70-label { color: rgba(255,255,255,.7); font-size: 11px; letter-spacing: .3px; }
+.r70-val { color: rgba(255,255,255,.92); font-size: 11px; }
+.r70-select, .r70-num { background: rgba(255,255,255,.06); border: 0; border-radius: 6px; color: rgba(255,255,255,.92); font-size: 11px; height: 24px; padding: 0 8px; letter-spacing: inherit; }
+.r70-num { width: 64px; text-align: right; }
+.r70-slider { display: flex; align-items: center; gap: 6px; }
+.r70-array { display: flex; align-items: center; gap: 6px; }
+.r70-array .r70-num { width: 56px; }
+.r70-slider .r70-num { width: 44px; }
+.r70-track { width: 93px; height: 24px; display: flex; align-items: center; }
+.r70-range { width: 93px; height: 24px; margin: 0; }
+.r70-seg { display: flex; gap: 2px; height: 24px; }
+.r70-segb { border: 0; background: transparent; color: rgba(255,255,255,.7); font-size: 11px; padding: 0 10px; border-radius: 6px; cursor: pointer; letter-spacing: inherit; }
+.r70-segb.on { background: rgba(255,255,255,.1); color: rgba(255,255,255,.92); }
+.r70-color { display: flex; align-items: center; gap: 6px; }
+.r70-swatch { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(255,255,255,.2); }
+.r70-hex, .r70-pct { font-size: 11px; color: rgba(255,255,255,.92); }
+.r70-empty { color: rgba(255,255,255,.5); font-size: 11px; padding: 8px 0; }
+.r70-foot { border-top: 1px solid rgba(255,255,255,.08); padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; }
+.r70-status { color: rgba(255,255,255,.5); font-size: 11px; }
+.r70-cta { height: 28px; border: 0; border-radius: 6px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); font-size: 11px; font-weight: 500; letter-spacing: inherit; }
+.r70-cta:disabled { opacity: .5; }
 .r70-stage { position: relative; }
 .r70-surface { position: absolute; left: 0; top: 0; width: 700px; height: 676px; background: #101010; }
 .r70-preview { position: absolute; left: 0; top: 0; width: 400px; height: 225px; background: #181818; }

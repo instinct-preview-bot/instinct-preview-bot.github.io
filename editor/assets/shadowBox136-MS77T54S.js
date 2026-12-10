@@ -1,1 +1,0 @@
-import"./chunk-WOT6VMZA.js";function e(o,a){let r=o.shadow.camera,t=a/2;r.isOrthographicCamera&&(Object.assign(r,{left:-t,right:t,top:t,bottom:-t,near:1,far:a*3}),r.updateProjectionMatrix())}export{e as fitBox136};
