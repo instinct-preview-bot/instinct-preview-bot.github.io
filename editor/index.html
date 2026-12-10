@@ -18,7 +18,7 @@
 <link id="comment70-css" rel="stylesheet" href="./comment/comment70.css">
   <link rel="stylesheet" href="./integration71/integration71.css">
   <link rel="stylesheet" data-timeline70="1" href="./timeline70/timeline70.css">
-<script>(function(){var h='9fe4fdebab';fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.startup&&j.startup!==h){var k='sv'+j.startup;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.startup)}}).catch(function(){})})()</script><link rel="stylesheet" href="./offline665/status.css"></head>
+<script>(function(){var h='832c5901a1';fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.startup&&j.startup!==h){var k='sv'+j.startup;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.startup)}}).catch(function(){})})()</script><link rel="stylesheet" href="./offline665/status.css"></head>
 <body>
 <header id="topbar">
   <div class="bar-left">
@@ -46,12 +46,39 @@
 </header>
 <div id="work">
   <aside id="left" class="panel">
-    <div class="tabs"><button class="on">Objects</button><button disabled title="Not connected: asset library is not available">Assets</button></div>
-    <input type="checkbox" id="scenes-fold" class="fold-cb" hidden>
-    <div class="sec-head"><span>Scenes</span><span class="sech-actions"><label class="iconbtn chevbtn" for="scenes-fold" title="Collapse scenes"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></label><button class="iconbtn" id="add-scene-btn" title="Add scene"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></button></span></div>
-    <div id="sceneList"></div>
-    <div class="search"><input id="outliner-search" placeholder="Search"><button id="outliner-filter" class="filter-btn" aria-label="Filter by Type" title="Filter by Type" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 7.5h8m-10.5-5h13m-9 10h5"/></svg></button></div>
-    <div id="outliner"></div>
+    <div class="ol70-tabs">
+      <div class="ol70-tablist" role="tablist" aria-label="Sidebar sections" aria-orientation="horizontal">
+      <button type="button" role="tab" class="ol70-tab" data-tab="agent" aria-selected="false" tabindex="-1">Agent</button>
+      <button type="button" role="tab" class="ol70-tab" data-tab="objects" aria-selected="true" tabindex="0">Objects</button>
+      <button type="button" role="tab" class="ol70-tab" data-tab="assets" aria-selected="false" tabindex="-1">Assets</button>
+      </div>
+      <div class="ol70-tabspacer"></div>
+      <button type="button" class="ol70-versions" aria-haspopup="menu" aria-expanded="false" aria-label="Versions">v1</button>
+    </div>
+    <div role="tabpanel" class="ol70-tabpanel" data-panel="objects" data-state="active" tabindex="0">
+      <div class="ol70-scenes">
+        <div class="ol70-scenes-head">
+          <div class="ol70-scenes-title">Scenes <span class="ol70-select-icon"></span></div>
+          <div class="ol70-scenes-actions"><button type="button" class="ol70-newscene" id="add-scene-btn" aria-label="New Scene"></button></div>
+        </div>
+        <div class="ol70-scenes-items">
+          <div role="radiogroup" aria-required="false" class="ol70-radios" id="sceneList"></div>
+        </div>
+        <div class="ol70-handle" id="scenes-handle"></div>
+      </div>
+      <div class="ol70-divider"></div>
+      <div class="ol70-searchrow search">
+        <div class="ol70-input">
+          <span class="ol70-input-icon"></span>
+          <input id="outliner-search" type="search" placeholder="Search" autocomplete="off">
+          <button type="button" class="ol70-clear" id="outliner-clear" aria-label="Clear search"></button>
+        </div>
+        <button type="button" id="outliner-filter" class="ol70-filter" aria-label="Filter by Type" aria-haspopup="menu" aria-expanded="false"></button>
+      </div>
+      <div id="outliner" class="ol70-treecontainer"></div>
+    </div>
+    <div role="tabpanel" class="ol70-tabpanel" data-panel="agent" data-state="inactive" tabindex="0" hidden></div>
+    <div role="tabpanel" class="ol70-tabpanel" data-panel="assets" data-state="inactive" tabindex="0" hidden><div id="assetsPanel"></div></div>
   </aside>
   <main id="stage">
     <canvas id="view"></canvas>
@@ -71,6 +98,6 @@
   <div id="timeline" hidden class="t70-hidden"></div>
 </div>
 <span id="selinfo" hidden></span>
-<script type="module" src="./assets/startup.9fe4fdebab.js"></script>
+<script type="module" src="./assets/startup.832c5901a1.js"></script>
 <script defer src="./offline665/entry.js"></script></body>
 </html>
