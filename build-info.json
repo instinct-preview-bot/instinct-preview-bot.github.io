@@ -1,5 +1,5 @@
 {
-  "checkpoint": "gizmo: scale balls",
+  "checkpoint": "gizmo: shift uniform, hud pointer-events",
   "startupSha256": "b4771c0d1637d20af6e4fb18764586ac6e93657d803210cca5dd4753cd0baa63",
   "status": "parity-fidelity-in-progress",
   "renderApi": "webgl2",
