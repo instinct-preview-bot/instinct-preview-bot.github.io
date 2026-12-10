@@ -76,7 +76,7 @@
   justify-content: space-between; gap: 8px; padding: 0 4px; overflow: hidden; }
 #left .as70-name { display: block; margin-left: 2px; color: rgba(255, 255, 255, .7);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#left .as70-icons { flex: none; }
+#left .as70-icons { flex: none; display: flex; align-items: center; }
 #left .as70-opt { width: 16px; height: 16px; padding: 0; border: 0; background: none;
   color: #fff; opacity: 0; cursor: pointer; position: relative; right: -2px;
   display: inline-flex; align-items: center; justify-content: center; }
@@ -94,15 +94,18 @@
 #left .as70-noresults { padding: 12px; text-align: center; color: rgba(255, 255, 255, .52); }
 
 /* ---------- menus (measured box: 200 wide, radius 10, padding 4, bg #252525) ---------- */
-#left .as70-menu { position: fixed; z-index: 300; width: 200px; box-sizing: border-box;
+.as70-menu { position: fixed; z-index: 300; width: 200px; box-sizing: border-box;
   padding: 4px; border-radius: 10px; background: #252525;
   box-shadow: 0 4px 12px 0 rgba(0, 0, 0, .075), inset 0 0 0 1px rgba(255, 255, 255, .1);
   color: rgba(255, 255, 255, .7); font: inherit; }
-#left .as70-menu[hidden] { display: none; }
-#left .as70-menuitem { display: flex; align-items: center; justify-content: space-between;
+.as70-menu[hidden] { display: none; }
+.as70-menuitem { display: flex; align-items: center; justify-content: space-between;
   width: 100%; box-sizing: border-box; padding: 6px 12px; border: 0; border-radius: 6px;
-  background: none; color: inherit; font: inherit; text-align: start;
+  background: none; color: inherit; text-align: start;
+  /* measured: their item is 192x24.66, so a 12.66 line box plus the 6+6 padding. `font: inherit` took the
+     panel's 18.84 line-height and made our item 30.84 tall and the menu 69.69 instead of 57.31. */
+  font: inherit; font-size: 11px; line-height: 12.66px;
   white-space: nowrap; cursor: default; }
-#left .as70-menuitem:hover { color: #fff; background: rgba(255, 255, 255, .1); }
-#left .as70-menuitem.is-checked { background: rgba(255, 255, 255, .1); color: #fff; }
-#left .as70-separator { height: 1px; margin: 0 12px; background: rgba(255, 255, 255, .05); }
+.as70-menuitem:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+.as70-menuitem.is-checked { background: rgba(255, 255, 255, .1); color: #fff; }
+.as70-separator { height: 1px; margin: 0 12px; background: rgba(255, 255, 255, .05); }
