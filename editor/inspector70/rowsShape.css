@@ -92,10 +92,19 @@
    inside the 205 column, its title 54x16 at 11px/500 rgba(255,255,255,.95), and a 16x16 button with aria-label
    "Add Object" at x1240; that button opens a listbox 200 wide and 700 tall at (1070,34). */
 .inspector70 .i70-sep { height: 1px; margin: 8px 0; border: 0; background: rgba(255, 255, 255, .05); }
-.inspector70 .i70-link-header { display: flex; align-items: center; justify-content: space-between; height: 16px; margin: 0 12px; }
+.inspector70 .i70-link-block { width: 205px; margin: 0 12px; padding: 12px; box-sizing: border-box; }
+.inspector70 .i70-link-header { display: flex; align-items: center; justify-content: space-between; height: 16px; }
+.inspector70 .i70-link-actions { flex: 1 1 auto; display: flex; align-items: center; justify-content: flex-end; height: 16px; }
+.inspector70 .i70-link-rows { margin-top: 6px; }
+.inspector70 .i70-link-rows:empty { display: none; }
+.inspector70 .i70-link-row { position: relative; display: flex; align-items: flex-start; height: 28px; }
+.inspector70 .i70-link-name { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 181px; height: 24px; margin-top: 2px; padding: 0 8px; box-sizing: border-box; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/1 InspectorSpline70, system-ui, sans-serif; text-align: start; cursor: pointer; }
+.inspector70 .i70-link-name-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* The close control sits in the block's right padding, 12 px wide, with its 16 px svg centred and overflowing 2 px each
+   side, exactly as measured. It is a div with no role and no label on their side, so it is not a button here either. */
+.inspector70 .i70-link-remove { position: absolute; top: 2px; right: -12px; display: grid; place-items: center; width: 12px; height: 24px; color: rgba(255, 255, 255, .6); cursor: pointer; }
 .inspector70 .i70-link-title { font: 500 11px/16px InspectorSpline70, system-ui, sans-serif; color: rgba(255, 255, 255, .95); }
 .inspector70 .i70-link-add { display: grid; place-items: center; width: 16px; height: 16px; flex: 0 0 16px; padding: 0; border: 0; border-radius: 4px; background: none; color: rgba(255, 255, 255, .75); font: 11px/16px InspectorSpline70, system-ui, sans-serif; cursor: pointer; }
-.i70-link-picker { position: fixed; z-index: 70; width: 200px; height: 700px; overflow: auto; border-radius: 8px; background: var(--i70-menu, var(--sp-menu-bg)); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
 
 /* Their Light colour row, measured 10 Dec 2026: a 24x24 puck at radius 6 on rgba(255,255,255,.08), then a 113x24 hex
    field 4 px later. The puck keeps its own class because the shared .i70-puck is the material row's 15 px circle. */
@@ -103,3 +112,12 @@
 .inspector70 .i70-light-puck { width: 24px; height: 24px; flex: 0 0 24px; padding: 0; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .08); cursor: pointer; }
 .inspector70 .i70-light-puck::-webkit-color-swatch-wrapper { padding: 0; }
 .inspector70 .i70-light-puck::-webkit-color-swatch { border: 0; border-radius: 6px; }
+
+/* Their Add Object picker, measured open on the Only Light header 10 Dec 2026: listbox 200x700 at panel left + 49 and
+   y 34, a search field 190x40 at +5,+5, then option items 190x32 at +5 with the first at y87, alphabetical, no footer.
+   Classes are global because the picker is portalled to body, like .i70-combo-menu. */
+.i70-link-picker { position: fixed; z-index: 70; box-sizing: border-box; width: 200px; height: 700px; display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; background: var(--i70-menu, var(--sp-menu-bg)); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.i70-link-search { flex: 0 0 auto; width: 190px; height: 40px; margin: 5px 5px 0; box-sizing: border-box; padding: 0 8px; border: 0; border-radius: 6px; background: var(--i70-input, var(--sp-input-bg)); color: var(--text); font: 11px/16px InspectorSpline70, system-ui, sans-serif; }
+.i70-link-list { flex: 1 1 auto; overflow: auto; padding: 8px 5px 0; }
+.i70-link-option { display: flex; align-items: center; width: 190px; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--text); font: 11px/1 InspectorSpline70, system-ui, sans-serif; text-align: start; cursor: pointer; }
+.i70-link-option:hover { background: var(--i70-input, var(--sp-input-bg)); }
