@@ -99,6 +99,10 @@
 .inspector70 .i70-link-rows:empty { display: none; }
 .inspector70 .i70-link-row { position: relative; display: flex; align-items: flex-start; height: 28px; }
 .inspector70 .i70-link-name { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 181px; height: 24px; margin-top: 2px; padding: 0 8px; box-sizing: border-box; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/1 InspectorSpline70, system-ui, sans-serif; text-align: start; cursor: pointer; }
+.inspector70 .i70-link-name-main { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.inspector70 .i70-link-type, .inspector70 .i70-link-target { display: grid; place-items: center; flex: 0 0 auto; }
+.inspector70 .i70-link-type svg { width: 16px; height: 16px; }
+.inspector70 .i70-link-target svg { width: 14px; height: 14px; }
 .inspector70 .i70-link-name-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 /* The close control sits in the block's right padding, 12 px wide, with its 16 px svg centred and overflowing 2 px each
    side, exactly as measured. It is a div with no role and no label on their side, so it is not a button here either. */

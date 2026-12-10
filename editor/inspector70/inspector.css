@@ -15,8 +15,10 @@
 .inspector70 .i70-number { display: flex; height: 24px; min-width: 0; align-items: center; border: 1px solid transparent; border-radius: 6px; background: var(--i70-input); overflow: hidden; }
 .inspector70 .i70-number:focus-within { border-color: var(--text-dim); }
 .inspector70 .i70-number.dragging { border-color: #54b8fb; }
-.inspector70 .i70-axis { color: #747474; padding-left: 5px; cursor: ew-resize; user-select: none; touch-action: none; }
-.inspector70 .i70-axis:empty { padding: 0; }
+/* measured: a handle is the field's full height at its left edge. An unlabelled Shape handle has no text box, so
+   without a height it collapsed to 0x0 and elementFromPoint returned the field - a drag there could not start. */
+.inspector70 .i70-axis { display: inline-flex; align-items: center; height: 24px; color: #747474; padding-left: 5px; cursor: ew-resize; user-select: none; touch-action: none; }
+.inspector70 .i70-axis:empty { padding: 0; width: 8px; }
 .inspector70 .i70-number input { background: none; width: 100%; min-width: 0; border: 0; padding: 2px 4px; color: rgba(0,0,0,.7); outline: none; font: 11px InspectorSpline70, system-ui, sans-serif; }
 .inspector70 .i70-row > span:first-child { color: rgba(0,0,0,.6); }
 .inspector70 .i70-number input[aria-invalid=true] { color: #ff8d8d; }

@@ -87,7 +87,9 @@
 .c70-modaltext { width: 257px; margin: 0 auto; padding-top: 8px; font: 400 11px/16px "Spline Sans", system-ui, sans-serif; }
 .c70-modalclose { position: absolute; top: 16px; right: 16px; width: 16px; height: 16px; padding: 0; border: 0;
   background: transparent; color: rgba(255, 255, 255, .7); display: grid; place-items: center; cursor: pointer; }
-.c70-row { display: flex; gap: 8px; padding: 16px 0 17px; }
+/* Full bleed: their row is 360x65 across the whole dialog at y 388, with 16px of its own padding, so the buttons land at
+   (476,405) and (644,405). Inside the dialog's padding the row measured 328 wide at y 372 with the buttons at 388. */
+.c70-row { display: flex; gap: 8px; margin: 16px -16px -16px; padding: 16px; }
 .c70-btn { flex: 1; height: 32px; border-radius: 6px; border: 0; background: rgba(255, 255, 255, .03); color: inherit;
   font: 400 11px/16px "Spline Sans", system-ui, sans-serif; cursor: pointer; }
 .c70-btn.primary { background: rgb(253, 91, 93); color: #fff; }
@@ -102,7 +104,10 @@
 /* Inside the popover the composer is the textarea itself, 282x42 with the send button on it - their popover measures
    300 wide with a 282x42 field at the bottom and no 300x60 box around it. Without this the absolute composer escaped the
    popover: the published build drew an 81 px popover with the send button 12 px below its bottom edge. */
-.c70-pop .c70-composer { position: static; width: auto; height: 42px; margin-top: 8px; padding: 0; background: none;
+/* relative, not static: the send button is absolutely positioned, and inside the popover it has to be contained by the
+   composer or it lands at the popover's top-right corner, on top of the header actions (measured live 10 Dec: the send
+   arrow drew at 878..902 x 423..447 and the popover's More actions button could not be clicked under it). */
+.c70-pop .c70-composer { position: relative; width: auto; height: 42px; margin-top: 8px; padding: 0; background: none;
   border: 0; box-shadow: none; }
 .c70-pop .c70-composer textarea { height: 42px; }
 .c70-pop .c70-send { right: 6px; top: 9px; }
