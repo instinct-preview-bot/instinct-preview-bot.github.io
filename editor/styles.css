@@ -61,6 +61,10 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
    column at 229 on x1051, the row at 205 on x1063 and the control column at 141 on x1127, exactly where they were
    before the panel grew. Every inspector row is an offset from the row's own left edge. */
 #work { display: grid; grid-template-columns: 320px 1fr 259px; height: calc(100vh - 44px); }
+/* Material mode: their inspector is 230 wide (left 1050) where ours was 259 in every mode, and that 29px is what
+   makes their graph area 730x676 at 320/44 and centres Create Material on 685 (its x 632 at 106 wide). Measured
+   on their page in empty-state Material mode at 1280x720; every ancestor of the graph area has the identical rect. */
+body[data-editor-tab="shader"] #work { grid-template-columns: 320px 1fr 230px; }
 .panel { background: var(--bg-panel); overflow-y: auto; }
 /* The right panel's scroller is an overlay in theirs: their scroll column is 229 inside a 230 panel, so the content
    column is the full 205 and every row ends flush at x 1268. A classic scrollbar here costs 16px (panel 214, rows 190). */
@@ -165,6 +169,7 @@ body.ui-hidden #left, body.ui-hidden #right, body.ui-hidden #timeline { display:
 #code-output.ok { color: #3ecf6e; } #code-output.err { color: #ff6b6b; }
 
 body.left-hidden #work { grid-template-columns: 0 1fr 259px; }
+body.left-hidden[data-editor-tab="shader"] #work { grid-template-columns: 0 1fr 230px; }
 body.left-hidden #left { display: none; }
 /* Their canvas keeps a 16 px gutter against the window edge only where a panel has gone: with both panels hidden the
    canvas runs 16..1264 on a 1280 window, and with the panels open it is flush to them. */
