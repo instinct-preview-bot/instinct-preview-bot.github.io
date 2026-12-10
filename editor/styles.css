@@ -60,7 +60,10 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
    right edge, so it starts at x1021, and the content inside it is inset 30 from that edge - which leaves the content
    column at 229 on x1051, the row at 205 on x1063 and the control column at 141 on x1127, exactly where they were
    before the panel grew. Every inspector row is an offset from the row's own left edge. */
-#work { display: grid; grid-template-columns: 320px 1fr 259px; height: calc(100vh - 44px); }
+#work { display: grid; grid-template-columns: 320px 1fr 230px; height: calc(100vh - 44px); }
+/* per-mode panel width, measured on their page at 1280x720: Render is 260 at left 1020, every other mode is 230 at
+   left 1050 (Object, Material, Preview, Code). Ours was 259 in every mode. */
+body[data-editor-tab="render"] #work { grid-template-columns: 320px 1fr 260px; }
 /* Material mode: theirs is 230 wide (left 1050) against our 259, measured on their page at 1280x720, and that 29px is
    what makes their graph 730x676 and centres Create Material on 685. It is NOT shipped as a width-only rule: our
    inspector's rows are laid out from the 259 geometry, so at 230 three controls overflow the panel's right edge by
@@ -70,7 +73,9 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
 .panel { background: var(--bg-panel); overflow-y: auto; }
 /* The right panel's scroller is an overlay in theirs: their scroll column is 229 inside a 230 panel, so the content
    column is the full 205 and every row ends flush at x 1268. A classic scrollbar here costs 16px (panel 214, rows 190). */
-#right.panel { scrollbar-width: none; -ms-overflow-style: none; padding-left: 29px; } /* the 30th pixel is the panel's 1px edge: content stays on x1051 */
+#right.panel { scrollbar-width: none; -ms-overflow-style: none; padding-left: 0; } /* the panel's 1px edge puts the inner box on x1051;
+   the 29px inset that used to sit here was compensating for a 259 panel and cost the rows 29px of width - at 230 with it in
+   place the row was 176 at x1092 and three controls crossed the panel edge by 17px. Their row is 205 at x1063, right edge 1268. */
 #right.panel::-webkit-scrollbar { width: 0; height: 0; }
 #left { background: var(--shell-bg); display: flex; flex-direction: column;
   /* measured on theirs: the aside is 320 border-box and its panel root is 319, so the divider is a real border-inline-end
@@ -170,7 +175,8 @@ body.ui-hidden #left, body.ui-hidden #right, body.ui-hidden #timeline { display:
 #code-output { max-height: 90px; overflow: auto; margin: 0; padding: 8px 10px; border-top: 1px solid var(--border); font: 11px ui-monospace, monospace; white-space: pre-wrap; }
 #code-output.ok { color: #3ecf6e; } #code-output.err { color: #ff6b6b; }
 
-body.left-hidden #work { grid-template-columns: 0 1fr 259px; }
+body.left-hidden #work { grid-template-columns: 0 1fr 230px; }
+body.left-hidden[data-editor-tab="render"] #work { grid-template-columns: 0 1fr 260px; }
 body.left-hidden #left { display: none; }
 /* Their canvas keeps a 16 px gutter against the window edge only where a panel has gone: with both panels hidden the
    canvas runs 16..1264 on a 1280 window, and with the panels open it is flush to them. */
