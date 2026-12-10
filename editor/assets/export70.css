@@ -33,15 +33,15 @@
 .x70-scroll::-webkit-scrollbar{display:none}
 .x70-panel{padding:16px 10px 16px 12px}
 .x70-panel::-webkit-scrollbar{display:none}
-.x70-row{display:flex;align-items:center;height:28px}
+.x70-row{display:flex;align-items:center;height:28px;gap:4px}
 .x70-rowlabel{width:97px;flex:0 0 97px;color:rgba(255,255,255,.6);font-size:11px;display:flex;align-items:center;gap:4px}
 .x70-control{flex:1;display:flex;align-items:center;gap:4px}
-.x70-select{width:185px;height:24px;background:rgba(255,255,255,.07);border:0;border-radius:4px;color:rgba(255,255,255,.7);font-size:11px;padding:0 8px;cursor:pointer}
+.x70-select{width:185px;height:24px;background:rgba(255,255,255,.05);border:0;border-radius:6px;color:rgba(255,255,255,.7);font-size:11px;padding:4px 8px;cursor:pointer}
 .x70-num{width:44px;height:24px;background:rgba(255,255,255,.07);border:0;border-radius:4px;color:rgba(255,255,255,.7);font-size:11px;padding:0 6px;box-sizing:border-box}
 .x70-slider{flex:1;height:24px;accent-color:#8a7bff;background:none}
 .x70-radio{display:flex;flex:1;gap:4px}
-.x70-radio button{flex:1;height:24px;border:0;border-radius:4px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);font-size:11px;cursor:pointer}
-.x70-radio button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
+.x70-radio button{flex:1;height:24px;border:0;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);font-size:11px;padding:4px 8px;cursor:pointer}
+.x70-radio button[aria-pressed="true"]{background:rgba(255,255,255,.2);color:#fff}
 .x70-url{width:100%;height:40px;background:rgba(255,255,255,.07);border:0;border-radius:4px;color:rgba(255,255,255,.7);font-size:11px;padding:0 12px;box-sizing:border-box}
 .x70-btn{min-height:32px;padding:4px 12px;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;line-height:16px;border:0;border-radius:4px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);font-size:11px;cursor:pointer}
 .x70-btn.sm{min-height:24px;padding:0 12px}
@@ -114,3 +114,23 @@
 .x70-panel[data-dest="viewer"] .x70-row[data-field="logo"]{margin-top:33px}
 .x70-panel[data-dest="viewer"] .x70-row[data-field="learn"]{margin:0}
 .x70-panel[data-dest="viewer"] .x70-perf{margin-top:16px}
+/* Play Settings: إحدى عشرة كتلة كما قيست عندهم — حشوة الكتلة 16/12/17، العنوان 16، الفاصل 33 */
+.x70-panel[data-tab="play"]{padding:0}
+.x70-section{padding:16px 12px 17px}
+.x70-secthead{display:flex;align-items:center;justify-content:space-between;height:16px}
+.x70-secttitle{font-size:11px;font-weight:500;line-height:16px;color:rgba(255,255,255,.95)}
+.x70-sectitems{margin-top:11px}
+.x70-sectgap{height:33px}
+.x70-secttoggle{width:32px;height:16px;border:0;border-radius:20px;background:rgba(255,255,255,.08);position:relative;cursor:pointer;padding:0}
+.x70-secttoggle::after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.45)}
+.x70-secttoggle[aria-pressed="true"]{background:rgba(255,255,255,.2)}
+.x70-secttoggle[aria-pressed="true"]::after{left:auto;right:2px;background:#fff}
+.x70-sliderrow{display:flex;align-items:center;gap:4px;width:185px}
+.x70-slidernum{width:44px;height:24px;background:rgba(255,255,255,.05);border:0;border-radius:6px;color:rgba(255,255,255,.7);font-size:11px;padding:0 8px;box-sizing:border-box}
+.x70-slidertrack{width:137px;height:24px;background:rgba(255,255,255,.05);border-radius:6px;position:relative;cursor:ew-resize}
+.x70-sliderfill{position:absolute;left:0;top:0;height:100%;background:rgba(255,255,255,.2);border-radius:6px}
+.x70-sliderthumb{position:absolute;top:0;width:16px;height:24px;border:2px solid #fff;border-radius:6px;box-sizing:border-box;background:transparent;box-shadow:0 0 2px #0006}
+.x70-sliderinput{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.x70-note{display:flex;gap:6px;align-items:flex-start;color:rgba(255,255,255,.95);font-size:11px;line-height:16px}
+.x70-noteicon{flex:0 0 16px;height:16px;color:rgba(255,255,255,.6);display:flex;align-items:center}
+.x70-section:last-child{padding-bottom:16px}
