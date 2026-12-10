@@ -58,7 +58,7 @@
 .c70-time { color: rgba(255, 255, 255, .6); }
 .c70-msg { font: 400 11px/16px "Spline Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .95); }
 .c70-replies { font: 400 11px/16px "Spline Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .6); }
-.c70-sep { height: 1px; background: rgba(255, 255, 255, .08); }
+.c70-sep { height: 1px; margin: 3.5px 0; background: rgba(255, 255, 255, .08); }
 .c70-menu { position: fixed; box-sizing: border-box; background: rgb(37, 37, 37); border: 1px solid rgba(255, 255, 255, .08);
   border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, .075); padding: 4px; z-index: 70; pointer-events: auto; }
 .c70-mi { display: flex; width: 100%; align-items: center; height: 29px; box-sizing: border-box; padding: 8px 12px;
@@ -72,15 +72,14 @@
 .c70-scrim { position: fixed; inset: 0; display: grid; place-items: center; z-index: 80; pointer-events: auto;
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .c70-modal { position: relative; width: 360px; box-sizing: border-box; background: rgb(26, 26, 26); border-radius: 16px;
-  padding: 16px; text-align: center; font: 400 13px/18px "Spline Sans", system-ui, sans-serif;
-  color: rgba(255, 255, 255, .95); }
-.c70-modaltitle { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
-.c70-modaltext { margin: 0 0 16px; color: rgba(255, 255, 255, .95); line-height: 18px; }
+  padding: 16px; text-align: center; color: rgba(255, 255, 255, .95); }
+.c70-modaltitle { width: 257px; margin: 0 auto; padding-top: 8px; font: 500 14px/24px "Spline Sans", system-ui, sans-serif; }
+.c70-modaltext { width: 257px; margin: 0 auto; padding-top: 8px; font: 400 11px/16px "Spline Sans", system-ui, sans-serif; }
 .c70-modalclose { position: absolute; top: 16px; right: 16px; width: 16px; height: 16px; padding: 0; border: 0;
   background: transparent; color: rgba(255, 255, 255, .7); display: grid; place-items: center; cursor: pointer; }
-.c70-row { display: flex; gap: 8px; }
+.c70-row { display: flex; gap: 8px; padding: 16px 0 17px; }
 .c70-btn { flex: 1; height: 32px; border-radius: 6px; border: 0; background: rgba(255, 255, 255, .03); color: inherit;
-  font: 500 11px/16px "Spline Sans", system-ui, sans-serif; cursor: pointer; }
+  font: 400 11px/16px "Spline Sans", system-ui, sans-serif; cursor: pointer; }
 .c70-btn.primary { background: rgb(253, 91, 93); color: #fff; }
 .c70-pophead { display: flex; align-items: center; gap: 6px; height: 24px; }
 .c70-av24 { width: 24px; height: 24px; border-radius: 100%; background: #539d52; color: #fff; text-align: center;
@@ -90,3 +89,10 @@
 .c70-pop .c70-msg { margin-top: 6px; }
 .c70-resolved { margin-top: 6px; font: 400 11px/16px "Spline Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .6); }
 .c70-pop .c70-sep { margin: 8px 0; }
+/* Inside the popover the composer is the textarea itself, 282x42 with the send button on it - their popover measures
+   300 wide with a 282x42 field at the bottom and no 300x60 box around it. Without this the absolute composer escaped the
+   popover: the published build drew an 81 px popover with the send button 12 px below its bottom edge. */
+.c70-pop .c70-composer { position: static; width: auto; height: 42px; margin-top: 8px; padding: 0; background: none;
+  border: 0; box-shadow: none; }
+.c70-pop .c70-composer textarea { height: 42px; }
+.c70-pop .c70-send { right: 6px; top: 9px; }
