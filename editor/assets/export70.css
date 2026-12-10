@@ -57,8 +57,8 @@
   white-space:pre-wrap;word-break:break-word;overflow:hidden;height:136px;box-sizing:border-box}
 .x70-info{color:rgba(255,255,255,.6);font-size:11px;line-height:1.35;margin:6px 0}
 .x70-info b{display:block;color:rgba(255,255,255,.95);font-weight:600;margin-bottom:2px}
-.x70-support{padding:12px;box-sizing:border-box;width:100%;color:rgba(255,255,255,.95);font-size:11px}
-.x70-support h4{margin:0 0 12px;font-size:11px;font-weight:500;color:#fff}
+.x70-support{padding:12px;box-sizing:border-box;width:286px;color:rgba(255,255,255,.95);font-size:11px}
+.x70-support h4{margin:0 0 13px;font-size:11px;font-weight:500;color:#fff}
 .x70-suprow{display:flex;gap:4px;align-items:flex-start;margin-bottom:4px;font-size:11px;line-height:12.65px}
 .x70-suprow svg{flex:0 0 17px;width:17px;height:16px}
 .x70-suprow:has(.x70-supnote){min-height:38px}
@@ -138,3 +138,8 @@
 .x70-section:last-child{padding-bottom:16px}
 .x70-run{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);font-weight:500}
 .x70-row[data-field="learn"]{align-items:flex-end}
+.x70-content:not(:has(.x70-tabs)) .x70-scroll{margin-top:0}
+.x70-stack{width:286px;margin:0 0 16px}
+.x70-stacklabel{height:16px;line-height:16px;color:rgba(255,255,255,.7);font-weight:500}
+.x70-stackselect{width:286px;height:32px;margin-top:8px;display:block}
+.x70-panel[data-dest="gltf"] .x70-support{margin-top:8px}
