@@ -1,0 +1,76 @@
+/* نافذة التصدير — أبعاد مقاسة: 502x576 عند (389,96)، عمود يسار 190، محتوى 310، صف 28 */
+.x70-backdrop{position:fixed;inset:0;background:#00000080;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:60}
+/* قياسهم: 502x576 عند (389,96) في 1280x720، و502x276 عند (389,96) في 1280x420 — أي الارتفاع = ارتفاع النافذة ناقص 144 */
+.x70-dialog{position:fixed;left:50%;top:96px;transform:translateX(-50%);width:502px;height:min(576px,calc(100vh - 144px));box-sizing:border-box;display:flex;
+  background:#1a1a1a;color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;
+  font:11px/1.2 'Spline Sans',system-ui,sans-serif;z-index:61;box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px)}
+.x70-left{width:190px;flex:0 0 190px;padding:20px 0 0 12px;box-sizing:border-box;overflow:auto;scrollbar-width:none}
+.x70-left::-webkit-scrollbar{display:none}
+.x70-group:first-child{margin-top:0}
+.x70-group{height:13px;margin:12px 0 4px 8px;color:#ffffff85;font-size:11px}
+/* قياسهم: المسافة بين الترويسة وأول عنصر 17px في المجموعة الأولى والثالثة و16px في الثانية */
+.x70-left > .x70-group:nth-of-type(2){margin-bottom:3px}
+/* من CSS عندهم: gap 8، padding 6px 8px، نصف قطر 8، النشط #ffffff0d، والتحويم نصف النشط */
+.x70-item{display:flex;align-items:center;gap:8px;width:165px;height:44px;padding:6px 8px;box-sizing:border-box;border:0;background:none;
+  color:inherit;text-align:left;cursor:pointer;border-radius:8px;margin-bottom:4px}
+.x70-item:hover{background:color-mix(in srgb, #ffffff0d 50%, transparent)}
+.x70-item[aria-current="true"]{background:#ffffff0d}
+.x70-icon{width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:#ffffff08}
+.x70-icon svg{width:16px;height:16px;display:block;color:#fff;opacity:.6}
+.x70-item:hover .x70-icon svg,.x70-item[aria-current="true"] .x70-icon svg{opacity:.8}
+.x70-item[aria-current="true"] .x70-icon{background:#ffffff0d}
+.x70-label{font-size:11px;color:rgba(255,255,255,.95);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:117px}
+.x70-desc{font-size:11px;color:rgba(255,255,255,.6);line-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:117px}
+.x70-content{flex:1;display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden}
+.x70-topselect{padding:12px 12px 0}
+.x70-tabs{display:flex;gap:8px;padding:12px 12px 0}
+.x70-tab{width:139px;height:32px;border:0;border-radius:6px;background:none;color:rgba(255,255,255,.7);font-size:11px;cursor:pointer}
+.x70-tab[aria-selected="true"]{background:rgba(255,255,255,.1);color:rgba(255,255,255,.95)}
+.x70-subtabs{display:flex;gap:8px;padding:12px 12px 0}
+.x70-subtab{width:91px;height:32px;border:0;border-radius:6px;background:none;color:rgba(255,255,255,.7);font-size:11px;cursor:pointer}
+.x70-subtab[aria-selected="true"]{background:rgba(255,255,255,.1);color:rgba(255,255,255,.95)}
+.x70-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin:13px 0 56px;scrollbar-width:none}
+.x70-scroll::-webkit-scrollbar{display:none}
+.x70-panel{padding:8px 10px 16px 12px}
+.x70-panel::-webkit-scrollbar{display:none}
+.x70-row{display:flex;align-items:center;height:28px}
+.x70-rowlabel{width:97px;flex:0 0 97px;color:rgba(255,255,255,.6);font-size:11px;display:flex;align-items:center;gap:4px}
+.x70-control{flex:1;display:flex;align-items:center;gap:4px}
+.x70-select{width:185px;height:24px;background:rgba(255,255,255,.07);border:0;border-radius:4px;color:rgba(255,255,255,.7);font-size:11px;padding:0 8px;cursor:pointer}
+.x70-num{width:44px;height:24px;background:rgba(255,255,255,.07);border:0;border-radius:4px;color:rgba(255,255,255,.7);font-size:11px;padding:0 6px;box-sizing:border-box}
+.x70-slider{flex:1;height:24px;accent-color:#8a7bff;background:none}
+.x70-radio{display:flex;flex:1;gap:4px}
+.x70-radio button{flex:1;height:24px;border:0;border-radius:4px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);font-size:11px;cursor:pointer}
+.x70-radio button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
+.x70-url{width:100%;height:40px;background:rgba(255,255,255,.07);border:0;border-radius:4px;color:rgba(255,255,255,.7);font-size:11px;padding:0 12px;box-sizing:border-box}
+.x70-btn{min-height:32px;padding:4px 12px;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;line-height:16px;border:0;border-radius:4px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);font-size:11px;cursor:pointer}
+.x70-btn.sm{min-height:24px;padding:0 12px}
+.x70-row[data-field="local"],.x70-row[data-field="zip"],.x70-row[data-field="stackblitz"]{margin:0}
+.x70-btn.lg{min-height:40px;padding:8px 12px}
+.x70-btn[disabled]{opacity:.45;cursor:default}
+.x70-btn.wide{width:100%;margin:4px 0}
+.x70-sep{height:1px;background:rgba(255,255,255,.12);margin:12px 0}
+.x70-preview{margin-top:8px}
+.x70-preview canvas{width:288px;height:150px;border-radius:4px;background:
+  conic-gradient(#3e3e3e 0 25%,#333 0 50%,#3e3e3e 0 75%,#333 0) 0 0/12px 12px}
+.x70-code{margin:0;padding:8px;background:rgba(255,255,255,.05);border-radius:4px;font:11px/1.4 ui-monospace,monospace;color:rgba(255,255,255,.8);
+  white-space:pre-wrap;word-break:break-word;overflow:hidden;height:136px;box-sizing:border-box}
+.x70-info{color:rgba(255,255,255,.6);font-size:11px;line-height:1.35;margin:6px 0}
+.x70-info b{display:block;color:rgba(255,255,255,.95);font-weight:600;margin-bottom:2px}
+.x70-support{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:8px 0;color:rgba(255,255,255,.95);font-size:11px}
+.x70-support span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x70-perf{margin:12px 0;padding:12px;background:rgba(255,255,255,.03);border-radius:6px}
+.x70-perf h3{margin:0 0 4px;font-size:11px;font-weight:600}
+.x70-perf p{margin:0;color:rgba(255,255,255,.6);font-size:11px}
+.x70-perf .x70-perfhead{display:flex;align-items:center;gap:6px}
+.x70-perf .x70-perfhead h3{margin:0;font-size:11px;font-weight:600}
+.x70-perf .x70-appreciations{display:flex;align-items:center;gap:6px;margin:10px 0;color:rgba(255,255,255,.6)}
+.x70-perf .x70-markdot{width:8px;height:8px;border-radius:4px;background:#ffb221}
+.x70-footer{position:absolute;left:12px;right:12px;bottom:13px}
+.x70-export{width:100%;height:32px;border:0;border-radius:4px;background:#fff;color:#111;font-size:11px;font-weight:600;cursor:pointer}
+.x70-export[disabled]{opacity:.5;cursor:default}
+/* زر الوجهات المدفوعة عندهم أزرق (--color-purple-b-100 = #5267ff) */
+.x70-export.paid{background:#5267ff;color:#fff}
+.x70-statusmsg{position:absolute;left:12px;right:12px;bottom:52px;font-size:11px;color:#ff8a8a}
+.x70-spline-title{font-size:14px;letter-spacing:.12em;color:rgba(255,255,255,.95);margin:8px 0 4px}
+.x70-spline-sub{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:8px}
