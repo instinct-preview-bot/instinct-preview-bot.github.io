@@ -26,7 +26,11 @@
 * { box-sizing: border-box }
 body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, sans-serif; background: var(--sp-root-bg); color: var(--text); overflow: hidden; }
 /* chrome batch 1: their bar is 44 px, transparent, controls at y=8. Measured in their page at 1280x720 dpr 1. */
-#topbar { position: relative; z-index: 20; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: transparent; }
+/* Their bar is opaque, sampled at 1280x720: flat rgb(30,30,30) at (400,20), (640,10), (640,20), (640,30), (640,40),
+   a 1px border at (41,41,41) on y=43, and y=44 already canvas. Ours was transparent over a #232323 body, so the body
+   showed through where theirs paints a bar. */
+#topbar { position: relative; z-index: 20; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  background: #1e1e1e; border-bottom: 1px solid #292929; box-sizing: border-box; }
 #topbar .docname { font-weight: 600; color: var(--text); }
 .iconbtn { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: none; border: none; border-radius: 7px; color: var(--text-dim); cursor: pointer; }
 .iconbtn:hover { background: var(--row-hover); color: var(--text); }
