@@ -42,7 +42,7 @@
 #left .as70-search-icon svg { display: block; width: 16px; height: 16px; }
 
 /* ---------- scroll body ---------- */
-#left .as70-scroll { flex: 1; min-height: 0; overflow: hidden auto; }
+#left .as70-scroll { overflow: hidden auto; }
 
 #left .as70-sec { position: relative; padding: 16px 12px; }
 #left .as70-sec:not(:last-child) { border-bottom: 1px solid rgba(255, 255, 255, .05); }

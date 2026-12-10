@@ -94,3 +94,15 @@
 
 /* Create New Object menu, their measured box: [619,54,210,472], 1151 px of rows scrolling inside it */
 .t70-create-menu { width: 210px; min-width: 210px; max-height: 472px; left: 103px !important; top: 40px !important; }
+
+/* === Main Dropdown (their File/Edit/View menu). Measured 2026-12-10 01:15Z on app.spline.design, 1280x720, dark theme:
+   panel 220.5x622 at (8,44) = 85vh of rows + 4px padding + 1px border, radius 10, shadow 0 4px 12px rgba(0,0,0,.075);
+   rows 210.5x28.64 (padding 8/12, 11px 500, line-height 12.65), row radius 6, gap 10; 9px between groups; no icons;
+   shortcut rgba(255,255,255,.4) letter-spacing .3px; hover rgba(255,255,255,.1) with text going to #fff. */
+.tbmenu.t70-menu.mainmenu70 { width: 220.5px; min-width: 0; padding: 4px; margin-top: 2px; border: 1px solid var(--sp-border-strong); border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.075); max-height: calc(85vh + 10px); overflow-y: auto; }
+.mainmenu70 .t70-menu-sep { flex: 0 0 9px; height: 9px; margin: 0; background: none; }
+.t70-menu.mainmenu70 button { min-height: 28.65px; padding: 8px 12px; border-radius: 6px; font-size: 11px; font-weight: 500; line-height: 12.65px; gap: 10px; color: var(--sp-text-secondary); }
+.t70-menu.mainmenu70 button:hover:not([disabled]) { background: rgba(255,255,255,.1); color: var(--sp-text); }
+.mainmenu70 .t70-item-label { flex: 2 1 auto; }
+.mainmenu70 .t70-item-shortcut { margin: 0; color: rgba(255,255,255,.4); font-size: 11px; font-weight: 500; letter-spacing: .3px; }
+.mainmenu70 button:focus-visible { outline: none; background: rgba(255,255,255,.1); color: var(--sp-text); }
