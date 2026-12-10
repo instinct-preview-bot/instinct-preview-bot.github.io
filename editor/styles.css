@@ -56,11 +56,15 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
    padding 6px 12px. Ours was 53x28 at 11 px weight 400 with 70 percent BLACK text on the dark bar. */
 .btn { background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 11px; font-weight: 500; height: 28px; }
 .btn.primary { background: var(--sp-elev-5); color: var(--sp-text); border: none; font-weight: 600; }
-#work { display: grid; grid-template-columns: 320px 1fr 230px; height: calc(100vh - 44px); }
+/* Inspector frame primitive, measured on their panel at 1280x720 (10 Dec): the panel is 259 wide and flush to the
+   right edge, so it starts at x1021, and the content inside it is inset 30 from that edge - which leaves the content
+   column at 229 on x1051, the row at 205 on x1063 and the control column at 141 on x1127, exactly where they were
+   before the panel grew. Every inspector row is an offset from the row's own left edge. */
+#work { display: grid; grid-template-columns: 320px 1fr 259px; height: calc(100vh - 44px); }
 .panel { background: var(--bg-panel); overflow-y: auto; }
 /* The right panel's scroller is an overlay in theirs: their scroll column is 229 inside a 230 panel, so the content
    column is the full 205 and every row ends flush at x 1268. A classic scrollbar here costs 16px (panel 214, rows 190). */
-#right.panel { scrollbar-width: none; -ms-overflow-style: none; }
+#right.panel { scrollbar-width: none; -ms-overflow-style: none; padding-left: 29px; } /* the 30th pixel is the panel's 1px edge: content stays on x1051 */
 #right.panel::-webkit-scrollbar { width: 0; height: 0; }
 #left { background: var(--shell-bg); border-inline-end: 1px solid var(--border); display: flex; flex-direction: column; }
 .tabs { display: flex; gap: 4px; padding: 8px 10px 4px; }
@@ -153,7 +157,7 @@ body.ui-hidden #left, body.ui-hidden #right, body.ui-hidden #timeline { display:
 #code-output { max-height: 90px; overflow: auto; margin: 0; padding: 8px 10px; border-top: 1px solid var(--border); font: 11px ui-monospace, monospace; white-space: pre-wrap; }
 #code-output.ok { color: #3ecf6e; } #code-output.err { color: #ff6b6b; }
 
-body.left-hidden #work { grid-template-columns: 0 1fr 230px; }
+body.left-hidden #work { grid-template-columns: 0 1fr 259px; }
 body.left-hidden #left { display: none; }
 /* Their canvas keeps a 16 px gutter against the window edge only where a panel has gone: with both panels hidden the
    canvas runs 16..1264 on a 1280 window, and with the panels open it is flush to them. */

@@ -42,14 +42,17 @@
 .inspector70 .i70-hex-wide { width: 113px; }
 .inspector70 .i70-hex-bg { width: 63px; }
 .inspector70 .i70-pct-field { width: 85px; text-align: right; }
-.inspector70 .i70-row-full { grid-template-columns: minmax(0, 1fr); }
+.inspector70 .i70-row.i70-row-full { grid-template-columns: minmax(0, 1fr); }
 
 /* Row geometry, measured on their live panel (10 Dec, object light inspector and scene panel agree on these):
    60 label / 4 gap / 141 right side inside the 205 content column, 44 number field, 93 slider field, 141 combobox,
    24x24 colour puck with a 113 hex field, and two 68.5 segments in a 141 right side. The slider's visible groove is a
    77-wide rail inset 8px inside the 93 field, with the 16px thumb travelling 0..77 from the field's left edge so its
    outer extent lands flush at 0 and 93; track rgba(255,255,255,.05), thumb rgb(80,80,80), both radius 6. */
-.inspector70 .i70-row { grid-template-columns: 60px minmax(0, 1fr); column-gap: 4px; align-items: center; }
+/* 1062: this file loads after inspector.css, so a grid-template-columns here at equal specificity beat the .i70-triple,
+   .i70-double and .i70-slice modifiers and every multi-control row fell back to two columns. The columns belong to
+   those modifiers; this rule keeps only the gap and the vertical alignment. */
+.inspector70 .i70-row { column-gap: 4px; align-items: center; }
 .inspector70 .i70-row-3 { grid-template-columns: 60px 85px minmax(0, 1fr); column-gap: 4px; }
 .inspector70 .i70-track { background: transparent; }
 .inspector70 .i70-rail { position: absolute; left: 8px; top: 0; width: 77px; height: 24px; border-radius: 6px; background: rgba(255,255,255,.05); }
