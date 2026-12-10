@@ -71,7 +71,9 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
      inside the 320 column. An inset shadow drew the same line but took no layout, which left the aside at 320 with a
      319-child and carried the extra pixel into every row (wrapper 296 vs 295, row 296x32 vs 295x32, content 260 vs 259,
      options button x286 vs 285, X x308 vs 307). Border on, shadow off: zero delta on all six. */
-  border-inline-end: 1px solid var(--border); }
+  /* colour measured on theirs: rgba(255,255,255,.05) (#ffffff0d), not the .08 (#ffffff14) the shared --border token carries.
+     Same 1px width, so no geometry moves: aside 320, content box 319, rows 295x32, options x285, X x307. */
+  border-inline-end: 1px solid rgba(255, 255, 255, .05); }
 .tabs { display: flex; gap: 4px; padding: 8px 10px 4px; }
 .tabs button { background: none; border: none; color: #ffffffb3; font-size: 12.5px; padding: 5px 12px; border-radius: 7px; cursor: pointer; }
 .tabs button.on { background: #ffffff0d; color: var(--text); font-weight: 600; }

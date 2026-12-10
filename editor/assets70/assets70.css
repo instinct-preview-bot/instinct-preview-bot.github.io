@@ -108,4 +108,6 @@
   white-space: nowrap; cursor: default; }
 .as70-menuitem:hover { color: #fff; background: rgba(255, 255, 255, .1); }
 .as70-menuitem.is-checked { background: rgba(255, 255, 255, .1); color: #fff; }
-.as70-separator { height: 1px; margin: 0 12px; background: rgba(255, 255, 255, .05); }
+/* measured on theirs: the Row Options menu is 200x140.63 with four items at 24.66 and two separators 168x1 at 8px 12px.
+   With margin 0 the same menu measured 200x108.63 - the separators contributed 1px each and no gap. */
+.as70-separator { height: 1px; margin: 8px 12px; background: rgba(255, 255, 255, .05); }
