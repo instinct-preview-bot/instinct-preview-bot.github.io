@@ -1,13 +1,23 @@
 /* Comment mode. Every value here is a measurement taken on their editor (app.spline.design, file "Game Interaction -
-   Copy", 1280x720, dark theme, 10 Dec): the pin is a 36 px ring, border 3 px rgba(255,255,255,.41), around a 24 px
-   avatar #539d52 carrying the author's initial, and its bottom-right corner sits on the anchor point; the composer is
+   Copy", 1280x720, dark theme, 10 Dec): the pin is a 36 px disc rgb(26,26,26) with a 1 px rgb(44,44,44) edge and an
+   18x18 rgb(44,44,44) tail at +16,+16, both of them turning to a 3 px rgba(255,255,255,.41) edge while open, around a
+   24 px avatar #539d52 carrying the author's initial, and its bottom-right corner sits on the anchor point; the composer is
    300x60 on rgb(37,37,37); the panel container is transparent with padding 16px 12px 0 and an 11px/16px title; menus
    are 29 px rows at 500 11px on rgb(37,37,37) radius 10 padding 4; the delete dialog is 360 wide on rgb(26,26,26)
    radius 16 over a blurred, untinted page. */
 .c70-layer { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
-.c70-pin { position: absolute; width: 36px; height: 36px; box-sizing: border-box; padding: 0; border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, .41); background: transparent; pointer-events: auto; cursor: pointer;
-  display: grid; place-items: center; transform: translate(-100%, -100%); }
+/* The pin has two measured states. At rest it is a 36 px disc rgb(26,26,26) with a 1 px rgb(44,44,44) edge and an
+   18x18 rgb(44,44,44) tail at +16,+16 behind the disc, so the tail shows only in the disc's rounded corner and marks the
+   anchored point. While its thread is open - and while a comment is being composed there - the disc and the tail both
+   switch to a 3 px rgba(255,255,255,.41) edge (their ZoR9kW_open class). */
+.c70-pin { position: absolute; width: 36px; height: 36px; box-sizing: border-box; padding: 0; border: 0;
+  background: none; pointer-events: auto; cursor: pointer; display: block; transform: translate(-100%, -100%); }
+.c70-tail { position: absolute; left: 16px; top: 16px; width: 18px; height: 18px; background: rgb(44, 44, 44); }
+.c70-disc { position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; background: rgb(26, 26, 26);
+  border: 1px solid rgb(44, 44, 44); display: grid; place-items: center; }
+.c70-pin.is-open .c70-disc { border: 3px solid rgba(255, 255, 255, .41); }
+.c70-pin.is-open .c70-tail { box-sizing: border-box; border: 3px solid rgba(255, 255, 255, .41); }
+.c70-ghost { pointer-events: none; cursor: default; }
 .c70-pinav { width: 24px; height: 24px; border-radius: 100%; background: #539d52; color: #fff; text-align: center;
   font: 500 11px/24px "Spline Sans", system-ui, sans-serif; }
 .c70-composer { position: absolute; width: 300px; height: 60px; box-sizing: border-box; background: rgb(37, 37, 37);
