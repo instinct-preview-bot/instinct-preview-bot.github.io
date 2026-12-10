@@ -65,7 +65,7 @@
 .x70-suprow:last-child{margin-bottom:0}
 .x70-row[data-field="local"] .x70-btn,.x70-row[data-field="learn"] .x70-btn{margin:0}
 .x70-supnote{color:rgba(255,255,255,.6);line-height:12.65px}
-.x70-perf{margin:12px 0;padding:12px;background:rgba(255,255,255,.03);border-radius:6px}
+.x70-perf{margin:12px 0;padding:10px 12px;background:rgba(255,255,255,.03);border-radius:6px}
 .x70-perf p{margin:0 0 4px;line-height:16px}
 .x70-perf .x70-perfhead{height:24px}
 .x70-perf .x70-appreciations{margin:8px 0 4px;height:24px}
@@ -98,3 +98,19 @@
 .x70-statusmsg{position:absolute;left:12px;right:12px;bottom:52px;font-size:11px;color:#ff8a8a}
 .x70-spline-title{font-size:14px;letter-spacing:.12em;color:rgba(255,255,255,.95);margin:8px 0 4px}
 .x70-spline-sub{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:8px}
+
+/* Viewer: كتلتهم كما قيست — صفوف 28 بلا فجوات داخل نموذج واحد، والفجوات 8/8/16/33/0/0/16 */
+.x70-panel[data-dest="viewer"]{padding-top:12px}
+.x70-panel[data-dest="viewer"] .x70-code{margin:8px 0 8px}
+
+.x70-panel[data-dest="viewer"] .x70-row[data-field="scene"]{margin-top:16px}
+.x70-panel[data-dest="viewer"] .x70-row[data-field="camera"],
+.x70-panel[data-dest="viewer"] .x70-row[data-field="renderer"],
+.x70-panel[data-dest="viewer"] .x70-row[data-field="loadingPreview"],
+.x70-panel[data-dest="viewer"] .x70-row[data-field="loading"],
+.x70-panel[data-dest="viewer"] .x70-row[data-field="hint"],
+.x70-panel[data-dest="viewer"] .x70-row[data-field="mouseEvents"]{margin:0}
+.x70-panel[data-dest="viewer"] .x70-sep{display:none}
+.x70-panel[data-dest="viewer"] .x70-row[data-field="logo"]{margin-top:33px}
+.x70-panel[data-dest="viewer"] .x70-row[data-field="learn"]{margin:0}
+.x70-panel[data-dest="viewer"] .x70-perf{margin-top:16px}
