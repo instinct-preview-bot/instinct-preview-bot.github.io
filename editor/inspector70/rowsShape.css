@@ -35,3 +35,30 @@
 .inspector70 .i70-hex { width: 42px; height: 24px; box-sizing: border-box; padding: 0 6px; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/1 InspectorSpline70, system-ui, sans-serif; text-transform: uppercase; }
 .inspector70 .i70-scrub-field { display: inline-flex; align-items: center; gap: 2px; }
 .inspector70 .i70-percent { width: 46px; height: 24px; box-sizing: border-box; padding: 0 6px; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/1 InspectorSpline70, system-ui, sans-serif; }
+
+/* Scene panel rows, measured 10 Dec 2026 (docs/evidence/inspector-sections-measurement-2026-12-10.md):
+   colour field 113x24, BG Color hex 63x24, Effects percent field 85x24 (113 on Noise), and the two row shapes
+   their panel uses for a row with no label (Sky's Physical / HDRi pair) and a row with two controls. */
+.inspector70 .i70-hex-wide { width: 113px; }
+.inspector70 .i70-hex-bg { width: 63px; }
+.inspector70 .i70-pct-field { width: 85px; text-align: right; }
+.inspector70 .i70-row-full { grid-template-columns: minmax(0, 1fr); }
+
+/* Row geometry, measured on their live panel (10 Dec, object light inspector and scene panel agree on these):
+   60 label / 4 gap / 141 right side inside the 205 content column, 44 number field, 93 slider field, 141 combobox,
+   24x24 colour puck with a 113 hex field, and two 68.5 segments in a 141 right side. The slider's visible groove is a
+   77-wide rail inset 8px inside the 93 field, with the 16px thumb travelling 0..77 from the field's left edge so its
+   outer extent lands flush at 0 and 93; track rgba(255,255,255,.05), thumb rgb(80,80,80), both radius 6. */
+.inspector70 .i70-row { grid-template-columns: 60px minmax(0, 1fr); column-gap: 4px; align-items: center; }
+.inspector70 .i70-row-3 { grid-template-columns: 60px 85px minmax(0, 1fr); column-gap: 4px; }
+.inspector70 .i70-track { background: transparent; }
+.inspector70 .i70-rail { position: absolute; left: 8px; top: 0; width: 77px; height: 24px; border-radius: 6px; background: rgba(255,255,255,.05); }
+.inspector70 .i70-thumb { background: rgb(80,80,80); }
+.inspector70 .i70-puck { width: 24px; height: 24px; }
+.inspector70 .i70-hex { width: 113px; }
+.inspector70 .i70-pct { width: 46px; text-align: right; }
+/* Their panel's scroll column is 229 inside a 230 panel - the scrollbar is an overlay, it takes no width, so the
+   content column is the full 205 and every row ends flush at x 1268. Ours lost 16px to a classic scrollbar (panel 214,
+   rows 190). Hidden here rather than narrowed, so the row geometry matches without moving the panel itself. *//* The scrollbar lives on #inspector, the mount point's parent, and it was eating 16px: the panel measured 214 with a
+   190 content column against their 230 and 205. Their scroll column is 229 in a 230 panel, i.e. an overlay scrollbar
+   that takes no width. Hidden here so the content column is the measured 205 and every row ends flush at x 1268. */

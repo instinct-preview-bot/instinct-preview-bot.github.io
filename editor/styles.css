@@ -54,6 +54,10 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
 .btn.primary { background: var(--sp-elev-5); color: var(--sp-text); border: none; font-weight: 600; }
 #work { display: grid; grid-template-columns: 320px 1fr 230px; height: calc(100vh - 44px); }
 .panel { background: var(--bg-panel); overflow-y: auto; }
+/* The right panel's scroller is an overlay in theirs: their scroll column is 229 inside a 230 panel, so the content
+   column is the full 205 and every row ends flush at x 1268. A classic scrollbar here costs 16px (panel 214, rows 190). */
+#right.panel { scrollbar-width: none; -ms-overflow-style: none; }
+#right.panel::-webkit-scrollbar { width: 0; height: 0; }
 #left { background: var(--shell-bg); border-inline-end: 1px solid var(--border); display: flex; flex-direction: column; }
 .tabs { display: flex; gap: 4px; padding: 8px 10px 4px; }
 .tabs button { background: none; border: none; color: #ffffffb3; font-size: 12.5px; padding: 5px 12px; border-radius: 7px; cursor: pointer; }
@@ -273,3 +277,11 @@ body { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-syst
 #topbar .bar-left { left: 0; width: 319px; min-width: 319px; padding: 0 8px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,.05); }
 #topbar > .tb-campair { right: 0; width: 229px; padding: 0 12px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,.05); }
 #topbar > .tb-campair #inspector-toggle { margin-inline-start: -4px; }
+
+/* their Share and Export, measured on app.spline.design (file 9540da2d, Edit, 1280x720 dpr1):
+   Share  915.75,8,54.69x28  padding 6px 12px  weight 500  radius 6px  bg rgba(255,255,255,.08)  label advance 30.688
+   Export 978.44,8,59.56x28  padding 4px 12px  weight 500  radius 6px  bg rgba(255,255,255,.2)   label advance 35.563
+   Ours was weight 600 and radius 8 on Export, which made its label 1.08 wider and its left edge land 0.31
+   past their single-user edge. Their Export is not bolder than Share; only its background differs. */
+#topbar .btn { border-radius: 6px; }
+#topbar .btn.primary { font-weight: 500; padding: 4px 12px; }
