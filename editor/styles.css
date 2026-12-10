@@ -37,7 +37,7 @@ body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, s
 .seg button.on { background: #ffffff1a; color: var(--text); box-shadow: none; }
 #toolbar-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; }
 /* مركز المجموعة يُحسب على مساحة العرض (#view) لا على النافذة — toolbar.js يضبط left بالبكسل */
-#topbar .right { position: absolute; top: 0; height: 44px; right: 12px; display: flex; align-items: center; gap: 8px; }
+#topbar .right { position: absolute; top: 0; height: 44px; right: 12px; display: flex; align-items: center; gap: 12px; }
 /* Their bar is three groups: the left column spans the sidebar when it is open and collapses to its own width when it
    hides; the mode segment starts just past that column; the middle group sits on the canvas centre; the right group is
    pinned to the window's right edge, which is why it moves when the camera select leaves but not when a panel hides. */
@@ -217,18 +217,21 @@ body.right-hidden #topbar .tb-campair { display: none; }
 #topbar .bar-left .docname { flex: none; width: 239px; min-width: 239px; max-width: 239px; }
 #topbar .right #zoom-btn { height: 16px; min-height: 16px; line-height: 16px; font-size: 11px; padding: 0; }
 /* فاصلهم بين التكبير وPerformance 13: التكبير ينتهي 867 والزر يبدأ 880، والمجموعة على gap 8. */
-#topbar .right #perf-btn { margin-left: 5px; }
 /* فاصلهم بين Share وExport 7 لا 8: المجموع عندهم 216 من التكبير إلى حدّ Export، والحدّ على 12 من مساحة العرض. */
-#topbar .right > .btn:not(.primary) { margin-right: -1px; }
 /* فاصلهم بين Share وExport 7 لا 8: المجموع عندهم 216 من التكبير إلى حدّ Export، والحدّ على 12 من مساحة العرض. */
-#topbar .right > .btn:not(.primary) { margin-right: -1px; }
 /* فاصلهم بين التكبير وPerformance 13: التكبير ينتهي 867 والزر يبدأ 880، والمجموعة على gap 8. */
-#topbar .right #perf-btn { margin-left: 5px; }
 /* فاصلهم بين Share وExport 7 لا 8: المجموع عندهم 216 من التكبير إلى حدّ Export، والحدّ على 12 من مساحة العرض. */
-#topbar .right > .btn:not(.primary) { margin-right: -1px; }
 /* فاصلهم بين Share وExport 7 لا 8: المجموع عندهم 216 من التكبير إلى حدّ Export، والحدّ على 12 من مساحة العرض. */
-#topbar .right > .btn:not(.primary) { margin-right: -1px; }
 #zoom-btn::after { flex: none; }
+/* their right block, measured at 1280x720 dpr 1 on app.spline.design (file 9540da2d, Edit mode):
+   presence avatar 24x24 inside a 24x32 box, 12 to the zoom, 12 to the Performance/Share/Export cluster, 8 inside it.
+   The block sits in the bar's flow, 12 past the centre cluster; it is not pinned to the canvas edge. */
+#topbar .tb-presence { display: flex; align-items: center; width: 24px; height: 32px; }
+#topbar .tb-avatar { width: 24px; height: 24px; padding: 0; border: 0; background: none; display: inline-block; position: relative; cursor: pointer; }
+#topbar .tb-avatar-circle { width: 24px; height: 24px; border-radius: 100%; background: rgb(83, 157, 82); color: rgba(255, 255, 255, .95); font-size: 11px; display: flex; align-items: center; justify-content: center; position: relative; }
+#topbar .tb-avatar-initial { font-size: 12px; font-weight: 500; color: #fff; line-height: 1; }
+#topbar .tb-rightside { display: flex; align-items: center; gap: 12px; height: 28px; }
+#topbar .tb-headerbuttons { display: flex; align-items: center; gap: 8px; height: 28px; }
 
 /* the pair is a direct child of the top bar: .right is positioned at runtime from its own width */
 #topbar > .tb-campair { position: absolute; top: 0; right: 12px; height: 44px; display: flex; align-items: center; gap: 8px; }
@@ -260,3 +263,13 @@ body { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-syst
 /* أزرار الشريط والقوائم لا ترث التتبّع من ورقة الوكيل (letter-spacing: normal على عناصر النموذج)، فتُعاد الوراثة
    لكل عناصر النموذج في الشريط مرة واحدة بدل سطر لكل زر. */
 #topbar button, #topbar select, #topbar input { letter-spacing: inherit; }
+
+/* their two side containers, measured on app.spline.design (file 9540da2d, Edit, 1280x720 dpr1):
+   left header xDxdFW_container 0,0,319x44 padding 8 border-bottom 1px rgba(255,255,255,.05);
+   right block wFmnPG_view 1051,0,229x44 padding 0 12, same 1px bottom border, its 28x28 toggle carrying
+   margin-inline-start -4 (measured) so the 205px row starts at 1063 and the toggle lands at 1059.
+   Border-box 44 - 1 leaves 43 of content, so a centred 28px control sits at y 7.5 and the centred 24px
+   select at y 9.5 - their numbers. Without the border our four controls sat 0.5 low at y 8. */
+#topbar .bar-left { left: 0; width: 319px; min-width: 319px; padding: 0 8px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,.05); }
+#topbar > .tb-campair { right: 0; width: 229px; padding: 0 12px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,.05); }
+#topbar > .tb-campair #inspector-toggle { margin-inline-start: -4px; }

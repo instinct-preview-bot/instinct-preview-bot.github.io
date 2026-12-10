@@ -39,7 +39,7 @@
 
 /* أزرار الشريط 28×28 شفافة (ui-measurements.json) — محصور بمركز الشريط فقط */
 #toolbar-center .iconbtn { width: 28px; height: 28px; border-radius: 6px; }
-#toolbar-center { display: flex; align-items: center; gap: 8px; }
+#toolbar-center { display: flex; align-items: center; gap: 8px; padding: 0 2px; } /* their container is 132 wide for 128 of content: 2 px each side, measured at 1280x720 */
 .t70-sep { width: 1px; height: 18px; background: var(--border, var(--border)); margin: 0 2px; align-self: center; flex: none; }
 #toolbar-center .iconbtn[data-action="timeline-toggle"].active { background: rgba(0,0,0,.1); color: var(--sp-text-primary); }
 

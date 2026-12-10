@@ -18,7 +18,7 @@
 <link id="comment70-css" rel="stylesheet" href="./comment/comment70.css">
   <link rel="stylesheet" href="./integration71/integration71.css">
   <link rel="stylesheet" data-timeline70="1" href="./timeline70/timeline70.css">
-<script>(function(){var h='7dca720835';fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.startup&&j.startup!==h){var k='sv'+j.startup;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.startup)}}).catch(function(){})})()</script><link rel="stylesheet" href="./offline665/status.css"></head>
+<script>(function(){var h='36bea60351';fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.startup&&j.startup!==h){var k='sv'+j.startup;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.startup)}}).catch(function(){})})()</script><link rel="stylesheet" href="./offline665/status.css"></head>
 <body>
 <header id="topbar">
   <div class="bar-left">
@@ -31,11 +31,16 @@
   </div>
   <nav id="toolbar-center"></nav>
   <div class="right">
-    <button class="btn" id="zoom-btn">100%</button>
-    <button class="iconbtn" id="perf-btn" aria-label="Performance" title="Performance"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 8h2l1.5-4 2 8 1.5-6 1.5 4h4.5"/></svg></button>
+    <span class="tb-presence"><button type="button" class="tb-avatar" data-state="closed"><span class="tb-avatar-circle"><span class="tb-avatar-initial">A</span></span></button></span>
+    <div class="tb-rightside">
+      <button class="btn" id="zoom-btn">100%</button>
+      <div class="tb-headerbuttons">
+        <button class="iconbtn" id="perf-btn" aria-label="Performance" title="Performance"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 8h2l1.5-4 2 8 1.5-6 1.5 4h4.5"/></svg></button>
+        <button class="btn">Share</button>
+        <button class="btn primary" id="export-btn">Export</button>
+      </div>
+    </div>
     <div id="perf-popover" hidden></div>
-    <button class="btn">Share</button>
-    <button class="btn primary" id="export-btn">Export</button>
   </div>
   <button class="iconbtn" id="show-inspector" hidden title="Show Inspector" aria-label="Show Inspector"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M10 3v10"/></svg></button>
 </header>
@@ -66,6 +71,6 @@
   <div id="timeline" hidden class="t70-hidden"></div>
 </div>
 <span id="selinfo" hidden></span>
-<script type="module" src="./assets/startup.7dca720835.js"></script>
+<script type="module" src="./assets/startup.36bea60351.js"></script>
 <script defer src="./offline665/entry.js"></script></body>
 </html>
