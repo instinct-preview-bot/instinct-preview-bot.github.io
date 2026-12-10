@@ -96,6 +96,8 @@ body[data-editor-tab="render"] #view { visibility: hidden; }
 .r70-secb { padding: 0 10px 8px; }
 .r70-row { display: flex; align-items: center; justify-content: space-between; min-height: 26px; gap: 8px; }
 .r70-row[hidden] { display: none; } /* 1022: display:flex يتجاوز قاعدة [hidden] الافتراضية */
+.r70-sw.r70-headsw { width: 32px; margin-right: 8px; } /* 1030: 32x16 in their header, 32 wide + 8 = the 40 between it and the chevron */
+.r70-sw.r70-headsw.on .r70-knob { transform: translateX(16px); } /* 1030: 32 - 2 padding - 14 knob */
 .r70-label { color: rgba(255,255,255,.7); font-size: 11px; letter-spacing: .3px; }
 .r70-val { color: rgba(255,255,255,.92); font-size: 11px; }
 .r70-select, .r70-num { background: rgba(255,255,255,.06); border: 0; border-radius: 6px; color: rgba(255,255,255,.92); font-size: 11px; height: 24px; padding: 0 8px; letter-spacing: inherit; }
