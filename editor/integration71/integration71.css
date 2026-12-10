@@ -246,7 +246,9 @@ body[data-editor-tab="shader"] {
 .uv9DQW_graphTools:empty { display: none; }
 .uv9DQW_tools button.uv9DQW_graphSelect { width: auto; max-width: min(150px, 100%); height: 26px; padding: 0px 6px; }
 .uv9DQW_tools [role="alert"] { color: var(--color-red-600); overflow-wrap: anywhere; }
-.uv9DQW_tools button { min-width: 28px; height: 26px; color: var(--color-text-secondary); background: 0px 0px; justify-content: center; align-items: center; gap: 4px; padding: 0px 6px; display: inline-flex; }
+/* letter-spacing .3px is the whole text delta on their bar: "Add node" 53.75 vs our 51.36, "Pin material" 81 vs 76.97.
+   The 2.64 walks Frame all, Split and the trigger with it (424/461/491 against 421.36/458.36/488.36). */
+.uv9DQW_tools button { letter-spacing: .3px; min-width: 28px; height: 26px; color: var(--color-text-secondary); background: 0px 0px; justify-content: center; align-items: center; gap: 4px; padding: 0px 6px; display: inline-flex; }
 .uv9DQW_tools svg { width: 16px; height: 16px; }
 .uv9DQW_world { transform-origin: 0px 0px; width: 0px; height: 0px; position: absolute; top: 0px; left: 0px; }
 .uv9DQW_wires, .uv9DQW_draft { pointer-events: none; width: 1px; height: 1px; position: absolute; inset: 0px; overflow: visible; }
