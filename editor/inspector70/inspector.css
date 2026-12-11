@@ -28,8 +28,11 @@
 /* the handle is the field's full height at its left edge and now sits in the field's own 16px left padding, so the letter and the value cannot overlap */
 .inspector70 .i70-axis { position: absolute; left: 0; top: 0; width: 16px; height: 100%; display: inline-flex; align-items: center; justify-content: center; color: #747474; padding: 0; cursor: ew-resize; user-select: none; touch-action: none; }
 .inspector70 .i70-axis:empty { padding: 0; width: 8px; min-width: 8px; flex: 0 0 8px; }
-/* their axis letter sits at 7..12 from the field's left edge - right-aligned inside the 16px left padding, 4px off its edge - so a labelled handle spans the padding and the glyph lands there; an unlabelled handle keeps the 8px scrub strip */
-.inspector70 .i70-axis:not(:empty) { width: 16px; min-width: 16px; justify-content: flex-end; padding: 0 4px 0 0; }
+/* measured on their editor 11 Dec: the axis letter is its own 20x24 drag handle starting at the field's left edge, and
+   the glyph is CENTRED in it - a Range on their "X" gives ink 6.52..13.48 from that edge at Spline Sans 11px/16px, weight
+   400, letter-spacing .3px. Ours was 16px wide and right-aligned, putting the ink at 5.3..12. An unlabelled handle keeps
+   the 8px scrub strip. */
+.inspector70 .i70-axis:not(:empty) { width: 20px; min-width: 20px; justify-content: center; padding: 0; }
 .inspector70 .i70-number input { background: none; width: 100%; min-width: 0; border: 0; padding: 0; letter-spacing: .3px; color: rgba(255,255,255,.7); outline: none; font: 11px InspectorSpline70, system-ui, sans-serif; } /* 11 Dec: the 4px 8px padding measured on their field was tried and REVERTED - in our 44px field at our glyph widths it clipped "0.40" to "0.4(", so the 5px left offset stays and is named. Measured off their panel - value ink peaks at 187 on a 30 ground, which is white at .7; ours was black at .7, the same alpha on the opposite base */
 .inspector70 .i70-row > span:first-child { color: rgba(255,255,255,.6); } /* 11 Dec: a pixel comparison on the same string at 11px found the ink box identical to theirs and the ink DARK (14 on a 37 ground) where theirs is light (165) - the label was black at 60% on a dark panel */
 .inspector70 .i70-number input[aria-invalid=true] { color: #ff8d8d; }
