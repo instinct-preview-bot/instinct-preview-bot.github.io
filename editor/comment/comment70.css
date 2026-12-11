@@ -63,6 +63,10 @@
 .c70-av { width: 18px; height: 18px; border-radius: 50%; background: #539d52; color: #fff; text-align: center;
   font: 500 11px/18px "Spline Sans", system-ui, sans-serif; }
 .c70-unread { width: 6px; height: 6px; border-radius: 50%; background: #539d52; }
+/* 11 Dec: in their popover the resolve action's glyph renders 14x14 inside its 16x16 button (viewBox scale 0.875, so
+   its 1.5 stroke draws 1.3125px) while the dots beside it stay 16x16, and the same check on the card stays 16x16. Scoped
+   by the popover action's own label so the card and the dots cannot be reached by it. */
+.c70-pops button[aria-label="Resolve thread"] svg { width: 14px; height: 14px; }
 .c70-cardacts { margin-left: auto; display: flex; gap: 8px; opacity: 0; } /* 11 Dec: 8, theirs */
 .c70-card:hover .c70-cardacts, .c70-card.is-active .c70-cardacts, .c70-cardacts.is-on { opacity: 1; }
 .c70-byline { display: flex; gap: 6px; font: 400 11px/16px "Spline Sans", system-ui, sans-serif; }
