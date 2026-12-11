@@ -63,7 +63,7 @@
 .c70-av { width: 18px; height: 18px; border-radius: 50%; background: #539d52; color: #fff; text-align: center;
   font: 500 11px/18px "Spline Sans", system-ui, sans-serif; }
 .c70-unread { width: 6px; height: 6px; border-radius: 50%; background: #539d52; }
-.c70-cardacts { margin-left: auto; display: flex; gap: 4px; opacity: 0; }
+.c70-cardacts { margin-left: auto; display: flex; gap: 8px; opacity: 0; } /* 11 Dec: 8, theirs */
 .c70-card:hover .c70-cardacts, .c70-card.is-active .c70-cardacts, .c70-cardacts.is-on { opacity: 1; }
 .c70-byline { display: flex; gap: 6px; font: 400 11px/16px "Spline Sans", system-ui, sans-serif; }
 .c70-name { font-weight: 500; color: rgba(255, 255, 255, .7); }
