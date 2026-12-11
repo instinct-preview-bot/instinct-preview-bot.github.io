@@ -255,9 +255,11 @@ body.right-hidden #topbar .tb-campair { display: none; }
 /* فاصلهم بين Share وExport 7 لا 8: المجموع عندهم 216 من التكبير إلى حدّ Export، والحدّ على 12 من مساحة العرض. */
 #zoom-btn::after { flex: none; }
 /* their right block, measured at 1280x720 dpr 1 on app.spline.design (file 9540da2d, Edit mode):
-   presence avatar 24x24 inside a 24x32 box, 12 to the zoom, 12 to the Performance/Share/Export cluster, 8 inside it.
-   The block sits in the bar's flow, 12 past the centre cluster; it is not pinned to the canvas edge. */
-#topbar .tb-presence { display: flex; align-items: center; width: 24px; height: 32px; }
+   presence slot then the zoom, 12 to the Performance/Share/Export cluster, 8 inside it.
+   The slot is their n-LMhq_leftSide: 0 wide with nobody else in the file (measured 11 Dec, single user, 810.89 + 12 -> zoom at 822.89),
+   and their collaboration client keeps self out of the list entirely (2mwq7otrzmzm1.js@8321: collaborators filled by onMemberJoin only,
+   myself a separate field), so it renders collaborators and never you. Ours is empty until a collaborator exists, which keeps its 12 px. */
+#topbar .tb-presence { display: flex; align-items: center; width: auto; height: 32px; }
 #topbar .tb-avatar { width: 24px; height: 24px; padding: 0; border: 0; background: none; display: inline-block; position: relative; cursor: pointer; }
 #topbar .tb-avatar-circle { width: 24px; height: 24px; border-radius: 100%; background: rgb(83, 157, 82); color: rgba(255, 255, 255, .95); font-size: 11px; display: flex; align-items: center; justify-content: center; position: relative; }
 #topbar .tb-avatar-initial { font-size: 12px; font-weight: 500; color: #fff; line-height: 1; }
