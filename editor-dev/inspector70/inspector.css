@@ -1,0 +1,85 @@
+@font-face { font-family: InspectorSpline70; src: url(./fonts/spline-sans-latin-wght-normal.woff2) format('woff2'); font-style: normal; font-weight: 300 700; font-display: swap; }
+/* Inspector-only Dark tokens measured from the supplied reference PNG. */
+.inspector70 { --i70-panel: var(--inspector-panel, var(--sp-menu-bg)); --i70-input: var(--inspector-input, var(--bg-input)); --i70-border: var(--inspector-border, var(--bg-input)); color: var(--text); background: var(--i70-panel); font: 11px/12.65px InspectorSpline70, system-ui, sans-serif; min-height: 100%; }
+.inspector70 > .rsec { border-bottom: 1px solid var(--i70-border); }
+.inspector70 .rsec > header { padding: 14px 12px 10px; min-height: 42px; gap: 6px; font: 500 11px/12.65px InspectorSpline70, system-ui, sans-serif; color: var(--text); outline: none; }
+.inspector70 .rsec > header:focus-visible { box-shadow: inset 0 0 0 1px #54b8fb; }
+.inspector70 .rsec > header .chev { color: #888; font-size: 14px; }
+.inspector70 .rsec .body { padding: 0 12px 15px; }
+.inspector70 .rsec.closed .body { display: none; }
+.inspector70 .insp-row { min-height: 24px; padding: 0; gap: 4px; font: 11px/12.65px InspectorSpline70, system-ui, sans-serif; color: var(--text-dim); }
+/* 10 Dec: their row box is 24 tall on a 28 pitch with computed margin 0 on both sides, so the 4px between boxes is the
+   container's gap, not a margin. We have no row container to put a gap on (rows are direct children of .rsec .body), so the
+   same 4px sits between adjacent rows here. Measured pitch must stay 28: tops 28 apart with 24-tall boxes. */
+.inspector70 .insp-row + .insp-row { margin-top: 4px; }
+.inspector70 .i70-row { display: grid; grid-template-columns: 60px minmax(0, 1fr); }
+/* 10 Dec: their row label box measures 60x16 (Spline live panel), ours was 60x12.66 from the inherited 12.65px line box.
+   Label spans carry no class, so this targets only them and leaves the 24px controls alone. */
+.inspector70 .i70-row > span:not([class]):first-child { line-height: 16px; }
+.inspector70 .i70-triple { grid-template-columns: 60px repeat(3, minmax(0, 1fr)); }
+.inspector70 .i70-double { grid-template-columns: 60px repeat(2, minmax(0, 1fr)); }
+.inspector70 .i70-slice { grid-template-columns: 60px 44px minmax(0, 1fr); }
+/* 11 Dec (field order): their number field is 44.34 x 24 border-box with padding 4px 4px 4px 16px, and the axis letter lives INSIDE that 16px left padding - the value ink starts at 16. Ours had the axis as a flex sibling outside the input, which is why our value started ~5px further right and why the two fields were not the same box. */
+.inspector70 .i70-number { display: flex; height: 24px; min-width: 0; align-items: center; border: 0; border-radius: 6px; background: var(--i70-input); overflow: hidden; position: relative; box-sizing: border-box; padding: 4px 4px 4px 16px; }
+.inspector70 .i70-number:focus-within { box-shadow: inset 0 0 0 1px var(--text-dim); } /* their field has border 0, so the 1px transparent border we carried put the value ink at 17 instead of their 16 */
+.inspector70 .i70-number.dragging { box-shadow: inset 0 0 0 1px #54b8fb; }
+/* measured: a handle is the field's full height at its left edge. An unlabelled Shape handle has no text box, so
+   without a height it collapsed to 0x0 and elementFromPoint returned the field - a drag there could not start. */
+/* the handle is the field's full height at its left edge and now sits in the field's own 16px left padding, so the letter and the value cannot overlap */
+.inspector70 .i70-axis { position: absolute; left: 0; top: 0; width: 16px; height: 100%; display: inline-flex; align-items: center; justify-content: center; color: #747474; padding: 0; cursor: ew-resize; user-select: none; touch-action: none; }
+.inspector70 .i70-axis:empty { padding: 0; width: 8px; min-width: 8px; flex: 0 0 8px; }
+/* measured on their editor 11 Dec: the axis letter is its own 20x24 drag handle starting at the field's left edge, and
+   the glyph is CENTRED in it - a Range on their "X" gives ink 6.52..13.48 from that edge at Spline Sans 11px/16px, weight
+   400, letter-spacing .3px. Ours was 16px wide and right-aligned, putting the ink at 5.3..12. An unlabelled handle keeps
+   the 8px scrub strip. */
+.inspector70 .i70-axis:not(:empty) { width: 20px; min-width: 20px; justify-content: center; padding: 0; }
+.inspector70 .i70-number input { background: none; width: 100%; min-width: 0; border: 0; padding: 0; letter-spacing: .3px; color: rgba(255,255,255,.7); outline: none; font: 11px InspectorSpline70, system-ui, sans-serif; } /* 11 Dec: the 4px 8px padding measured on their field was tried and REVERTED - in our 44px field at our glyph widths it clipped "0.40" to "0.4(", so the 5px left offset stays and is named. Measured off their panel - value ink peaks at 187 on a 30 ground, which is white at .7; ours was black at .7, the same alpha on the opposite base */
+.inspector70 .i70-row > span:first-child { color: rgba(255,255,255,.6); } /* 11 Dec: a pixel comparison on the same string at 11px found the ink box identical to theirs and the ink DARK (14 on a 37 ground) where theirs is light (165) - the label was black at 60% on a dark panel */
+.inspector70 .i70-number input[aria-invalid=true] { color: #ff8d8d; }
+.inspector70 input:disabled, .inspector70 select:disabled, .inspector70 button:disabled { opacity: .45; cursor: not-allowed; }
+.inspector70 .i70-wide, .inspector70 .i70-asset { border: 0; border-radius: 7px; min-height: 25px; width: 100%; text-align: center; color: var(--text-dim); background: var(--bg-input); font: 600 11px InspectorSpline70, system-ui, sans-serif; cursor: pointer; margin-top: 11px; }
+.inspector70 .i70-asset { display: flex; align-items: center; gap: 9px; text-align: left; padding: 7px 12px; margin-top: 0; background: var(--bg-input); font-weight: 400; }
+.inspector70 .i70-swatch { width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--text-dim); flex: none; }
+.inspector70 select { min-width: 0; width: 100%; color: var(--text-dim); background: var(--bg-input); border: 0; border-radius: 5px; padding: 4px; font: 11px InspectorSpline70, system-ui, sans-serif; }
+.inspector70 .i70-note { margin: 6px 0; padding: 0; color: #999; font-size: 10px; line-height: 1.5; }
+.inspector70 .i70-slice input[type=range] { width: 100%; min-width: 0; accent-color: var(--text-dim); }
+.inspector70 .layer-box { border: 1px solid var(--bg-input); padding: 5px; border-radius: 6px; margin-top: 6px; }
+
+.inspector70 > .rsec.closed > header { min-height: 48px; }
+.inspector70 .i70-segmented { display:flex; gap:4px; min-width:0; }
+.inspector70 .i70-segmented button { flex:1; min-width:0; height:24px; border:0; border-radius:6px; background:var(--bg-input); color:var(--text-dim); font:11px/12.65px InspectorSpline70,system-ui,sans-serif; cursor:pointer; padding:0 3px; }
+/* Three-segment groups size to their own text, with a floor: Fog Mode measured 49.09 / 51.11 / 40.92 and Snapping
+   51.61 / 40.70 / 40.69, where Grid and Off sit at the floor and Both clears it. min-width 40.7 reproduces all six. */
+.inspector70 .i70-segmented.i70-segmented-free button { flex:0 0 auto; min-width:40.7px; padding:0 8px; letter-spacing:.3px; }
+.inspector70 .i70-segmented button[aria-checked=true] { background:#4a4a4a; color:var(--text); }
+.inspector70 .i70-segmented button:focus-visible { outline:1px solid #54b8fb; }
+.inspector70 .i70-header-action { margin-left:auto; border:0; background:none; color:#aaa; padding:0; width:20px; height:20px; font:20px/20px system-ui,sans-serif; cursor:pointer; }
+.inspector70 .i70-header-action:disabled { opacity:.4; }
+.inspector70 .i70-number input { line-height:16px; }
+.inspector70 .i70-slice input[type=range] { appearance:none; -webkit-appearance:none; background:var(--bg-input); height:24px; border:0; border-radius:6px; margin:0; padding:0; }
+.inspector70 .i70-slice input[type=range]::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:16px; height:24px; border:0; border-radius:6px; background:var(--border); cursor:ew-resize; }
+.inspector70 .i70-slice input[type=range]::-moz-range-thumb { width:16px; height:24px; border:0; border-radius:6px; background:var(--border); cursor:ew-resize; }
+
+.i70-error:empty{display:none}.i70-error{grid-column:1/-1;padding:6px;background:#39242a;color:#ffb9ad;white-space:normal;line-height:1.4}
+
+/* inspector batch 1: the rows their scene panel carries - section switch, BG colour puck + hex + percent, the Play
+   Camera row, and the two measured widths for Auto Zoom and Snapping. Toggle geometry is the measured 32x16 radius 20
+   with a 12 px knob on a 16 px travel; the ON fill was never captured, so the track keeps its rest fill. */
+.inspector70 .rsec > header { display:flex; align-items:center; }
+.inspector70 .i70-toggle { width:32px; height:16px; border:0; border-radius:20px; background:rgba(255,255,255,.08); position:relative; padding:0; margin-left:auto; cursor:pointer; flex:none; }
+.inspector70 .i70-toggle::after { content:''; position:absolute; top:2px; left:2px; width:12px; height:12px; border-radius:50%; background:#fff; transition:left .12s ease; }
+.inspector70 .i70-toggle[aria-checked=true]::after { left:18px; }
+.inspector70 .i70-toggle:disabled { opacity:.45; cursor:not-allowed; }
+.inspector70 .i70-bg-row { display:flex; align-items:center; gap:6px; }
+.inspector70 .i70-bg-row > span:first-child { flex:1; }
+.inspector70 .i70-puck { width:15px; height:15px; border-radius:50%; overflow:hidden; border:1px solid var(--text-dim); flex:none; position:relative; }
+.inspector70 .i70-puck-input { width:24px; height:24px; border:0; padding:0; margin:-4px; background:none; cursor:pointer; }
+.inspector70 .i70-hex { width:64px; height:24px; border:0; border-radius:6px; background:var(--bg-input); color:var(--text); font:11px InspectorSpline70,system-ui,sans-serif; padding:2px 6px; text-align:left; }
+.inspector70 .i70-pct { width:44px; text-align:right; }
+.inspector70 .i70-camera-row { display:flex; align-items:center; gap:6px; padding:6px 12px; border-bottom:1px solid var(--i70-border); }
+.inspector70 .i70-cam-icon { width:16px; height:16px; border:1px solid var(--text-dim); border-radius:3px; flex:none; position:relative; }
+.inspector70 .i70-cam-icon::after { content:''; position:absolute; right:-5px; top:4px; border:4px solid transparent; border-left-color:var(--text-dim); }
+/* 10 Dec: their Auto Zoom pair fills the 141 control area (two 70.5px segments, radios at 1161 and 1233). The 80px
+   cap here was what held ours at 80 through both a width rule and an inline width - max-width caps either. */
+.inspector70 .i70-auto-zoom { max-width:141px; }
+.inspector70 .i70-snapping { min-width:120px; max-width:141px; }
