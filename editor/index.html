@@ -7,19 +7,46 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="./styles.css?v=aac16bc2b2">
-<link rel="stylesheet" href="./inspector70/inspector.css?v=aac16bc2b2">
-<link rel="stylesheet" href="./inspector70/rowsShape.css?v=aac16bc2b2">
-<link rel="stylesheet" href="./inspector70/panelChrome.css?v=aac16bc2b2">
-<link rel="stylesheet" href="./image70/image70.css?v=aac16bc2b2">
-<link rel="stylesheet" href="./assets70/assets70.css?v=aac16bc2b2">
-<link rel="stylesheet" href="./video70/video70.css?v=aac16bc2b2">
-<link rel="stylesheet" href="./mesh70/mesh70.css?v=aac16bc2b2">
-<link id="toolbar70-css" rel="stylesheet" href="./toolbar70/toolbar70.css?v=aac16bc2b2">
-<link id="comment70-css" rel="stylesheet" href="./comment/comment70.css?v=aac16bc2b2">
-  <link rel="stylesheet" href="./integration71/integration71.css?v=aac16bc2b2">
-  <link rel="stylesheet" data-timeline70="1" href="./timeline70/timeline70.css?v=aac16bc2b2">
-<script>(function(){var h='aac16bc2b2';try{console.info('[build '+h+'] the live page is the last boundary')}catch(e){}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.startup&&j.startup!==h){var k='sv'+j.startup;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.startup)}}).catch(function(){})})()</script><link rel="stylesheet" href="./offline665/status.css?v=aac16bc2b2"></head>
+<link rel="stylesheet" href="./styles.css?v=cc077e11ba">
+<link rel="stylesheet" href="./inspector70/inspector.css?v=cc077e11ba">
+<link rel="stylesheet" href="./inspector70/rowsShape.css?v=cc077e11ba">
+<link rel="stylesheet" href="./inspector70/panelChrome.css?v=cc077e11ba">
+<link rel="stylesheet" href="./image70/image70.css?v=cc077e11ba">
+<link rel="stylesheet" href="./assets70/assets70.css?v=cc077e11ba">
+<link rel="stylesheet" href="./video70/video70.css?v=cc077e11ba">
+<link rel="stylesheet" href="./mesh70/mesh70.css?v=cc077e11ba">
+<link id="toolbar70-css" rel="stylesheet" href="./toolbar70/toolbar70.css?v=cc077e11ba">
+<link id="comment70-css" rel="stylesheet" href="./comment/comment70.css?v=cc077e11ba">
+  <link rel="stylesheet" href="./integration71/integration71.css?v=cc077e11ba">
+  <link rel="stylesheet" data-timeline70="1" href="./timeline70/timeline70.css?v=cc077e11ba">
+<script>(function(){var h='cc077e11ba';try{console.info('[build '+h+'] the live page is the last boundary')}catch(e){}
+/* Version check, bounded and off the boot path. It used to navigate the page with location.replace() whenever the
+   served stamp differed from the baked hash - and index.html and version.json have separate cache lifetimes, so
+   right after a deploy a browser could hold the new html with an old stamp and replace itself mid-boot. The
+   discarded document never fires load, stops importing chunks, and never assigns window.__app: a drawn shell
+   with nothing in it. Now the check gives up after 2 s and only ever acts on a page whose app is already up, so the worst case
+   is a stale tab that reloads itself once instead of a boot that hangs; a page still booting is never touched. */
+var ctl=typeof AbortController!=='undefined'?new AbortController():null;
+var timer=ctl?setTimeout(function(){try{ctl.abort()}catch(e){}},2000):null;
+fetch('./version.json?_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){return r.json()}).then(function(j){
+  if(timer)clearTimeout(timer);
+  if(!j||!j.startup||j.startup===h)return;
+  if(!window.__app)return; // only ever navigate a page whose app is already up: a document that is booting is never touched
+  var k='sv'+j.startup;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.startup)
+}).catch(function(){if(timer)clearTimeout(timer)});
+/* Boot watchdog: a page that draws a shell and then sits silently is the worst state this editor can be in.
+   If window.__app has not appeared after 12 s, say so and offer the reload. It removes itself the moment the
+   app boots, so a slow cold start never shows a false alarm to someone who is about to get a working editor. */
+(function(){var tries=0,el=null;
+ function tick(){tries++;
+  if(window.__app){if(el&&el.parentNode)el.parentNode.removeChild(el);return}
+  if(tries>12&&!el){el=document.createElement('div');el.setAttribute('role','alert');
+   el.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;background:#3a1d1d;color:#fff;border:1px solid #6b2b2b;border-radius:8px;padding:10px 14px;font:13px system-ui,sans-serif;display:flex;gap:10px;align-items:center';
+   el.innerHTML='<span>The editor did not start.</span><button type="button" style="background:#6b2b2b;color:#fff;border:0;border-radius:6px;padding:4px 10px;cursor:pointer">Reload</button>';
+   el.querySelector('button').addEventListener('click',function(){location.reload()});
+   document.body.appendChild(el)}
+  if(tries<40)setTimeout(tick,1000)}
+ setTimeout(tick,1000)})()})()</script><link rel="stylesheet" href="./offline665/status.css?v=cc077e11ba"></head>
 <body>
 <header id="topbar">
   <div class="bar-left">
@@ -99,6 +126,6 @@
   <div id="timeline" hidden class="t70-hidden"></div>
 </div>
 <span id="selinfo" hidden></span>
-<script type="module" src="./assets/startup.aac16bc2b2.js"></script>
+<script type="module" src="./assets/startup.cc077e11ba.js"></script>
 <script defer src="./offline665/entry.js"></script></body>
 </html>
