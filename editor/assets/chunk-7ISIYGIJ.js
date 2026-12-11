@@ -1,4 +1,4 @@
-import{a as b}from"./chunk-YLL2RLSL.js";import{a as w,b as T,c as S}from"./chunk-2YFH7NKU.js";import{a as f,c as C,h as s}from"./chunk-YZMETEII.js";function $(r,t){return new r.Matrix3().setUvTransform(t.offset[0],t.offset[1],t.repeat[0],t.repeat[1],0,0,0).premultiply(new r.Matrix3().makeRotation((t.rotation||0)*Math.PI/180))}var z="vec2 tUv136(vec2 p, vec2 s){ return (triM136 * vec3((p * 2.0 - 1.0) / (s * 0.5), 1.0) / 2.0 + 0.5).xy; }",D=`vec2 tUvA = tUv136((1.0 + vTriPos136.xy) / 2.0, triSize136);
+import{a as w,b as T,c as S}from"./chunk-2YFH7NKU.js";import{a as b}from"./chunk-YLL2RLSL.js";import{a as f,c as C,h as s}from"./chunk-YZMETEII.js";function $(r,t){return new r.Matrix3().setUvTransform(t.offset[0],t.offset[1],t.repeat[0],t.repeat[1],0,0,0).premultiply(new r.Matrix3().makeRotation((t.rotation||0)*Math.PI/180))}var z="vec2 tUv136(vec2 p, vec2 s){ return (triM136 * vec3((p * 2.0 - 1.0) / (s * 0.5), 1.0) / 2.0 + 0.5).xy; }",D=`vec2 tUvA = tUv136((1.0 + vTriPos136.xy) / 2.0, triSize136);
 	vec2 tUvB = tUv136((1.0 + vTriPos136.zy) / 2.0, triSize136);
 	vec2 tUvC = tUv136((1.0 + vTriPos136.xz) / 2.0, triSize136);
 	vec3 tW = abs(normalize(vTriNrm136));
