@@ -137,4 +137,4 @@
 .inspector70 .i70-iconbtn svg { width: 16px; height: 16px; }
 /* Their Auto-play control hugs its two words: 68.5x24 with a 4px 8px padding. Ours fills the column everywhere else
    (the light rows are measured that way), so the content width is scoped to this row rather than changed globally. */
-.inspector70 .i70-autoplay .i70-segmented { width: auto; flex: 0 0 auto; }
+.inspector70 .i70-autoplay .i70-segmented { width: auto; flex: 0 0 auto; justify-self: start; } /* the row is a 60px + 1fr grid, so the cell has to stop stretching */
