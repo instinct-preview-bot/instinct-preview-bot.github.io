@@ -135,3 +135,6 @@
 .inspector70 .i70-simbtns { display: flex; gap: 8px; }
 .inspector70 .i70-iconbtn { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .05); color: rgba(255, 255, 255, .75); cursor: pointer; }
 .inspector70 .i70-iconbtn svg { width: 16px; height: 16px; }
+/* Their Auto-play control hugs its two words: 68.5x24 with a 4px 8px padding. Ours fills the column everywhere else
+   (the light rows are measured that way), so the content width is scoped to this row rather than changed globally. */
+.inspector70 .i70-autoplay .i70-segmented { width: auto; flex: 0 0 auto; }
