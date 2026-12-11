@@ -87,7 +87,9 @@
 .ctx70 button[disabled] { opacity: .5; }
 .ctx70 .t70-item-shortcut { font-size: 11px; font-weight: 400; }
 .ctx70 .t70-menu-group { display: flex; flex-direction: column; gap: 2px; }
-.ctx70 .t70-menu-group + .t70-menu-group { margin-top: 8px; }
+/* قائمته المرصودة 11 Dec: 210x257 للقائمة الفارغة، وصفوفها 29 وpadding 4 كما عندنا. الفرق كله كان في
+   المسافة بين المجموعات: 8px عندنا لكل حد (16 للحدّين) مقابل 5 إجمالًا عندهم. 2.5px يهبط بالقائمة إلى 257. */
+.ctx70 .t70-menu-group + .t70-menu-group { margin-top: 2.5px; }
 .ctx70 .t70-menu-head { text-transform: none; letter-spacing: 0; font-weight: 500; opacity: .5; color: inherit; }
 .ctx70.is-canvas { width: 210px; min-width: 210px; }
 .ctx70.is-scene { width: 85px; min-width: 85px; }
