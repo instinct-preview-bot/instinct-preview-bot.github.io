@@ -125,3 +125,13 @@
 .i70-link-list { flex: 1 1 auto; overflow: auto; padding: 8px 5px 0; }
 .i70-link-option { display: flex; align-items: center; width: 190px; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--text); font: 11px/1 InspectorSpline70, system-ui, sans-serif; text-align: start; cursor: pointer; }
 .i70-link-option:hover { background: var(--i70-input, var(--sp-input-bg)); }
+
+/* 11 Dec: the Hair System group, measured on their panel. Title and the Physics header are 11px/500 at .95; the
+   Simulation row carries two 24x24 buttons radius 6 on white 5% eight px apart. The segmented control is ours
+   (segments.js) - their box measures 68.5x24 with a 4px 8px padding and a white 20% ground. */
+.inspector70 .i70-subhead { height: 16px; font: 500 11px/16px InspectorSpline70, system-ui, sans-serif; color: rgba(255, 255, 255, .95); }
+.inspector70 .i70-subhead-toggle { display: flex; align-items: center; gap: 6px; width: 100%; padding: 0; border: 0; background: none; text-align: start; cursor: pointer; }
+.inspector70 .i70-subhead-toggle .chev { font: 11px/16px InspectorSpline70, system-ui, sans-serif; color: rgba(255, 255, 255, .6); }
+.inspector70 .i70-simbtns { display: flex; gap: 8px; }
+.inspector70 .i70-iconbtn { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .05); color: rgba(255, 255, 255, .75); cursor: pointer; }
+.inspector70 .i70-iconbtn svg { width: 16px; height: 16px; }
