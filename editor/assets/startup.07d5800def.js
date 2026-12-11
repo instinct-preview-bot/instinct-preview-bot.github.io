@@ -7,7 +7,7 @@ import{a as jp}from"./chunk-TMAB4BWG.js";import{a as Ar,b as Wp}from"./chunk-F2M
 .i70-tfield input{background:none;width:100%;min-width:0;border:0;padding:0 2px;color:rgba(0,0,0,.7);outline:none;font:10px InspectorSpline70,system-ui,sans-serif}
 /* Their row label box is measured at 60x16 and holds two-word labels such as "Bevel Sides" on one line, so the label
    must not wrap: 10 px is the size that fits the measured 60 px box (the box is measured, the font size is fitted to it). */
-.i70-row>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+.i70-row>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
 /* measured: the control side is 141 inside the 205 row, so three 44 px fields with 4 px gaps fit at 60/4/44.33 each.
    The modifier carries its own columns because inspector70/rowsShape.css re-declares .i70-row's grid-template-columns
    later in the cascade, which overrides inspector.css's .i70-triple at equal specificity. */
