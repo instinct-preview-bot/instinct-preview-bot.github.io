@@ -190,7 +190,8 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 #topbar > .iconbtn + .topmenu { max-height: calc(100vh - 64px); overflow-y: auto; }
 /* Left header cluster (menu, name, sidebar toggle) spans the 320px left column so the toggle sits at its right end (source captures: center x~297). Only where integration71 pins the mode switch at x=336 (>=1600px); narrower windows keep the natural flow so nothing overlaps the title or the 11-icon center toolbar. */
 #topbar .docname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 1599px) { #topbar .docname { max-width: 90px; } #topbar .docname .rename { width: 100% !important; } }
+/* The 90px cap on #topbar .docname was removed: it applied below 1600px yet only lost to the width-independent rules below on source order and specificity, so it never took effect and was one edit away from silently capping the name. Measured 239 at x=36 at both 1280 and 900 with and without it. */
+@media (max-width: 1599px) { #topbar .docname .rename { width: 100% !important; } }
 @media (min-width: 1600px) { #topbar .docname { flex: 0 0 220px; } }
 
 /* شريط Spline: مفتاح Timeline 56x28 بمقبض وأيقونتين (سهم/مؤقّت) — مقاس من عنصرهم نفسه */
