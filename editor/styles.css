@@ -162,6 +162,10 @@ body[data-editor-tab="render"] #work { grid-template-columns: 320px 1fr 260px; }
 #outliner .node .eye svg { width: 14px; height: 14px; display: block; }
 #outliner .node.invisible-node .nname, #outliner .node.invisible-node .nicon { opacity: .45; }
 #outliner .node.invisible-node .eye { color: var(--accent); }
+/* قائمتهم المرصودة 11 Dec: ظل rgba(0,0,0,0.075) 0 4px 12px، والصف المعطّل نصف شفاف ولا يستقبل المؤشر.
+   .tbmenu يحمل ظل الشريط (0 8px 24px #00000080) فنتجاوزه بمحدد أخص. */
+.tbmenu.ctx70 { box-shadow: 0 4px 12px rgba(0, 0, 0, .075); }
+.tbmenu.ctx70 button:disabled { opacity: .5; pointer-events: none; }
 .ctxmenu { position: fixed; background: var(--bg-panel2); border: 1px solid var(--border); border-radius: 9px; padding: 5px; display: flex; flex-direction: column; min-width: 140px; box-shadow: 0 8px 24px #00000080; z-index: 60; }
 .ctxmenu button { background: none; border: none; color: var(--text); text-align: start; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
 .ctxmenu button:hover { background: var(--row-hover); }
