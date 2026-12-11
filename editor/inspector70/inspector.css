@@ -20,9 +20,9 @@
 .inspector70 .i70-double { grid-template-columns: 60px repeat(2, minmax(0, 1fr)); }
 .inspector70 .i70-slice { grid-template-columns: 60px 44px minmax(0, 1fr); }
 /* 11 Dec (field order): their number field is 44.34 x 24 border-box with padding 4px 4px 4px 16px, and the axis letter lives INSIDE that 16px left padding - the value ink starts at 16. Ours had the axis as a flex sibling outside the input, which is why our value started ~5px further right and why the two fields were not the same box. */
-.inspector70 .i70-number { display: flex; height: 24px; min-width: 0; align-items: center; border: 1px solid transparent; border-radius: 6px; background: var(--i70-input); overflow: hidden; position: relative; box-sizing: border-box; padding: 4px 4px 4px 16px; }
-.inspector70 .i70-number:focus-within { border-color: var(--text-dim); }
-.inspector70 .i70-number.dragging { border-color: #54b8fb; }
+.inspector70 .i70-number { display: flex; height: 24px; min-width: 0; align-items: center; border: 0; border-radius: 6px; background: var(--i70-input); overflow: hidden; position: relative; box-sizing: border-box; padding: 4px 4px 4px 16px; }
+.inspector70 .i70-number:focus-within { box-shadow: inset 0 0 0 1px var(--text-dim); } /* their field has border 0, so the 1px transparent border we carried put the value ink at 17 instead of their 16 */
+.inspector70 .i70-number.dragging { box-shadow: inset 0 0 0 1px #54b8fb; }
 /* measured: a handle is the field's full height at its left edge. An unlabelled Shape handle has no text box, so
    without a height it collapsed to 0x0 and elementFromPoint returned the field - a drag there could not start. */
 /* the handle is the field's full height at its left edge and now sits in the field's own 16px left padding, so the letter and the value cannot overlap */
