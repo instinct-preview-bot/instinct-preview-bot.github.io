@@ -19,14 +19,16 @@
 .inspector70 .i70-triple { grid-template-columns: 60px repeat(3, minmax(0, 1fr)); }
 .inspector70 .i70-double { grid-template-columns: 60px repeat(2, minmax(0, 1fr)); }
 .inspector70 .i70-slice { grid-template-columns: 60px 44px minmax(0, 1fr); }
-.inspector70 .i70-number { display: flex; height: 24px; min-width: 0; align-items: center; border: 1px solid transparent; border-radius: 6px; background: var(--i70-input); overflow: hidden; }
+/* 11 Dec (field order): their number field is 44.34 x 24 border-box with padding 4px 4px 4px 16px, and the axis letter lives INSIDE that 16px left padding - the value ink starts at 16. Ours had the axis as a flex sibling outside the input, which is why our value started ~5px further right and why the two fields were not the same box. */
+.inspector70 .i70-number { display: flex; height: 24px; min-width: 0; align-items: center; border: 1px solid transparent; border-radius: 6px; background: var(--i70-input); overflow: hidden; position: relative; box-sizing: border-box; padding: 4px 4px 4px 16px; }
 .inspector70 .i70-number:focus-within { border-color: var(--text-dim); }
 .inspector70 .i70-number.dragging { border-color: #54b8fb; }
 /* measured: a handle is the field's full height at its left edge. An unlabelled Shape handle has no text box, so
    without a height it collapsed to 0x0 and elementFromPoint returned the field - a drag there could not start. */
-.inspector70 .i70-axis { display: inline-flex; align-items: center; height: 24px; color: #747474; padding-left: 5px; cursor: ew-resize; user-select: none; touch-action: none; }
+/* the handle is the field's full height at its left edge and now sits in the field's own 16px left padding, so the letter and the value cannot overlap */
+.inspector70 .i70-axis { position: absolute; left: 0; top: 0; width: 16px; height: 100%; display: inline-flex; align-items: center; justify-content: center; color: #747474; padding: 0; cursor: ew-resize; user-select: none; touch-action: none; }
 .inspector70 .i70-axis:empty { padding: 0; width: 8px; min-width: 8px; flex: 0 0 8px; }
-.inspector70 .i70-number input { background: none; width: 100%; min-width: 0; border: 0; padding: 2px 4px; color: rgba(255,255,255,.7); outline: none; font: 11px InspectorSpline70, system-ui, sans-serif; } /* 11 Dec: the 4px 8px padding measured on their field was tried and REVERTED - in our 44px field at our glyph widths it clipped "0.40" to "0.4(", so the 5px left offset stays and is named. Measured off their panel - value ink peaks at 187 on a 30 ground, which is white at .7; ours was black at .7, the same alpha on the opposite base */
+.inspector70 .i70-number input { background: none; width: 100%; min-width: 0; border: 0; padding: 0; letter-spacing: .3px; color: rgba(255,255,255,.7); outline: none; font: 11px InspectorSpline70, system-ui, sans-serif; } /* 11 Dec: the 4px 8px padding measured on their field was tried and REVERTED - in our 44px field at our glyph widths it clipped "0.40" to "0.4(", so the 5px left offset stays and is named. Measured off their panel - value ink peaks at 187 on a 30 ground, which is white at .7; ours was black at .7, the same alpha on the opposite base */
 .inspector70 .i70-row > span:first-child { color: rgba(255,255,255,.6); } /* 11 Dec: a pixel comparison on the same string at 11px found the ink box identical to theirs and the ink DARK (14 on a 37 ground) where theirs is light (165) - the label was black at 60% on a dark panel */
 .inspector70 .i70-number input[aria-invalid=true] { color: #ff8d8d; }
 .inspector70 input:disabled, .inspector70 select:disabled, .inspector70 button:disabled { opacity: .45; cursor: not-allowed; }
