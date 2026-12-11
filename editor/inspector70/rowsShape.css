@@ -132,8 +132,9 @@
 .inspector70 .i70-subhead { height: 16px; font: 500 11px/16px InspectorSpline70, system-ui, sans-serif; color: rgba(255, 255, 255, .95); }
 .inspector70 .i70-subhead-toggle { display: flex; align-items: center; gap: 6px; width: 100%; padding: 0; border: 0; background: none; text-align: start; cursor: pointer; }
 .inspector70 .i70-subhead-toggle .chev { font: 11px/16px InspectorSpline70, system-ui, sans-serif; color: rgba(255, 255, 255, .6); }
-.inspector70 .i70-simbtns { display: flex; gap: 8px; }
-.inspector70 .i70-iconbtn { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .05); color: rgba(255, 255, 255, .75); cursor: pointer; }
+.inspector70 .i70-simbtns { display: flex; gap: 4px; } /* theirs: 1127 + 24 = 1151, next at 1155 */
+.inspector70 .i70-iconbtn { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .05); color: rgba(255, 255, 255, .6); cursor: pointer; }
+.inspector70 .i70-iconbtn:hover { background: rgba(255, 255, 255, .09); } /* theirs: .05 at rest, .09 hovered */
 .inspector70 .i70-iconbtn svg { width: 16px; height: 16px; }
 /* Their Auto-play control hugs its two words: 68.5x24 with a 4px 8px padding. Ours fills the column everywhere else
    (the light rows are measured that way), so the content width is scoped to this row rather than changed globally. */
