@@ -1,0 +1,180 @@
+/* نافذة التصدير — أبعاد مقاسة: 502x576 عند (389,96)، عمود يسار 190، محتوى 310، صف 28 */
+.x70-backdrop{position:fixed;inset:0;background:#00000080;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:60}
+/* قياسهم: 502x576 عند (389,96) في 1280x720، و502x276 عند (389,96) في 1280x420 — أي الارتفاع = ارتفاع النافذة ناقص 144 */
+.x70-dialog{position:fixed;left:50%;top:96px;transform:translateX(-50%);width:502px;height:min(576px,calc(100vh - 144px));box-sizing:border-box;display:flex;
+  background:#1a1a1a;color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;
+  font:11px/1.2 'Spline Sans',system-ui,sans-serif;z-index:61;box-shadow:0 4px 4px rgba(0,0,0,.05);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px)}
+.x70-left{width:190px;flex:0 0 190px;padding:20px 0 0 12px;box-sizing:border-box;overflow:auto;scrollbar-width:none}
+.x70-left::-webkit-scrollbar{display:none}
+.x70-group:first-child{margin-top:0}
+.x70-group{height:13px;margin:12px 0 4px 8px;color:#ffffff85;font-size:11px}
+/* قياسهم: المسافة بين الترويسة وأول عنصر 17px في المجموعة الأولى والثالثة و16px في الثانية */
+.x70-left > .x70-group:nth-of-type(2){margin-bottom:3px}
+/* من CSS عندهم: gap 8، padding 6px 8px، نصف قطر 8، النشط #ffffff0d، والتحويم نصف النشط */
+.x70-item{display:flex;align-items:center;gap:8px;width:165px;height:44px;padding:6px 8px;box-sizing:border-box;border:0;background:none;
+  color:inherit;text-align:left;cursor:pointer;border-radius:8px;margin-bottom:4px}
+.x70-item:hover{background:color-mix(in srgb, #ffffff0d 50%, transparent)}
+.x70-item[aria-current="true"]{background:#ffffff0d}
+.x70-icon{width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:#ffffff08}
+.x70-icon svg{width:16px;height:16px;display:block;color:#fff;opacity:.6}
+.x70-item:hover .x70-icon svg,.x70-item[aria-current="true"] .x70-icon svg{opacity:.8}
+.x70-item[aria-current="true"] .x70-icon{background:#ffffff0d}
+.x70-label{font-size:11px;color:rgba(255,255,255,.95);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:117px}
+.x70-desc{font-size:11px;color:rgba(255,255,255,.6);line-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:117px}
+.x70-content{flex:1;display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden}
+.x70-topselect{padding:12px 12px 0}
+.x70-topselect .x70-row{height:32px}
+.x70-topselect .x70-select{width:100%;height:32px}
+.x70-tabs{display:flex;gap:8px;padding:12px 12px 0}
+.x70-tab{width:139px;height:32px;border:0;border-radius:6px;background:none;color:rgba(255,255,255,.6);font-size:11px;padding:8px;cursor:pointer}
+.x70-tab[aria-selected="true"]{background:rgba(255,255,255,.05);color:rgba(255,255,255,.7)}
+.x70-subtabs{display:flex;gap:8px;padding:12px 12px 0}
+.x70-subtab{width:91px;height:32px;border:0;border-radius:6px;background:none;color:rgba(255,255,255,.7);font-size:11px;cursor:pointer}
+.x70-subtab[aria-selected="true"]{background:rgba(255,255,255,.1);color:rgba(255,255,255,.95)}
+.x70-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin:13px 0 56px;scrollbar-width:none}
+.x70-scroll::-webkit-scrollbar{display:none}
+.x70-panel{padding:16px 12px}
+.x70-panel::-webkit-scrollbar{display:none}
+.x70-row{display:flex;align-items:center;height:28px;gap:4px}
+.x70-rowlabel{width:97px;flex:0 0 97px;color:rgba(255,255,255,.6);font-size:11px;display:flex;align-items:center;gap:4px}
+.x70-control{flex:1;display:flex;align-items:center;gap:4px}
+.x70-select{width:185px;height:24px;background:rgba(255,255,255,.05);border:0;border-radius:6px;color:rgba(255,255,255,.7);font-size:11px;padding:4px 8px;cursor:pointer}
+.x70-num{width:44px;height:24px;background:rgba(255,255,255,.07);border:0;border-radius:4px;color:rgba(255,255,255,.7);font-size:11px;padding:0 6px;box-sizing:border-box}
+.x70-slider{flex:1;height:24px;accent-color:#8a7bff;background:none}
+.x70-radio{display:flex;flex:1;gap:4px}
+.x70-radio button{flex:1;height:24px;border:0;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);font-size:11px;padding:4px 8px;cursor:pointer}
+.x70-radio button[aria-pressed="true"]{background:rgba(255,255,255,.2);color:#fff}
+.x70-url{width:100%;height:40px;background:rgba(255,255,255,.05);border:1px solid transparent;border-radius:8px;color:rgba(255,255,255,.8);font-size:11px;padding:0 25px 0 8px;box-sizing:border-box}
+.x70-btn{min-height:32px;padding:4px 8px;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;line-height:16px;border:0;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);font-size:11px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.x70-btn.sm{min-height:24px;padding:0 12px}
+.x70-row[data-field="local"],.x70-row[data-field="zip"],.x70-row[data-field="stackblitz"]{margin:0}
+.x70-btn.lg{min-height:40px;padding:4px 8px;background:rgba(255,255,255,.03);color:rgba(255,255,255,.6)}
+.x70-btn[disabled]{opacity:.45;cursor:default}
+.x70-btn.wide{width:100%;margin:4px 0}
+.x70-sep{height:1px;background:rgba(255,255,255,.12);margin:12px 0}
+.x70-preview{margin-top:8px}
+.x70-preview canvas{width:288px;height:150px;border-radius:4px;background:
+  conic-gradient(#3e3e3e 0 25%,#333 0 50%,#3e3e3e 0 75%,#333 0) 0 0/12px 12px}
+.x70-codebox{margin:0;padding:8px;background:rgba(255,255,255,.05);border-radius:6px;height:120px;box-sizing:border-box;overflow:hidden}
+.x70-code{margin:0;padding:0;height:120px;overflow:auto;font:11px/16px "Spline Sans Mono",monospace;color:rgb(156,220,254);
+  white-space:pre;background-color:rgb(30,30,30);border-radius:0}
+.x70-code .tk-kw{color:rgb(86,156,214)}
+.x70-code .tk-str{color:rgb(206,145,120)}
+.x70-code .tk-punc{color:rgb(212,212,212)}
+.x70-code .tk-fn{color:rgb(220,220,170)}
+.x70-code .tk-tag{color:rgb(78,201,176)}
+.x70-code .tk-plain{color:rgb(156,220,254)}
+.x70-info{color:rgba(255,255,255,.6);font-size:11px;line-height:16px;margin:16px 0 0}
+.x70-info-plain{display:flex;padding:0 0 0 8px}
+.x70-info-plain svg{flex:0 0 16px;height:16px;color:rgba(255,255,255,.6)}
+.x70-info-plain span{flex:1;min-width:0}
+.x70-info-card{background:rgba(255,255,255,.03);border-radius:6px;padding:16px;box-sizing:border-box}
+.x70-info b{display:block;color:rgba(255,255,255,.6);font-weight:400;margin:0 0 12px}
+.x70-support{padding:12px;box-sizing:border-box;width:286px;color:rgba(255,255,255,.95);font-size:11px}
+.x70-support h4{margin:0 0 13px;font-size:11px;font-weight:500;color:#fff}
+.x70-suprow{display:flex;gap:4px;align-items:flex-start;margin-bottom:4px;font-size:11px;line-height:12.65px}
+.x70-suprow svg{flex:0 0 17px;width:17px;height:16px}
+.x70-suprow:has(.x70-supnote){min-height:38px}
+.x70-suprow:last-child{margin-bottom:0}
+.x70-row[data-field="local"] .x70-btn,.x70-row[data-field="learn"] .x70-btn{margin:0}
+.x70-supnote{color:rgba(255,255,255,.6);line-height:12.65px}
+.x70-perf{margin:12px 0;padding:12px;background:rgba(255,255,255,.03);border-radius:6px}
+.x70-perf p{margin:0 0 12px;line-height:16px}
+.x70-perf .x70-perfhead{height:24px}
+.x70-perf .x70-appreciations{margin:12px 0 4px;height:24px}
+.x70-perf .x70-btn{margin-top:0}
+.x70-perf h3{margin:0 0 4px;font-size:11px;font-weight:600}
+.x70-perf p{margin:0 0 12px;color:rgba(255,255,255,.6);font-size:11px}
+.x70-perf .x70-perfhead{display:flex;align-items:center;gap:6px}
+.x70-perf .x70-perfhead h3{margin:0;font-size:11px;font-weight:600}
+.x70-perf .x70-appreciations{display:flex;align-items:center;gap:6px;margin:12px 0 4px;color:rgba(255,255,255,.6)}
+.x70-perf .x70-markdot{width:8px;height:8px;border-radius:4px;background:#ffb221}
+.x70-footer{position:absolute;left:12px;right:12px;bottom:13px;padding-top:13px}
+.x70-export{width:100%;height:32px;padding:4px 16px;border:0;border-radius:6px;background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:400;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box}
+.x70-export[disabled]{opacity:.5;cursor:default}
+/* زر الوجهات المدفوعة عندهم أزرق (--color-purple-b-100 = #5267ff) */
+.x70-export.paid{background:#5267ff;color:#fff}
+.x70-export svg{flex:0 0 16px;display:block}
+.x70-links{display:flex;gap:8px;height:24px;margin-top:8px}
+.x70-links .x70-btn{flex:1 1 0;min-height:24px;padding:4px 8px}
+.x70-panel[data-dest="viewer"] .x70-codebox{height:48px}
+.x70-panel[data-dest="apple"] .x70-codebox,.x70-panel[data-dest="android"] .x70-codebox{height:120px}
+.x70-panel .x70-row[data-field="local"]{margin:8px 0 0;height:24px}
+.x70-panel .x70-info{margin:16px 0 0}
+.x70-panel .x70-row[data-field="logo"]{margin:0}
+.x70-panel .x70-row[data-field="learn"]{margin:0;height:52px}
+.x70-panel .x70-perf{margin:16px 0 0}
+.x70-panel .x70-support{margin:12px 0 0}
+.x70-item{cursor:pointer}
+.x70-group:not(:first-child){height:12px;line-height:12px}
+.x70-left .x70-group:nth-child(9){height:13px;line-height:13px}
+.x70-statusmsg{position:absolute;left:12px;right:12px;bottom:52px;font-size:11px;color:#ff8a8a}
+.x70-spline-title{font-size:14px;letter-spacing:.12em;color:rgba(255,255,255,.95);margin:8px 0 4px}
+.x70-spline-sub{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:8px}
+
+/* Viewer: كتلتهم كما قيست — صفوف 28 بلا فجوات داخل نموذج واحد، والفجوات 8/8/16/33/0/0/16 */
+.x70-panel[data-dest="viewer"]{padding-top:12px}
+.x70-panel[data-dest="viewer"] .x70-codebox{margin:8px 0 8px}
+
+.x70-panel[data-dest="viewer"] .x70-row[data-field="scene"]{margin-top:16px}
+.x70-panel[data-dest="viewer"] .x70-row[data-field="camera"],
+.x70-panel[data-dest="viewer"] .x70-row[data-field="renderer"],
+.x70-panel[data-dest="viewer"] .x70-row[data-field="loadingPreview"],
+.x70-panel[data-dest="viewer"] .x70-row[data-field="loading"],
+.x70-panel[data-dest="viewer"] .x70-row[data-field="hint"],
+.x70-panel[data-dest="viewer"] .x70-row[data-field="mouseEvents"]{margin:0}
+.x70-panel[data-dest="viewer"] .x70-sep{display:none}
+.x70-panel[data-dest="viewer"] .x70-row[data-field="logo"]{margin-top:33px}
+.x70-panel[data-dest="viewer"] .x70-row[data-field="learn"]{margin:0}
+.x70-panel[data-dest="viewer"] .x70-perf{margin-top:16px}
+/* Play Settings: إحدى عشرة كتلة كما قيست عندهم — حشوة الكتلة 16/12/17، العنوان 16، الفاصل 33 */
+.x70-panel[data-tab="play"]{padding:0}
+.x70-section{padding:16px 12px 17px}
+.x70-secthead{display:flex;align-items:center;justify-content:space-between;height:16px}
+.x70-secttitle{font-size:11px;font-weight:500;line-height:16px;color:rgba(255,255,255,.95)}
+.x70-sectitems{margin-top:11px}
+.x70-sectgap{height:33px}
+.x70-secttoggle{width:32px;height:16px;border:0;border-radius:20px;background:rgba(255,255,255,.08);position:relative;cursor:pointer;padding:0}
+.x70-secttoggle::after{content:'';position:absolute;left:0;top:0;width:16px;height:16px;border-radius:2000px;background:rgba(255,255,255,.12)}
+.x70-secttoggle[aria-pressed="true"]{background:#2589ff}
+.x70-secttoggle[aria-pressed="true"]::after{left:16px;background:#fff}
+.x70-sliderrow{display:flex;align-items:center;gap:4px;width:185px}
+.x70-slidernum{width:44px;height:24px;background:rgba(255,255,255,.05);border:0;border-radius:6px;color:rgba(255,255,255,.7);font-size:11px;padding:0 8px;box-sizing:border-box}
+.x70-slidertrack{width:137px;height:24px;background:rgba(255,255,255,.05);border-radius:6px;position:relative;cursor:ew-resize}
+.x70-sliderfill{position:absolute;inset:0;border-radius:6px;--from:0%;background:linear-gradient(to right,rgba(255,255,255,.07) var(--from),rgba(255,255,255,.07) var(--from),rgba(255,255,255,0) var(--from),rgba(255,255,255,0) 100%)}
+.x70-sliderthumbwrap{position:absolute;left:8px;right:8px;top:0;bottom:0}
+.x70-sliderthumb{position:absolute;top:0;width:16px;height:24px;border-radius:6px;background:#505050;transform:translateX(-50%)}
+.x70-sliderinput{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.x70-note{display:flex;gap:8px;align-items:flex-start;padding:8px;background:rgba(255,255,255,.03);border-radius:6px;color:rgba(255,255,255,.6);font-size:11px;line-height:16px;box-sizing:border-box}
+.x70-noteicon{flex:0 0 16px;height:16px;color:rgba(255,255,255,.6);display:block}
+.x70-notetext{flex:1;min-width:0}
+.x70-section:last-child{padding-bottom:16px}
+.x70-run{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);font-weight:500}
+.x70-row[data-field="learn"]{align-items:flex-end}
+.x70-content:not(:has(.x70-tabs)) .x70-scroll{margin-top:0}
+.x70-stack{width:286px;margin:0 0 16px}
+.x70-stacklabel{height:16px;line-height:16px;color:rgba(255,255,255,.7);font-weight:500}
+.x70-stackselect{width:286px;height:32px;margin-top:8px;display:block}
+.x70-panel[data-dest="gltf"] .x70-support{margin-top:8px}
+
+/* Code Export: محتواهم 312 بحشوة 12 => الكتل 288، والفواصل 8/8، وصفوفهم 24 */
+.x70-panel[data-dest="code"]{padding-right:10px}
+.x70-panel[data-dest="code"] .x70-sep{margin:8px 0}
+.x70-panel[data-dest="code"] .x70-row[data-field="loadingPreview"]{height:24px}
+
+/* Spline File: حالة فراغ متمركزة — وسم SPLINE 92x40 ثم عنوان ونص 222 وسطًا، بفجوة 14 */
+.x70-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:8px;height:485px;box-sizing:border-box}
+.x70-emptytag{width:92px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.03);border-radius:6px;color:rgba(255,255,255,.7);font-size:11px;font-weight:500;letter-spacing:.3px}
+.x70-emptytext{width:222px;text-align:center}
+.x70-emptytitle{font-size:11px;font-weight:500;line-height:16px;letter-spacing:.3px;color:rgba(255,255,255,.95)}
+.x70-emptybody{margin-top:6px;font-size:11px;font-weight:400;line-height:16px;letter-spacing:.3px;color:rgba(255,255,255,.6)}
+.x70-panel[data-dest="code"] .x70-row[data-field="learn"]{margin:16px 0 0;height:73px;padding:16px 0;box-sizing:border-box}
+.x70-panel[data-dest="code"] .x70-row[data-field="learn"] .x70-btn{height:41px;min-height:0}
+.x70-panel[data-dest="self-hosted"] .x70-sep{margin:8px 0}
+.x70-panel[data-dest="self-hosted"] .x70-perf{margin:16px 0 0}
+.x70-info-plain.x70-info-pad{padding:8px;gap:8px;margin-top:8px}
+.x70-panel[data-dest="public-url"] .x70-sep{margin:16px 0}
+.x70-panel[data-dest="public-url"] .x70-perf{margin-top:12px}
+/* لوحات التبويبات عندهم 288 للكتل (محتواهم 312 بحشوة 12)، وملفات Files 286 */
+.x70-panel[data-dest="viewer"],.x70-panel[data-dest="apple"],.x70-panel[data-dest="android"],.x70-panel[data-dest="self-hosted"]{padding-right:10px}
+.x70-panel[data-dest="apple"] .x70-support,.x70-panel[data-dest="android"] .x70-support{width:288px}

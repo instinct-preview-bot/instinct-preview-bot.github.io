@@ -1,0 +1,327 @@
+/* قشرة المحرر — لغة بصرية مطابقة لبنية محرر Spline المرجعي (دراسة شكل فقط؛ كل العناصر مرسومة نظيفة) */
+/* Their token table, taken from their editor: black alpha over white, 348 resolved properties on :root. The palette is
+   the tokens, not the rendered greys, so every surface here is one of their steps and none is a colour of ours. */
+:root {
+  color-scheme: dark;
+  /* Their dark ladder, read off their editor's :root (app.spline.design, dark theme, 424 custom properties):
+     --color-opacities-elevation-1..6, --color-text-*, --border-color, --color-menu-bg, --color-input-bg,
+     --color-root-bg, --color-thumb, --color-accent, --color-separators. Same names as our light ladder, dark values. */
+  --sp-elev-1: #ffffff08; --sp-elev-2: #ffffff0d; --sp-elev-3: #ffffff14;
+  --sp-elev-4: #ffffff1f; --sp-elev-5: #fff3; --sp-elev-6: #fff6;
+  --sp-text: #fff; --sp-text-primary: #ffffffeb; --sp-text-secondary: #ffffffb3;
+  --sp-text-tertiary: #ffffff85; --sp-placeholder: #ffffff61; --sp-label: #ffffff4d;
+  --sp-label-group: #fff9; --sp-accent: #fff3; --sp-accent-text: #fff;
+  --sp-separator: #ffffff0d; --sp-border: #ffffff0d; --sp-border-strong: #ffffff14;
+  --sp-sidebar-edge: #ffffff0f; --sp-panel-shadow: #0000001a;
+  --sp-menu-bg: #252525; --sp-menu-hover: #303030f2;
+  --sp-input-bg: #ffffff0d; --sp-input-hover: #ffffff17; --sp-thumb: #505050;
+  --sp-root-bg: #232323;
+  /* their editor surround: 6px checker of #333333/#3e3e3e behind a transparent scene, #1e1e1e shell, #262626 inspector */
+  --shell-bg: #1e1e1e; --inspector-bg: #262626; --checker-a: #333333; --checker-b: #3e3e3e;
+  /* our semantic names, mapped onto their steps so the whole shell follows one ladder */
+  --bg-panel: var(--sp-menu-bg); --bg-panel2: var(--sp-root-bg); --bg-input: var(--sp-input-bg); --border: var(--sp-border-strong);
+  --text: var(--sp-text-primary); --text-dim: var(--sp-text-tertiary); --accent: var(--sp-accent-text);
+  --row-hover: var(--sp-elev-1); --row-active: var(--sp-accent);
+}
+* { box-sizing: border-box }
+body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, sans-serif; background: var(--sp-root-bg); color: var(--text); overflow: hidden; }
+/* chrome batch 1: their bar is 44 px, transparent, controls at y=8. Measured in their page at 1280x720 dpr 1. */
+/* Their bar is opaque, sampled at 1280x720: flat rgb(30,30,30) at (400,20), (640,10), (640,20), (640,30), (640,40),
+   a 1px border at (41,41,41) on y=43, and y=44 already canvas. Ours was transparent over a #232323 body, so the body
+   showed through where theirs paints a bar. */
+#topbar { position: relative; z-index: 20; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  background: #1e1e1e; border-bottom: 1px solid #292929; box-sizing: border-box; }
+#topbar .docname { font-weight: 600; color: var(--text); }
+.iconbtn { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: none; border: none; border-radius: 7px; color: var(--text-dim); cursor: pointer; }
+.iconbtn:hover { background: var(--row-hover); color: var(--text); }
+.iconbtn.active { background: var(--sp-elev-5); color: var(--sp-text); }
+.iconbtn svg { width: 17px; height: 17px; }
+.seg { display: flex; background: var(--bg-input); border-radius: 8px; padding: 2px; }
+.seg button { border: none; background: none; color: #ffffffb3; padding: 4px 14px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+.seg button.on { background: #ffffff1a; color: var(--text); box-shadow: none; }
+#toolbar-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; }
+/* مركز المجموعة يُحسب على مساحة العرض (#view) لا على النافذة — toolbar.js يضبط left بالبكسل */
+#topbar .right { position: absolute; top: 0; height: 44px; right: 12px; display: flex; align-items: center; gap: 12px; }
+/* Their bar is three groups: the left column spans the sidebar when it is open and collapses to its own width when it
+   hides; the mode segment starts just past that column; the middle group sits on the canvas centre; the right group is
+   pinned to the window's right edge, which is why it moves when the camera select leaves but not when a panel hides. */
+#topbar .bar-left { position: absolute; top: 0; height: 44px; left: 8px; display: flex; align-items: center; gap: 10px; }
+#topbar #mode-seg { position: absolute; top: 8px; }
+#topbar .bar-left .docname { flex: 0 1 auto; }
+#topbar .bar-left #sidebar-toggle { margin-inline-start: auto; }
+/* Their hidden cells carry no Menu button and no document name: the left cluster is the toggle alone, so the modes
+   keep the same relationship to the edge they have when the sidebar is open. */
+body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hidden #topbar .docname { display: none; }
+/* chrome batch 1: their Share is 55x28, 11 px weight 500, text rgba(255,255,255,.7) on rgba(255,255,255,.08),
+   padding 6px 12px. Ours was 53x28 at 11 px weight 400 with 70 percent BLACK text on the dark bar. */
+.btn { background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 11px; font-weight: 500; height: 28px; }
+.btn.primary { background: var(--sp-elev-5); color: var(--sp-text); border: none; font-weight: 600; }
+/* Inspector frame primitive, measured on their panel at 1280x720 (10 Dec): the panel is 259 wide and flush to the
+   right edge, so it starts at x1021, and the content inside it is inset 30 from that edge - which leaves the content
+   column at 229 on x1051, the row at 205 on x1063 and the control column at 141 on x1127, exactly where they were
+   before the panel grew. Every inspector row is an offset from the row's own left edge. */
+#work { display: grid; grid-template-columns: 320px 1fr 230px; height: calc(100vh - 44px); }
+/* per-mode panel width, measured on their page at 1280x720: Render is 260 at left 1020, every other mode is 230 at
+   left 1050 (Object, Material, Preview, Code). Ours was 259 in every mode. */
+body[data-editor-tab="render"] #work { grid-template-columns: 320px 1fr 260px; }
+/* Material mode: theirs is 230 wide (left 1050) against our 259, measured on their page at 1280x720, and that 29px is
+   what makes their graph 730x676 and centres Create Material on 685. It is NOT shipped as a width-only rule: our
+   inspector's rows are laid out from the 259 geometry, so at 230 three controls overflow the panel's right edge by
+   17px (i70-segmented 141 wide to x1297, i70-track to x1297, i70-rail to x1289, against an edge at 1280). The width
+   and the row internals have to land together, in one build, driven on the live page. Their row rects in Material
+   mode are being measured now. Do not re-add the width on its own. */
+.panel { background: var(--bg-panel); overflow-y: auto; }
+/* The right panel's scroller is an overlay in theirs: their scroll column is 229 inside a 230 panel, so the content
+   column is the full 205 and every row ends flush at x 1268. A classic scrollbar here costs 16px (panel 214, rows 190). */
+#right.panel { scrollbar-width: none; -ms-overflow-style: none; padding-left: 0; } /* the panel's 1px edge puts the inner box on x1051;
+   the 29px inset that used to sit here was compensating for a 259 panel and cost the rows 29px of width - at 230 with it in
+   place the row was 176 at x1092 and three controls crossed the panel edge by 17px. Their row is 205 at x1063, right edge 1268. */
+#right.panel::-webkit-scrollbar { width: 0; height: 0; }
+#left { background: var(--shell-bg); display: flex; flex-direction: column;
+  /* measured on theirs: the aside is 320 border-box and its panel root is 319, so the divider is a real border-inline-end
+     inside the 320 column. An inset shadow drew the same line but took no layout, which left the aside at 320 with a
+     319-child and carried the extra pixel into every row (wrapper 296 vs 295, row 296x32 vs 295x32, content 260 vs 259,
+     options button x286 vs 285, X x308 vs 307). Border on, shadow off: zero delta on all six. */
+  /* colour measured on theirs: rgba(255,255,255,.05) (#ffffff0d), not the .08 (#ffffff14) the shared --border token carries.
+     Same 1px width, so no geometry moves: aside 320, content box 319, rows 295x32, options x285, X x307. */
+  border-inline-end: 1px solid rgba(255, 255, 255, .05); }
+.tabs { display: flex; gap: 4px; padding: 8px 10px 4px; }
+.tabs button { background: none; border: none; color: #ffffffb3; font-size: 12.5px; padding: 5px 12px; border-radius: 7px; cursor: pointer; }
+.tabs button.on { background: #ffffff0d; color: var(--text); font-weight: 600; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 6px; font-size: 12px; color: var(--text-dim); font-weight: 500; }
+.sech-actions { display: flex; align-items: center; gap: 0; }
+.chevbtn { cursor: pointer; }
+.chevbtn svg { width: 15px; height: 15px; transition: transform .15s; }
+#scenes-fold:checked ~ .sec-head .chevbtn svg { transform: rotate(-90deg); }
+#scenes-fold:checked ~ #sceneList { display: none; }
+.search { margin: 4px 10px 8px; display: flex; gap: 6px; }
+.search input { flex: 1; background: var(--bg-input); border: none; border-radius: 6px; color: var(--text); padding: 6px 10px; font-size: 12.5px; outline: none; }
+#outliner { flex: 1; padding: 2px 6px; }
+#outliner .node { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; cursor: pointer; color: var(--text-dim); }
+#outliner .node svg { width: 15px; height: 15px; flex: none; }
+#outliner .node:hover { background: var(--sp-elev-1); color: var(--sp-text); }
+#outliner .node.selected { background: var(--sp-accent); color: var(--sp-accent-text); }
+/* scene rows carry class "sel", not "selected", and they live in #sceneList outside #outliner - without these they had
+   no row styling at all, so a selected scene row showed nothing. Same fill and hover as their rows. */
+#outliner .node.sel { background: var(--sp-accent); color: var(--sp-accent-text); }
+/* the scene row's sel class marks the ACTIVE scene, not a selection: in their editor an active scene is a plain row with
+   a checkmark, so it must not take the selected fill. CSS only - sceneList.js is at its size ceiling, byte for byte. */
+#sceneList .node.sel { background: transparent; color: #ffffffb3; }
+#sceneList .node:active { background: #ffffff08; }
+#sceneList .node.sel::after { content: ''; width: 14px; height: 14px; flex: none; background: #ffffff78; margin-inline-start: auto;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 7.2L8 2.6l5.5 4.6V13a.8.8 0 0 1-.8.8H3.3a.8.8 0 0 1-.8-.8z' fill='none' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 7.2L8 2.6l5.5 4.6V13a.8.8 0 0 1-.8.8H3.3a.8.8 0 0 1-.8-.8z' fill='none' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+#sceneList .node.sel::before { content: ''; width: 13px; height: 13px; flex: none; background: #ffffff78;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+#sceneList .node { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 18px; border-radius: 0; cursor: pointer; color: var(--text-dim); }
+#sceneList .node:hover { background: var(--sp-elev-1); color: var(--sp-text); }
+#sceneList .node.active { background: transparent; color: var(--sp-text); }
+#sceneList .node .scheck { display: inline-flex; width: 13px; height: 13px; flex: none; color: var(--sp-text); }
+#outliner .rename { flex: 1; background: var(--bg-input); color: var(--text); border: 1px solid var(--accent); border-radius: 5px; padding: 2px 6px; font-size: 12.5px; }
+#right { background: var(--inspector-bg); border-inline-start: 1px solid var(--border); }
+.rsec { border-bottom: 1px solid var(--border); }
+.rsec > header { display: flex; align-items: center; gap: 8px; padding: 11px 12px; cursor: pointer; font-weight: 600; font-size: 12.5px; }
+.rsec > header svg { width: 15px; height: 15px; color: var(--text-dim); }
+.rsec > header .chev { margin-inline-start: auto; transition: transform .15s; }
+.rsec.closed > header .chev { transform: rotate(-90deg); }
+.rsec .body { padding: 2px 12px 12px; }
+.rsec.closed .body { display: none; }
+.insp-title { font-weight: 600; padding: 10px 12px 4px; }
+.insp-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; color: var(--text-dim); font-size: 12.5px; }
+.insp-row input[type=number] { width: 74px; background: var(--bg-input); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 7px; font-size: 12.5px; }
+.insp-row input[type=range] { width: 130px; accent-color: var(--accent); }
+.insp-row input[type=color] { width: 40px; height: 24px; border: 1px solid var(--border); border-radius: 6px; background: none; padding: 0; }
+.xyz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px 0; }
+.xyz label { display: flex; align-items: center; gap: 4px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; font-size: 11px; color: var(--text-dim); }
+.xyz input { width: 100%; background: none; border: none; color: var(--text); font-size: 12.5px; outline: none; }
+.hint { color: var(--text-dim); padding: 14px 12px; }
+#stage { position: relative; min-width: 0; background-color: var(--checker-a);
+  background-image: linear-gradient(45deg, var(--checker-b) 25%, transparent 25%, transparent 75%, var(--checker-b) 75%),
+                    linear-gradient(45deg, var(--checker-b) 25%, transparent 25%, transparent 75%, var(--checker-b) 75%);
+  background-size: 12px 12px; background-position: 0 0, 6px 6px; }
+#view { width: 100%; height: 100%; display: block; touch-action: none; }
+#gpu-badge { pointer-events: none; position: absolute; top: 10px; inset-inline-start: 10px; background: #3a2f14; color: #ffd977; padding: 3px 10px; border-radius: 6px; font-size: 11.5px; }
+#gizmo { position: absolute; bottom: 126px; inset-inline-end: 14px; width: 74px; height: 74px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; display: grid; place-items: center; opacity: .92; }
+#stage .roundbtns { position: absolute; bottom: 208px; inset-inline-end: 14px; display: flex; gap: 8px; }
+#stage .roundbtns button { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; display: grid; place-items: center; }
+#hud { pointer-events: none; position: absolute; bottom: 122px; inset-inline-start: 12px; font-size: 11.5px; color: var(--sp-text-secondary); background: var(--sp-menu-bg); border: 1px solid var(--sp-border-strong); padding: 4px 10px; border-radius: 6px; }
+.tbmenu { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); background: var(--bg-panel2); border: 1px solid var(--border); border-radius: 9px; padding: 5px; display: flex; flex-direction: column; min-width: 150px; box-shadow: 0 8px 24px #00000080; z-index: 30; }
+.tbmenu button { background: none; border: none; color: var(--text); text-align: start; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+.tbmenu button:hover { background: var(--row-hover); }
+.tbmenu.topmenu { left: auto; right: 12px; transform: none; }
+.tbmenu[hidden] { display: none; }
+
+#timeline { position: absolute; bottom: 0; left: 0; right: 0; height: 112px; background: var(--bg-panel); border-top: 1px solid var(--border); display: flex; flex-direction: column; }
+.tl-key { position: absolute; top: 9px; width: 11px; height: 11px; padding: 0; border: none; border-radius: 3px; background: var(--accent); transform: rotate(45deg); cursor: pointer; }
+.tl-key:hover { background: var(--sp-text); }
+#outliner .node .nicon svg { width: 15px; height: 15px; display: block; }
+#outliner .node .nname { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#outliner .node .eye { opacity: 0; background: none; border: none; color: var(--text-dim); cursor: pointer; width: 22px; height: 22px; padding: 2px; }
+#outliner .node:hover .eye, #outliner .node.invisible-node .eye { opacity: 1; }
+#outliner .node .eye svg { width: 14px; height: 14px; display: block; }
+#outliner .node.invisible-node .nname, #outliner .node.invisible-node .nicon { opacity: .45; }
+#outliner .node.invisible-node .eye { color: var(--accent); }
+/* قائمتهم المرصودة 11 Dec: ظل rgba(0,0,0,0.075) 0 4px 12px، والصف المعطّل نصف شفاف ولا يستقبل المؤشر.
+   .tbmenu يحمل ظل الشريط (0 8px 24px #00000080) فنتجاوزه بمحدد أخص. */
+.tbmenu.ctx70 { box-shadow: 0 4px 12px rgba(0, 0, 0, .075); }
+.tbmenu.ctx70 button:disabled { opacity: .5; pointer-events: none; }
+.ctxmenu { position: fixed; background: var(--bg-panel2); border: 1px solid var(--border); border-radius: 9px; padding: 5px; display: flex; flex-direction: column; min-width: 140px; box-shadow: 0 8px 24px #00000080; z-index: 60; }
+.ctxmenu button { background: none; border: none; color: var(--text); text-align: start; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+.ctxmenu button:hover { background: var(--row-hover); }
+
+body.ui-hidden #left, body.ui-hidden #right, body.ui-hidden #timeline { display: none; }
+#codepanel { position: absolute; top: 8px; right: 8px; bottom: 8px; width: 380px; z-index: 25; display: flex; flex-direction: column; background: var(--bg-panel2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+#codepanel[hidden] { display: none; }
+.cp-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+.cp-bar span { flex: 1; font-weight: 600; }
+#code-editor { flex: 1; background: #14171d; color: var(--text); border: none; outline: none; resize: none; padding: 10px; font: 12px/1.5 ui-monospace, monospace; }
+#code-output { max-height: 90px; overflow: auto; margin: 0; padding: 8px 10px; border-top: 1px solid var(--border); font: 11px ui-monospace, monospace; white-space: pre-wrap; }
+#code-output.ok { color: #3ecf6e; } #code-output.err { color: #ff6b6b; }
+
+body.left-hidden #work { grid-template-columns: 0 1fr 230px; }
+body.left-hidden[data-editor-tab="render"] #work { grid-template-columns: 0 1fr 260px; }
+body.left-hidden #left { display: none; }
+/* Their canvas keeps a 16 px gutter against the window edge only where a panel has gone: with both panels hidden the
+   canvas runs 16..1264 on a 1280 window, and with the panels open it is flush to them. */
+body.left-hidden #stage { margin-inline-start: 16px; }
+body.right-hidden #stage { margin-inline-end: 16px; }
+
+#topbar > .iconbtn + .topmenu { max-height: calc(100vh - 64px); overflow-y: auto; }
+/* Left header cluster (menu, name, sidebar toggle) spans the 320px left column so the toggle sits at its right end (source captures: center x~297). Only where integration71 pins the mode switch at x=336 (>=1600px); narrower windows keep the natural flow so nothing overlaps the title or the 11-icon center toolbar. */
+#topbar .docname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The 90px cap on #topbar .docname was removed: it applied below 1600px yet only lost to the width-independent rules below on source order and specificity, so it never took effect and was one edit away from silently capping the name. Measured 239 at x=36 at both 1280 and 900 with and without it. */
+@media (max-width: 1599px) { #topbar .docname .rename { width: 100% !important; } }
+@media (min-width: 1600px) { #topbar .docname { flex: 0 0 220px; } }
+
+/* شريط Spline: مفتاح Timeline 56x28 بمقبض وأيقونتين (سهم/مؤقّت) — مقاس من عنصرهم نفسه */
+#topbar .tl-switch { position: relative; width: 56px; height: 28px; padding: 0; border: none; border-radius: 14px; background: var(--bg-input); display: flex; align-items: center; justify-content: space-around; cursor: pointer; color: var(--text-dim); }
+#topbar .tl-switch .thumb { position: absolute; top: 2px; left: 2px; width: 25px; height: 24px; border-radius: 6px; background: var(--sp-thumb); transition: left .15s ease; }
+#topbar .tl-switch[aria-checked="true"] .thumb { left: 29px; }
+#topbar .tl-switch .tl-ico { position: relative; z-index: 1; display: inline-flex; }
+#topbar .tl-switch .tl-ico svg { width: 16px; height: 16px; }
+#topbar .tl-switch .tl-ico:first-of-type { color: var(--text); }
+#topbar .tl-switch[aria-checked="true"] .tl-ico:last-of-type { color: var(--text); }
+#topbar .tl-switch[aria-checked="true"] .tl-ico:first-of-type { color: var(--text-dim); }
+#perf-popover { position: absolute; top: 52px; right: 12px; z-index: 40; width: 300px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-panel2); box-shadow: 0 8px 24px #00000080; }
+/* chrome batch 1: their Performance button is 28x28, 11 px weight 400, text rgba(255,255,255,.7), padding 0. */
+#perf-btn { width: 28px; height: 28px; padding: 0; font-size: 11px; font-weight: 400; color: rgba(255,255,255,.7); }
+#topbar #inspector-toggle { width: 28px; height: 28px; }
+/* مُنتقي الكاميرا في طرف الشريط الأيمن كما عندهم (173x24، فتحة 6px، خط 12px) */
+#topbar .cam-select { height: 24px; min-width: 173px; max-width: 173px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text); font-size: 12px; padding: 0 6px; }
+/* their inspector header row: hide button first, camera select filling the rest of the row */
+#right .ins-head { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px 0 8px; border-bottom: 1px solid var(--border); }
+#right .ins-head .iconbtn { flex: 0 0 auto; width: 28px; height: 28px; }
+#right .ins-head .cam-select { flex: 1 1 auto; min-width: 0; max-width: none; height: 24px; }
+/* زر إظهار المفتّش: 28x28 على يمين الشريط، حدّه الأيمن 16 من حدّ النافذة، ويظهر فقط والمفتّش مخفيّ */
+#show-inspector { position: absolute; top: 14px; right: 16px; width: 28px; height: 28px; }
+#show-inspector[hidden] { display: none; }
+/* أزرار الإدراج الأربعة تظهر فقط والمفتّش مخفيّ، كما في شريطهم */
+#toolbar-center .t70-insert { display: none; }
+body.right-hidden #toolbar-center .t70-insert { display: grid; }
+body.inserts-off #toolbar-center .t70-insert { display: none; }
+#perf-btn svg { width: 16px; height: 16px; }
+
+/* top bar: their measured geometry (title container, right-hand pair, zoom control) */
+#topbar .bar-left { gap: 0; }
+#topbar .bar-left > .iconbtn:first-child { width: 28px; height: 28px; }
+#topbar .docname { flex: 0 0 239px; width: 239px; max-width: 239px; margin-inline-start: 0; font-family: "Spline Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .3px; color: #ffffffeb; }
+/* chrome batch 1: their Hide Sidebar is 28x28 with its right edge 9 px inside the sidebar's edge (x283 at 1280). */
+#topbar .bar-left #sidebar-toggle { margin-inline-start: 8px; width: 28px; height: 28px; }
+#topbar .right .tb-campair { display: flex; align-items: center; gap: 8px; }
+#topbar .right .tb-campair #inspector-toggle { width: 28px; height: 28px; border: none; border-radius: 6px; background: none; }
+#topbar .right .tb-campair .cam-select { width: 173px; min-width: 173px; max-width: 173px; height: 24px; border: none; border-radius: 6px; background: #ffffff0d; color: #ffffffb3; font-size: 11px; font-weight: 400; letter-spacing: .3px; padding: 4px 8px; }
+body.right-hidden #topbar .right .tb-campair { display: none; }
+#right .ins-head:empty { display: none; }
+#zoom-btn { width: 45px; height: 16px; padding: 0; background: none; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; color: rgba(255,255,255,.95); cursor: pointer; }
+#zoom-btn::after { content: ""; width: 8px; height: 8px; background: currentColor; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8'><path d='M4 6l4 4 4-4'/></svg>") center / 8px 8px no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8'><path d='M4 6l4 4 4-4'/></svg>") center / 8px 8px no-repeat; }
+/* outliner search row: their 261x32 field, 6 px gap, 32x32 filter button ending 8 px from the panel edge */
+#left .search { position: relative; margin: 4px 8px 8px 12px; gap: 6px; align-items: center; }
+#left .search input { width: 261px; height: 32px; padding: 0 10px; background: #ffffff0d; border: none; border-radius: 6px; font-size: 12.5px; }
+#left .search .filter-btn { width: 32px; height: 32px; flex: none; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 6px; background: none; color: #ffffffa1; cursor: pointer; }
+#left .search .filter-btn:hover { background: #ffffff08; }
+#left .search .filter-btn svg { width: 16px; height: 16px; }
+#left .search .filter-menu { position: absolute; top: 38px; right: 0; z-index: 30; min-width: 168px; padding: 6px; background: var(--sp-menu-bg); border: 1px solid var(--sp-border-strong); border-radius: 8px; box-shadow: 0 6px 24px #00000080; }
+#left .search .filter-menu .frow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px; border-radius: 6px; font-size: 12.5px; color: #ffffffb3; }
+#left .search .filter-menu .frow b { font-weight: 400; color: #ffffff80; }
+
+/* measured placement: the right-hand pair is pinned to the top bar's right edge (12 px), not to .right,
+   whose offset is set at runtime. Their numbers: Hide Inspector 28x28 at x1059, 8 px gap, select 173x24 ending at 1268. */
+#topbar .tb-campair { position: absolute; top: 0; right: 12px; height: 44px; display: flex; align-items: center; gap: 8px; }
+#topbar .right .tb-campair { position: absolute; right: 12px; }
+body.right-hidden #topbar .tb-campair { display: none; }
+#topbar .bar-left .docname { flex: none; width: 239px; min-width: 239px; max-width: 239px; }
+#topbar .right #zoom-btn { height: 16px; min-height: 16px; line-height: 16px; font-size: 11px; padding: 0; }
+/* فاصلهم بين التكبير وPerformance 13: التكبير ينتهي 867 والزر يبدأ 880، والمجموعة على gap 8. */
+/* فاصلهم بين Share وExport 7 لا 8: المجموع عندهم 216 من التكبير إلى حدّ Export، والحدّ على 12 من مساحة العرض. */
+/* فاصلهم بين Share وExport 7 لا 8: المجموع عندهم 216 من التكبير إلى حدّ Export، والحدّ على 12 من مساحة العرض. */
+/* فاصلهم بين التكبير وPerformance 13: التكبير ينتهي 867 والزر يبدأ 880، والمجموعة على gap 8. */
+/* فاصلهم بين Share وExport 7 لا 8: المجموع عندهم 216 من التكبير إلى حدّ Export، والحدّ على 12 من مساحة العرض. */
+/* فاصلهم بين Share وExport 7 لا 8: المجموع عندهم 216 من التكبير إلى حدّ Export، والحدّ على 12 من مساحة العرض. */
+#zoom-btn::after { flex: none; }
+/* their right block, measured at 1280x720 dpr 1 on app.spline.design (file 9540da2d, Edit mode):
+   presence slot then the zoom, 12 to the Performance/Share/Export cluster, 8 inside it.
+   The slot is their n-LMhq_leftSide: 0 wide with nobody else in the file (measured 11 Dec, single user, 810.89 + 12 -> zoom at 822.89),
+   and their collaboration client keeps self out of the list entirely (2mwq7otrzmzm1.js@8321: collaborators filled by onMemberJoin only,
+   myself a separate field), so it renders collaborators and never you. Ours is empty until a collaborator exists, which keeps its 12 px. */
+#topbar .tb-presence { display: flex; align-items: center; width: auto; height: 32px; }
+#topbar .tb-avatar { width: 24px; height: 24px; padding: 0; border: 0; background: none; display: inline-block; position: relative; cursor: pointer; }
+#topbar .tb-avatar-circle { width: 24px; height: 24px; border-radius: 100%; background: rgb(83, 157, 82); color: rgba(255, 255, 255, .95); font-size: 11px; display: flex; align-items: center; justify-content: center; position: relative; }
+#topbar .tb-avatar-initial { font-size: 12px; font-weight: 500; color: #fff; line-height: 1; }
+#topbar .tb-rightside { display: flex; align-items: center; gap: 12px; height: 28px; }
+#topbar .tb-headerbuttons { display: flex; align-items: center; gap: 8px; height: 28px; }
+
+/* the pair is a direct child of the top bar: .right is positioned at runtime from its own width */
+#topbar > .tb-campair { position: absolute; top: 0; right: 12px; height: 44px; display: flex; align-items: center; gap: 8px; }
+#left .search .filter-menu .frow { border: none; background: none; width: 100%; text-align: start; cursor: pointer; }
+#left .search .filter-menu .frow:hover { background: #ffffff08; }
+#left .search .filter-menu .frow.on { background: #ffffff0d; }
+#left .search .filter-btn[data-badge]::after { content: attr(data-badge); position: absolute; top: 2px; right: 2px; min-width: 12px; height: 12px; padding: 0 3px; border-radius: 6px; background: var(--sp-elev-4); color: var(--sp-text); font-size: 9px; line-height: 12px; text-align: center; }
+#left .search .filter-btn { position: relative; }
+
+/* الخط عندهم: Spline Sans (SIL OFL 1.1، Copyright 2021 The Spline Sans Project Authors، النص في fonts/OFL.txt).
+   نفس تصريحات ملفاتهم: متغيّر 300-700، swap، نطاقان latin وlatin-ext، ثم بديلهم المتري SplineSans Fallback
+   وهو Arial بمقاييس مضبوطة - وهو ما يرسمونه قبل تحميل الخط. */
+@font-face { font-family: "Spline Sans"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("./fonts/spline-sans-latin-ext.woff2") format("woff2"); unicode-range: U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Spline Sans"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("./fonts/spline-sans-latin.woff2") format("woff2"); unicode-range: U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "SplineSans Fallback"; src: local("Arial"); ascent-override: 95.85%; descent-override: 22.96%; line-gap-override: 0.0%; size-adjust: 99.74%; }
+body { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* الخط عندهم: Spline Sans (SIL OFL 1.1، Copyright 2021 The Spline Sans Project Authors، النص في fonts/OFL.txt).
+   نفس تصريحات ملفاتهم: متغيّر 300-700، swap، نطاقان latin وlatin-ext، ثم بديلهم المتري SplineSans Fallback. */
+@font-face { font-family: "Spline Sans"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("./fonts/spline-sans-latin-ext.woff2") format("woff2"); unicode-range: U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Spline Sans"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("./fonts/spline-sans-latin.woff2") format("woff2"); unicode-range: U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "SplineSans Fallback"; src: local("Arial"); ascent-override: 95.85%; descent-override: 22.96%; line-gap-override: 0.0%; size-adjust: 99.74%; }
+body { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* تتبّعهم: --letter-spacing .3px على مستوى الجذر، والقواعد تستهلكه مع بديل .3px للشريط والأزرار، وبديل 0 لعناوين
+   اللوحات. body عندهم يحسب normal، والشريط وما تحته يحسب .3px، فالمتغيّر يُعرَّف هنا ويُستهلك على #topbar. */
+:root { --letter-spacing: .3px; }
+#topbar { letter-spacing: var(--letter-spacing, .3px); }
+/* أزرار الشريط والقوائم لا ترث التتبّع من ورقة الوكيل (letter-spacing: normal على عناصر النموذج)، فتُعاد الوراثة
+   لكل عناصر النموذج في الشريط مرة واحدة بدل سطر لكل زر. */
+#topbar button, #topbar select, #topbar input { letter-spacing: inherit; }
+
+/* their two side containers, measured on app.spline.design (file 9540da2d, Edit, 1280x720 dpr1):
+   left header xDxdFW_container 0,0,319x44 padding 8 border-bottom 1px rgba(255,255,255,.05);
+   right block wFmnPG_view 1051,0,229x44 padding 0 12, same 1px bottom border, its 28x28 toggle carrying
+   margin-inline-start -4 (measured) so the 205px row starts at 1063 and the toggle lands at 1059.
+   Border-box 44 - 1 leaves 43 of content, so a centred 28px control sits at y 7.5 and the centred 24px
+   select at y 9.5 - their numbers. Without the border our four controls sat 0.5 low at y 8. */
+#topbar .bar-left { left: 0; width: 319px; min-width: 319px; padding: 0 8px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,.05); }
+#topbar > .tb-campair { right: 0; width: 229px; padding: 0 12px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,.05); }
+#topbar > .tb-campair #inspector-toggle { margin-inline-start: -4px; }
+
+/* their Share and Export, measured on app.spline.design (file 9540da2d, Edit, 1280x720 dpr1):
+   Share  915.75,8,54.69x28  padding 6px 12px  weight 500  radius 6px  bg rgba(255,255,255,.08)  label advance 30.688
+   Export 978.44,8,59.56x28  padding 4px 12px  weight 500  radius 6px  bg rgba(255,255,255,.2)   label advance 35.563
+   Ours was weight 600 and radius 8 on Export, which made its label 1.08 wider and its left edge land 0.31
+   past their single-user edge. Their Export is not bolder than Share; only its background differs. */
+#topbar .btn { border-radius: 6px; }
+#topbar .btn.primary { font-weight: 500; padding: 4px 12px; }
+
+/* our buttons were resolving to the browser's default Arial: nothing set a family on them, so the UA rule
+   (font: 400 13.333px Arial) won, while their buttons compute "Spline Sans", system-ui, ... . Measured on the
+   live build 91b186b070: our Share and Export computed font-family Arial, line-height normal, against their
+   Spline Sans and 16px. The tabs escaped it because #mode-seg button names the family itself. */
+#topbar button, #topbar select, #topbar input { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, Arial, sans-serif; }
