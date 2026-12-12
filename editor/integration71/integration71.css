@@ -21,7 +21,8 @@
 #stage { grid-column: 2; grid-row: 1; }
 #right { grid-column: 3; grid-row: 1; }
 #work > #timeline { position: relative; grid-column: 1 / -1; grid-row: 2; min-width: 0; }
-#stage #gizmo { bottom: 14px; }
+/* their view cube is 80x80 at [1278,721]: the stage is 813 tall, so bottom 12 puts the box on their y */
+#stage #gizmo { bottom: 12px; }
 #stage #hud { bottom: 10px; }
 #stage .roundbtns { bottom: 96px; }
 /* Keep all toolbar actions reachable without covering mode/export controls. */
