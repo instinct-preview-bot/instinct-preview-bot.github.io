@@ -280,6 +280,17 @@ body.right-hidden #topbar .tb-campair { display: none; }
 #topbar .tb-avatar-circle { width: 24px; height: 24px; border-radius: 100%; background: rgb(83, 157, 82); color: rgba(255, 255, 255, .95); font-size: 11px; display: flex; align-items: center; justify-content: center; position: relative; }
 #topbar .tb-avatar-initial { font-size: 12px; font-weight: 500; color: #fff; line-height: 1; }
 #topbar .tb-rightside { display: flex; align-items: center; gap: 12px; height: 28px; }
+/* 12 Dec, the axis: their bar is three equal flex 1 1 0 thirds of a 1026-wide box at x332 with 12 gaps, measured at
+   1600x813 - left third 334 at [332,8], centre third 334 at [678,8], right third 334 at [1024,8]. Applied as explicit
+   lefts at >=1600px because our three groups are absolutely positioned already; the payoff is the dock, whose 276 of
+   content centres in the middle third at 845 and therefore starts at 707, which is their + exactly. */
+@media (min-width: 1600px) {
+  #topbar #mode-seg { left: 332px; width: 334px; }
+  #topbar #toolbar-center { position: absolute; top: 8px; left: 678px; width: 334px; height: 28px; justify-content: center; }
+  #topbar .right { left: 1024px; right: auto; width: 334px; }
+  #topbar .right .tb-presence { position: absolute; left: 71px; top: 2px; height: 24px; }   /* 1024+71 = their 1095 */
+  #topbar .right .tb-rightside { position: absolute; left: 119px; top: 0; }                /* 1024+119 = their 1143 */
+}
 #topbar .tb-headerbuttons { display: flex; align-items: center; gap: 8px; height: 28px; }
 
 /* the pair is a direct child of the top bar: .right is positioned at runtime from its own width */
