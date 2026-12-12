@@ -289,7 +289,11 @@ body.right-hidden #topbar .tb-campair { display: none; }
   #topbar #toolbar-center { position: absolute; top: 8px; left: 678px; width: 334px; height: 28px; justify-content: center; }
   #topbar .right { left: 1024px; right: auto; width: 334px; }
   #topbar .right .tb-presence { position: absolute; left: 71px; top: 10px; height: 24px; }   /* 1024+71 = their 1095 */
-  #topbar .right .tb-rightside { position: absolute; left: 119px; top: 0; }                /* 1024+119 = their 1143 */
+  /* the right row sits at y8, not y0: their zoom 100% is 45x16 at y14, which is 6 inside a 28-tall row starting at 8,
+     so the whole row (zoom, Performance, Share, Export) is centred in the 44 bar rather than pinned to its top. */
+  #topbar .right .tb-rightside { position: absolute; left: 119px; top: 8px; }                /* 1024+119 = their 1143 */
+  /* their Export starts at 1298: 1200 + 28 + 8 + 55 + 7, one pixel tighter than the row's own 8 gap */
+  #topbar .tb-headerbuttons .btn.primary { margin-left: -1px; }
 }
 #topbar .tb-headerbuttons { display: flex; align-items: center; gap: 8px; height: 28px; }
 
