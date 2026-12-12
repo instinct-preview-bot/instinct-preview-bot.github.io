@@ -11,7 +11,7 @@ import"./chunk-WOT6VMZA.js";var S=t=>/Geometry$/.test(t)||/Geometry/.test(t),y=t
 .p70-x:hover{background:rgba(255,255,255,.06);color:#fff}
 .p70-scroll{max-height:420px;overflow:hidden auto;scrollbar-width:none}
 .p70-scroll::-webkit-scrollbar{display:none}
-.p70-content{padding:8px 4px 8px 1px}
+.p70-content{padding:17px 4px 8px 1px}
 .p70-estimate{margin:0 0 0 11px;font-weight:500;font-size:12.87px;line-height:16px;color:rgba(255,255,255,.95);display:flex;align-items:center;gap:4px}
 .p70-dot{width:8px;height:8px;border-radius:4px;background:rgb(0,163,118);display:inline-block}
 .p70-sub{margin:0 0 0 11px;font-weight:400;font-size:11px;line-height:16px;color:rgba(255,255,255,.6);height:16px}
@@ -21,7 +21,7 @@ import"./chunk-WOT6VMZA.js";var S=t=>/Geometry$/.test(t)||/Geometry/.test(t),y=t
   justify-content:center;font-weight:400;font-size:14px;line-height:16px;color:rgb(56,226,179)}
 .p70-pill-label{font-weight:400;font-size:12px;line-height:13.8px;color:rgba(255,255,255,.6);text-align:center}
 .p70-hr{border:0;height:1px;background:rgba(255,255,255,.05);margin:0}
-.p70-opt{display:flex;gap:12px;align-items:flex-start;padding:25px 11px 16px}
+.p70-opt{display:flex;gap:12px;align-items:flex-start;padding:11px 11px 16px}
 .p70-opt-text h3{margin:0 0 4px;font-weight:500;font-size:11px;line-height:16px;color:rgba(255,255,255,.95)}
 .p70-opt-text p{margin:0;font-weight:400;font-size:11px;line-height:16px;color:rgba(255,255,255,.6)}
 .p70-toggle{flex:none;width:32px;height:16px;border:0;border-radius:20px;background:rgba(255,255,255,.08);position:relative;padding:0}
