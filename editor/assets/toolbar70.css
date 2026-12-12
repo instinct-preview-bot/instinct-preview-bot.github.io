@@ -108,3 +108,11 @@
 .mainmenu70 .t70-item-label { flex: 2 1 auto; }
 .mainmenu70 .t70-item-shortcut { margin: 0; color: rgba(255,255,255,.4); font-size: 11px; font-weight: 500; letter-spacing: .3px; }
 .mainmenu70 button:focus-visible { outline: none; background: rgba(255,255,255,.1); color: var(--sp-text); }
+
+/* قوائم Create 2D / Create 3D: مقيسة من DOM محرّرهم 2026-12-12 (1600×813).
+   القائمة 148 و173 عرضًا، حشو 5، الصف 32 وارتفاع صفّهم 32 بميل 32. */
+.t70-shape-menu { min-width: 0; }
+.t70-menu-2d { width: 148px; }
+.t70-menu-3d { width: 173px; }
+.t70-shape-menu button { height: 32px; padding: 0 10px; }
+.t70-shape-menu .t70-item-shortcut { margin-inline-start: auto; }
