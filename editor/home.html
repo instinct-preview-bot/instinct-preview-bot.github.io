@@ -21,6 +21,10 @@ fetch('./version.json?_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:und
 (function(){var tries=0,el=null;
  function tick(){tries++;
   if(window.__app){if(el&&el.parentNode)el.parentNode.removeChild(el);return}
+  /* The page recovers by itself before it ever asks anyone to. One silent retry with a cache-busting query, once per
+     session, so a load that raced a rebuild comes back on its own; the button only appears if the retry also stalls,
+     which is the case a person actually has to act on. */
+  if(tries>12&&!el&&!sessionStorage.getItem('bootretry')){sessionStorage.setItem('bootretry','1');location.replace(location.pathname+'?r='+Date.now());return}
   if(tries>12&&!el){el=document.createElement('div');el.setAttribute('role','alert');
    el.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;background:#3a1d1d;color:#fff;border:1px solid #6b2b2b;border-radius:8px;padding:10px 14px;font:13px system-ui,sans-serif;display:flex;gap:10px;align-items:center';
    el.innerHTML='<span>The editor did not start.</span><button type="button" style="background:#6b2b2b;color:#fff;border:0;border-radius:6px;padding:4px 10px;cursor:pointer">Reload</button>';
