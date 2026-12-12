@@ -11,19 +11,19 @@
 .inspector70 .i70-panel-header { display: flex; align-items: center; gap: 8px; padding: 0 8px; border-bottom: 1px solid var(--i70-border); }
 .inspector70 .i70-hide { display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--text); opacity: 0.6; font-size: 14px; cursor: pointer; }
 .inspector70 .i70-hide:hover { opacity: 1; }
-.inspector70 .i70-name { display: flex; align-items: center; justify-content: space-between; min-width: 0; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/12.65px InspectorSpline70, system-ui, sans-serif; padding: 4px 8px; cursor: pointer; }
+.inspector70 .i70-name { display: flex; align-items: center; justify-content: space-between; min-width: 0; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/12.65px "Spline Sans", system-ui, sans-serif; padding: 4px 8px; cursor: pointer; }
 .inspector70 .i70-name-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Their combobox: trigger 141x24 in a row, 173x24 in the header, radius 6, label rgba(0,0,0,0.7), chevron
    14x16 at opacity 0.4. Menu 173 wide, items 165 wide and 25 tall, the selected item 28, scrolls. */
 .inspector70 .i70-combo { display: inline-flex; min-width: 0; }
-.inspector70 .i70-combo > [role='combobox'] { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; padding: 0 6px; border: 0; border-radius: 6px; background: var(--i70-input); color: rgba(0, 0, 0, 0.7); font: 11px/1 InspectorSpline70, system-ui, sans-serif; cursor: pointer; }
+.inspector70 .i70-combo > [role='combobox'] { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; padding: 0 6px; border: 0; border-radius: 6px; background: var(--i70-input); color: rgba(0, 0, 0, 0.7); font: 11px/1 "Spline Sans", system-ui, sans-serif; cursor: pointer; }
 .inspector70 .i70-combo > [role='combobox'][disabled] { cursor: default; opacity: 0.5; }
 .inspector70 .i70-combo-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .inspector70 .i70-combo-chev { display: grid; place-items: center; flex: 0 0 auto; width: 14px; height: 16px; opacity: 0.4; }
 .inspector70 .i70-combo-chev::before { content: ''; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; }
 .i70-combo-menu { position: fixed; z-index: 70; box-sizing: border-box; padding: 4px; max-height: 240px; overflow: auto; border-radius: 8px; background: var(--i70-menu, var(--sp-menu-bg)); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
-.i70-combo-item { display: flex; align-items: center; gap: 6px; width: 100%; height: 25px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: #1a1a1a; font: 11px/1 InspectorSpline70, system-ui, sans-serif; text-align: start; cursor: pointer; }
+.i70-combo-item { display: flex; align-items: center; gap: 6px; width: 100%; height: 25px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: #1a1a1a; font: 11px/1 "Spline Sans", system-ui, sans-serif; text-align: start; cursor: pointer; }
 .i70-combo-item.selected { height: 28px; }
 .i70-combo-item.selected::before { content: '\2713'; width: 12px; }
 
@@ -32,9 +32,9 @@
 .inspector70 .i70-puck { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
 .inspector70 .i70-puck::-webkit-color-swatch-wrapper { padding: 0; }
 .inspector70 .i70-puck::-webkit-color-swatch { border: 0; border-radius: 6px; }
-.inspector70 .i70-hex { width: 42px; height: 24px; box-sizing: border-box; padding: 0 6px; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/1 InspectorSpline70, system-ui, sans-serif; text-transform: uppercase; }
+.inspector70 .i70-hex { width: 42px; height: 24px; box-sizing: border-box; padding: 0 6px; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/1 "Spline Sans", system-ui, sans-serif; text-transform: uppercase; }
 .inspector70 .i70-scrub-field { display: inline-flex; align-items: center; gap: 2px; }
-.inspector70 .i70-percent { width: 46px; height: 24px; box-sizing: border-box; padding: 0 6px; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/1 InspectorSpline70, system-ui, sans-serif; }
+.inspector70 .i70-percent { width: 46px; height: 24px; box-sizing: border-box; padding: 0 6px; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/1 "Spline Sans", system-ui, sans-serif; }
 
 /* Scene panel rows, measured 10 Dec 2026 (docs/evidence/inspector-sections-measurement-2026-12-10.md):
    colour field 113x24, BG Color hex 63x24, Effects percent field 85x24 (113 on Noise), and the two row shapes
@@ -98,7 +98,7 @@
 .inspector70 .i70-link-rows { margin-top: 6px; }
 .inspector70 .i70-link-rows:empty { display: none; }
 .inspector70 .i70-link-row { position: relative; display: flex; align-items: flex-start; height: 28px; }
-.inspector70 .i70-link-name { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 181px; height: 24px; margin-top: 2px; padding: 0 8px; box-sizing: border-box; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/1 InspectorSpline70, system-ui, sans-serif; text-align: start; cursor: pointer; }
+.inspector70 .i70-link-name { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 181px; height: 24px; margin-top: 2px; padding: 0 8px; box-sizing: border-box; border: 0; border-radius: 6px; background: var(--i70-input); color: var(--text-dim); font: 11px/1 "Spline Sans", system-ui, sans-serif; text-align: start; cursor: pointer; }
 .inspector70 .i70-link-name-main { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .inspector70 .i70-link-type, .inspector70 .i70-link-target { display: grid; place-items: center; flex: 0 0 auto; }
 .inspector70 .i70-link-type svg { width: 16px; height: 16px; }
@@ -107,8 +107,8 @@
 /* The close control sits in the block's right padding, 12 px wide, with its 16 px svg centred and overflowing 2 px each
    side, exactly as measured. It is a div with no role and no label on their side, so it is not a button here either. */
 .inspector70 .i70-link-remove { position: absolute; top: 2px; right: -12px; display: grid; place-items: center; width: 12px; height: 24px; color: rgba(255, 255, 255, .6); cursor: pointer; }
-.inspector70 .i70-link-title { font: 500 11px/16px InspectorSpline70, system-ui, sans-serif; color: rgba(255, 255, 255, .95); }
-.inspector70 .i70-link-add { display: grid; place-items: center; width: 16px; height: 16px; flex: 0 0 16px; padding: 0; border: 0; border-radius: 4px; background: none; color: rgba(255, 255, 255, .75); font: 11px/16px InspectorSpline70, system-ui, sans-serif; cursor: pointer; }
+.inspector70 .i70-link-title { font: 500 11px/16px "Spline Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .95); }
+.inspector70 .i70-link-add { display: grid; place-items: center; width: 16px; height: 16px; flex: 0 0 16px; padding: 0; border: 0; border-radius: 4px; background: none; color: rgba(255, 255, 255, .75); font: 11px/16px "Spline Sans", system-ui, sans-serif; cursor: pointer; }
 
 /* Their Light colour row, measured 10 Dec 2026: a 24x24 puck at radius 6 on rgba(255,255,255,.08), then a 113x24 hex
    field 4 px later. The puck keeps its own class because the shared .i70-puck is the material row's 15 px circle. */
@@ -121,17 +121,17 @@
    y 34, a search field 190x40 at +5,+5, then option items 190x32 at +5 with the first at y87, alphabetical, no footer.
    Classes are global because the picker is portalled to body, like .i70-combo-menu. */
 .i70-link-picker { position: fixed; z-index: 70; box-sizing: border-box; width: 200px; height: 700px; display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; background: var(--i70-menu, var(--sp-menu-bg)); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
-.i70-link-search { flex: 0 0 auto; width: 190px; height: 40px; margin: 5px 5px 0; box-sizing: border-box; padding: 0 8px; border: 0; border-radius: 6px; background: var(--i70-input, var(--sp-input-bg)); color: var(--text); font: 11px/16px InspectorSpline70, system-ui, sans-serif; }
+.i70-link-search { flex: 0 0 auto; width: 190px; height: 40px; margin: 5px 5px 0; box-sizing: border-box; padding: 0 8px; border: 0; border-radius: 6px; background: var(--i70-input, var(--sp-input-bg)); color: var(--text); font: 11px/16px "Spline Sans", system-ui, sans-serif; }
 .i70-link-list { flex: 1 1 auto; overflow: auto; padding: 8px 5px 0; }
-.i70-link-option { display: flex; align-items: center; width: 190px; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--text); font: 11px/1 InspectorSpline70, system-ui, sans-serif; text-align: start; cursor: pointer; }
+.i70-link-option { display: flex; align-items: center; width: 190px; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--text); font: 11px/1 "Spline Sans", system-ui, sans-serif; text-align: start; cursor: pointer; }
 .i70-link-option:hover { background: var(--i70-input, var(--sp-input-bg)); }
 
 /* 11 Dec: the Hair System group, measured on their panel. Title and the Physics header are 11px/500 at .95; the
    Simulation row carries two 24x24 buttons radius 6 on white 5% eight px apart. The segmented control is ours
    (segments.js) - their box measures 68.5x24 with a 4px 8px padding and a white 20% ground. */
-.inspector70 .i70-subhead { height: 16px; font: 500 11px/16px InspectorSpline70, system-ui, sans-serif; color: rgba(255, 255, 255, .95); }
+.inspector70 .i70-subhead { height: 16px; font: 500 11px/16px "Spline Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .95); }
 .inspector70 .i70-subhead-toggle { display: flex; align-items: center; gap: 6px; width: 100%; padding: 0; border: 0; background: none; text-align: start; cursor: pointer; }
-.inspector70 .i70-subhead-toggle .chev { font: 11px/16px InspectorSpline70, system-ui, sans-serif; color: rgba(255, 255, 255, .6); }
+.inspector70 .i70-subhead-toggle .chev { font: 11px/16px "Spline Sans", system-ui, sans-serif; color: rgba(255, 255, 255, .6); }
 .inspector70 .i70-simbtns { display: flex; gap: 4px; } /* theirs: 1127 + 24 = 1151, next at 1155 */
 .inspector70 .i70-iconbtn { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .05); color: rgba(255, 255, 255, .6); cursor: pointer; }
 .inspector70 .i70-iconbtn:hover { background: rgba(255, 255, 255, .09); } /* theirs: .05 at rest, .09 hovered */
