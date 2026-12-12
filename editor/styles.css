@@ -143,7 +143,7 @@ body[data-editor-tab="render"] #work { grid-template-columns: 320px 1fr 260px; }
 #view { width: 100%; height: 100%; display: block; touch-action: none; }
 #gpu-badge { pointer-events: none; position: absolute; top: 10px; inset-inline-start: 10px; background: #3a2f14; color: #ffd977; padding: 3px 10px; border-radius: 6px; font-size: 11.5px; }
 /* their view cube is 80x80 at [1278,721] and their projection control 38x32 at [1278,685], both measured at 1600x813 on 12 Dec */
-#gizmo { position: absolute; bottom: 10px; inset-inline-end: 12px; width: 80px; height: 80px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; display: grid; place-items: center; opacity: .92; }
+#gizmo { position: absolute; bottom: 8px; inset-inline-end: 12px; width: 80px; height: 80px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; display: grid; place-items: center; opacity: .92; }
 #stage .roundbtns { position: absolute; bottom: 96px; inset-inline-end: 54px; display: flex; gap: 8px; }
 #stage .roundbtns button { width: 38px; height: 32px; border-radius: 9px; background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; display: grid; place-items: center; }
 #hud { pointer-events: none; position: absolute; bottom: 122px; inset-inline-start: 12px; font-size: 11.5px; color: var(--sp-text-secondary); background: var(--sp-menu-bg); border: 1px solid var(--sp-border-strong); padding: 4px 10px; border-radius: 6px; }
