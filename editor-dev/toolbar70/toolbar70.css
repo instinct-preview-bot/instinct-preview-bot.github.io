@@ -1,0 +1,110 @@
+/* toolbar70 — أنماط محصورة بالميزة. ألوان مقاسة من لقطات المصدر الداكن 22-11-2026:
+   شريط/حوار var(--sp-menu-bg)، بلاطة var(--sp-menu-bg)، أيقونة باهتة var(--text-dim)، أخضر التايم لاين ~#539d52. */
+.t70-menu { position: absolute; min-width: 170px; padding: 5px; z-index: 70; }
+.t70-menu-head { padding: 6px 10px 3px; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim, var(--text-dim)); }
+.t70-menu-sep { height: 1px; margin: 4px 6px; background: var(--border, var(--border)); }
+.t70-menu button { display: flex; align-items: center; gap: 8px; width: 100%; }
+.t70-menu button:focus-visible { outline: 2px solid var(--accent, var(--sp-text)); outline-offset: -2px; }
+.t70-menu button[disabled] { opacity: .45; cursor: default; }
+.t70-menu button[disabled]:hover { background: none; }
+.t70-item-icon { width: 15px; height: 15px; display: inline-flex; color: var(--text-dim, var(--text-dim)); }
+.t70-item-icon svg { width: 15px; height: 15px; }
+.t70-item-label { flex: 1; text-align: start; }
+.t70-item-badge { font-size: 10px; padding: 1px 6px; border-radius: 8px; background: var(--bg-input, var(--bg-input)); color: var(--text-dim, var(--text-dim)); }
+
+/* أزرار الشريط المضافة */
+#toolbar-center .iconbtn[data-action="timeline-toggle"].active { background: rgba(83, 157, 82, .22); color: #7ec27d; }
+#toolbar-center .iconbtn[disabled] { opacity: .38; cursor: default; }
+#toolbar-center .iconbtn[disabled]:hover { background: none; color: var(--text-dim, var(--text-dim)); }
+
+/* حوار الاستيراد */
+.t70-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); display: flex; align-items: flex-start; justify-content: center; padding-top: 18px; z-index: 90; }
+.t70-overlay[hidden] { display: none; }
+.t70-card { width: 592px; max-width: calc(100vw - 48px); background: var(--bg-panel2, var(--sp-menu-bg)); border: 1px solid var(--border, var(--border)); border-radius: 14px; padding: 26px 26px 20px; box-shadow: 0 24px 64px rgba(0, 0, 0, .6); }
+.t70-card.t70-drop { outline: 2px dashed var(--accent, var(--sp-text)); outline-offset: -6px; }
+.t70-card-title { text-align: center; font-size: 15px; font-weight: 600; color: var(--text, var(--text)); margin-bottom: 18px; }
+.t70-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.t70-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 8px 13px; background: var(--bg-input, var(--sp-menu-bg)); border: 1px solid transparent; border-radius: 10px; color: var(--text, var(--text)); cursor: pointer; min-height: 100px; justify-content: center; }
+.t70-tile:hover:not([disabled]) { background: var(--row-hover, var(--bg-input)); border-color: var(--border, var(--border)); }
+.t70-tile:focus-visible { outline: 2px solid var(--accent, var(--sp-text)); outline-offset: 1px; }
+.t70-tile[disabled] { opacity: .42; cursor: default; }
+.t70-tile-icon { width: 22px; height: 22px; color: var(--text-dim, var(--text-dim)); display: inline-flex; }
+.t70-tile-icon svg { width: 22px; height: 22px; }
+.t70-tile-label { font-size: 12.5px; font-weight: 600; }
+.t70-tile-formats { font-size: 10.5px; color: var(--text-dim, var(--text-dim)); text-align: center; }
+.t70-tile-busy .t70-tile-icon { animation: t70spin 1s linear infinite; }
+@keyframes t70spin { to { transform: rotate(360deg) } }
+.t70-card.t70-busy .t70-tile { pointer-events: none; }
+.t70-import-error { margin-top: 14px; padding: 8px 12px; border-radius: 8px; background: rgba(200, 60, 60, .14); border: 1px solid rgba(200, 60, 60, .4); color: #f0a0a0; font-size: 12px; }
+
+/* أزرار الشريط 28×28 شفافة (ui-measurements.json) — محصور بمركز الشريط فقط */
+#toolbar-center .iconbtn { width: 28px; height: 28px; border-radius: 6px; }
+#toolbar-center { display: flex; align-items: center; gap: 8px; padding: 0 2px; } /* their container is 132 wide for 128 of content: 2 px each side, measured at 1280x720 */
+.t70-sep { width: 1px; height: 18px; background: var(--border, var(--border)); margin: 0 2px; align-self: center; flex: none; }
+#toolbar-center .iconbtn[data-action="timeline-toggle"].active { background: rgba(0,0,0,.1); color: var(--sp-text-primary); }
+
+/* قوائم منسدلة بمقاسات المصدر: خلفية var(--sp-menu-bg)، صف ~30px، خط Spline Sans ثم بدائل */
+.t70-menu { background: var(--t70-menu-bg, var(--sp-menu-bg)); font-family: 'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.t70-menu button { min-height: 30px; padding: 4px 12px 4px 10px; font-size: 12px; }
+.t70-item-check { width: 14px; color: var(--text, var(--text)); font-size: 11px; }
+.t70-item-shortcut { color: var(--text-dim, var(--text-dim)); font-size: 11px; margin-inline-start: 18px; }
+
+/* إخفاء لوحة التايم لاين عبر المبدّل — #timeline بأنماط المنسّق display:flex يتغلّب على [hidden] */
+#timeline.t70-hidden, #timeline[hidden] { display: none; }
+
+/* أزرار القوائم بلا صنف tbmenu (قوائم 2D/3D) — نفس مظهر tbmenu */
+.t70-menu button { background: none; border: none; color: var(--text, var(--text)); text-align: start; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; width: 100%; }
+.t70-menu button:hover:not([disabled]) { background: var(--row-hover, var(--bg-input)); }
+/* Keep long import warnings inside smaller viewports. */
+.t70-card { max-height: calc(100vh - 32px); overflow-y: auto; }
+.t70-feedback77:empty { display: none; }
+.t70-feedback77 { margin-top: 16px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; overflow-wrap: anywhere; }
+.t70-feedback77 h3 { margin: 0 0 8px; font-size: 14px; }
+.t70-feedback77 ul { padding-left: 20px; font-size: 13px; line-height: 1.5; }
+.t70-feedback77 button { margin: 4px 8px 0 0; padding: 7px 12px; background: var(--bg-input); color: var(--text); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+.t70-feedback77 button:focus-visible { outline: 2px solid #9177ff; outline-offset: 2px; }
+
+@media (min-width: 1280px) { #toolbar-center .t70-sep { display: none; } }
+
+.t70-create-menu { max-height: 440px; overflow-y: auto; min-width: 198px; }
+
+.tbmenu.t70-menu.topmenu { right: auto; width: max-content; min-width: 220px; max-width: calc(100vw - 24px); }
+#export-btn + .tbmenu.topmenu, #zoom-btn + .tbmenu.topmenu { left: auto !important; right: 12px; }
+
+.t70-zoom-menu button:disabled { opacity: .4; cursor: default; }
+.t70-zoom-menu button:disabled:hover { background: transparent; }
+
+.t70-camera-review { margin-top:16px; padding:12px; border:1px solid var(--border); border-radius:8px; font-size:13px; line-height:1.45; }
+.t70-camera-review select,.t70-camera-review button { background:var(--bg-input); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px; margin:4px 6px 0 0; max-width:100%; }
+.t70-camera-review select:focus-visible,.t70-camera-review button:focus-visible { outline:2px solid #9177ff; }
+.t70-camera-clear { background:var(--bg-input); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px; margin-top:12px; }
+
+/* قائمة الزر الأيمن: مقاسات محرّرهم المقيسة (عرض 221، نصف قطر 10، حشو 4، صفوف 29،
+   خط 11 بوزن 500، حشو الصف 8/12، زوايا 6، فاصل 8 بلا خط، المعطّل بشفافية 0.5).
+   الألوان باقية على سطحنا الحالي حتى يُحسم اتجاه الثيم. */
+.ctx70 { width: 221px; min-width: 221px; padding: 4px; border-radius: 10px; max-height: 432px; overflow-y: auto; }
+.ctx70 button { min-height: 29px; padding: 7px 12px 9px; border-radius: 6px; font-size: 11px; font-weight: 500; }
+.ctx70 button[disabled] { opacity: .5; }
+.ctx70 .t70-item-shortcut { font-size: 11px; font-weight: 400; }
+.ctx70 .t70-menu-group { display: flex; flex-direction: column; gap: 2px; }
+/* قائمته المرصودة 11 Dec: 210x257 للقائمة الفارغة، وصفوفها 29 وpadding 4 كما عندنا. الفرق كله كان في
+   المسافة بين المجموعات: 8px عندنا لكل حد (16 للحدّين) مقابل 5 إجمالًا عندهم. 2.5px يهبط بالقائمة إلى 257. */
+.ctx70 .t70-menu-group + .t70-menu-group { margin-top: 2.5px; }
+.ctx70 .t70-menu-head { text-transform: none; letter-spacing: 0; font-weight: 500; opacity: .5; color: inherit; }
+.ctx70.is-canvas { width: 210px; min-width: 210px; }
+.ctx70.is-scene { width: 85px; min-width: 85px; }
+
+/* Create New Object menu, their measured box: [619,54,210,472], 1151 px of rows scrolling inside it */
+.t70-create-menu { width: 210px; min-width: 210px; max-height: 472px; left: 103px !important; top: 40px !important; }
+
+/* === Main Dropdown (their File/Edit/View menu). Measured 2026-12-10 01:15Z on app.spline.design, 1280x720, dark theme:
+   panel 220.5x622 at (8,44) = 85vh of rows + 4px padding + 1px border, radius 10, shadow 0 4px 12px rgba(0,0,0,.075);
+   rows 210.5x28.64 (padding 8/12, 11px 500, line-height 12.65), row radius 6, gap 10; 9px between groups; no icons;
+   shortcut rgba(255,255,255,.4) letter-spacing .3px; hover rgba(255,255,255,.1) with text going to #fff. */
+.tbmenu.t70-menu.mainmenu70 { width: 220.5px; min-width: 0; padding: 4px; margin-top: 2px; border: 1px solid var(--sp-border-strong); border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.075); max-height: calc(85vh + 10px); overflow-y: auto; }
+.mainmenu70 .t70-menu-sep { flex: 0 0 9px; height: 9px; margin: 0; background: none; }
+.t70-menu.mainmenu70 button { min-height: 28.65px; padding: 8px 12px; border-radius: 6px; font-size: 11px; font-weight: 500; line-height: 12.65px; gap: 10px; color: var(--sp-text-secondary); }
+.t70-menu.mainmenu70 button:hover:not([disabled]) { background: rgba(255,255,255,.1); color: var(--sp-text); }
+.mainmenu70 .t70-item-label { flex: 2 1 auto; }
+.mainmenu70 .t70-item-shortcut { margin: 0; color: rgba(255,255,255,.4); font-size: 11px; font-weight: 500; letter-spacing: .3px; }
+.mainmenu70 button:focus-visible { outline: none; background: rgba(255,255,255,.1); color: var(--sp-text); }
