@@ -11,7 +11,7 @@ import"./chunk-WOT6VMZA.js";var S=t=>/Geometry$/.test(t)||/Geometry/.test(t),y=t
 .p70-x:hover{background:rgba(255,255,255,.06);color:#fff}
 .p70-scroll{max-height:420px;overflow:hidden auto;scrollbar-width:none}
 .p70-scroll::-webkit-scrollbar{display:none}
-.p70-content{padding:17px 4px 8px 1px}
+.p70-content{padding:17px 1px 8px 1px}
 .p70-estimate{margin:0 0 0 11px;font-weight:500;font-size:12.87px;line-height:16px;color:rgba(255,255,255,.95);display:flex;align-items:center;gap:4px}
 .p70-dot{width:8px;height:8px;border-radius:4px;background:rgb(0,163,118);display:inline-block}
 .p70-sub{margin:0 0 0 11px;font-weight:400;font-size:11px;line-height:16px;color:rgba(255,255,255,.6);height:16px}
