@@ -111,7 +111,7 @@
 
 /* قوائم Create 2D / Create 3D: مقيسة من DOM محرّرهم 2026-12-12 (1600×813).
    القائمة 148 و173 عرضًا، حشو 5، الصف 32 وارتفاع صفّهم 32 بميل 32. */
-.t70-shape-menu { min-width: 0; }
+.t70-shape-menu { min-width: 0; border: 0; box-sizing: border-box; }
 .t70-menu-2d { width: 148px; }
 .t70-menu-3d { width: 173px; }
 .t70-shape-menu button { height: 32px; padding: 0 10px; }
