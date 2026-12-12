@@ -321,13 +321,15 @@ body.right-hidden #topbar .tb-campair { display: none; }
 body { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 
 
-/* تتبّعهم: --letter-spacing .3px على مستوى الجذر، والقواعد تستهلكه مع بديل .3px للشريط والأزرار، وبديل 0 لعناوين
-   اللوحات. body عندهم يحسب normal، والشريط وما تحته يحسب .3px، فالمتغيّر يُعرَّف هنا ويُستهلك على #topbar. */
+/* تتبّعهم: --letter-spacing .3px يُعرَّف على الجذر ويُستهلك على body، فكل سطح يرثه - لا لوحة لوحدها. كان هنا على
+   #topbar فقط، وهذا خطأ: قياس 12 Dec على نصوص لوحة التعليقات أعطى فرقاً يساوي 0.3px لكل حرف بالضبط
+   ("Comments (0)" 72.73 مقابل 76.36، "No comments yet" 97.55 مقابل 102.05، نص 30 حرفاً 150.67 مقابل 159.67). */
 :root { --letter-spacing: .3px; }
+body { letter-spacing: var(--letter-spacing, .3px); }
 #topbar { letter-spacing: var(--letter-spacing, .3px); }
-/* أزرار الشريط والقوائم لا ترث التتبّع من ورقة الوكيل (letter-spacing: normal على عناصر النموذج)، فتُعاد الوراثة
-   لكل عناصر النموذج في الشريط مرة واحدة بدل سطر لكل زر. */
+/* عناصر النموذج لا ترث التتبّع من ورقة الوكيل (letter-spacing: normal عليها)، فتُعاد الوراثة مرة واحدة لكل السطوح. */
 #topbar button, #topbar select, #topbar input { letter-spacing: inherit; }
+button, input, select, textarea { letter-spacing: inherit; }
 
 /* their two side containers, measured on app.spline.design (file 9540da2d, Edit, 1280x720 dpr1):
    left header xDxdFW_container 0,0,319x44 padding 8 border-bottom 1px rgba(255,255,255,.05);
