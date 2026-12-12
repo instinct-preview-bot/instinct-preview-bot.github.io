@@ -1,6 +1,0 @@
-/* Chrome the panel header needs. The left toggle already owns body.left-hidden; these are its right-hand
-   twins, so hiding the inspector and hiding the sidebar are the same kind of change to the same grid. */
-
-body.right-hidden #work { grid-template-columns: 320px 1fr 0; }
-body.right-hidden #right { display: none; }
-body.left-hidden.right-hidden #work { grid-template-columns: 0 1fr 0; }
