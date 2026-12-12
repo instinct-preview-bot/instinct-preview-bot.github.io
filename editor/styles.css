@@ -288,7 +288,7 @@ body.right-hidden #topbar .tb-campair { display: none; }
   #topbar #mode-seg { left: 332px; width: 334px; }
   #topbar #toolbar-center { position: absolute; top: 8px; left: 678px; width: 334px; height: 28px; justify-content: center; }
   #topbar .right { left: 1024px; right: auto; width: 334px; }
-  #topbar .right .tb-presence { position: absolute; left: 71px; top: 2px; height: 24px; }   /* 1024+71 = their 1095 */
+  #topbar .right .tb-presence { position: absolute; left: 71px; top: 10px; height: 24px; }   /* 1024+71 = their 1095 */
   #topbar .right .tb-rightside { position: absolute; left: 119px; top: 0; }                /* 1024+119 = their 1143 */
 }
 #topbar .tb-headerbuttons { display: flex; align-items: center; gap: 8px; height: 28px; }
