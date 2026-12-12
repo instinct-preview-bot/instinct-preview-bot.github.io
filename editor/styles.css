@@ -221,10 +221,16 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 #toolbar-center .t70-insert { display: none; }
 /* Create 2D / Create 3D: في شريطهم ظاهران دائمًا 28×28 (قياس 2026-12-12)، لا يخضعان لقاعدة t70-insert */
 #toolbar-center .t70-shape { display: grid; width: 28px; height: 28px; place-items: center; }
+/* their bar marks only Create Text Object hideWhenCramped; ours uses the cramped flag the cluster already sets */
+#toolbar-center .t70-hide-when-cramped { display: grid; }
+body.inserts-off #toolbar-center .t70-hide-when-cramped { display: none; }
 body.right-hidden #toolbar-center .t70-insert { display: grid; }
 body.inserts-off #toolbar-center .t70-insert { display: none; }
 /* Create 2D / Create 3D: في شريطهم ظاهران دائمًا 28×28 (قياس 2026-12-12)، لا يخضعان لقاعدة t70-insert */
 #toolbar-center .t70-shape { display: grid; width: 28px; height: 28px; place-items: center; }
+/* their bar marks only Create Text Object hideWhenCramped; ours uses the cramped flag the cluster already sets */
+#toolbar-center .t70-hide-when-cramped { display: grid; }
+body.inserts-off #toolbar-center .t70-hide-when-cramped { display: none; }
 #perf-btn svg { width: 16px; height: 16px; }
 
 /* top bar: their measured geometry (title container, right-hand pair, zoom control) */
