@@ -218,8 +218,12 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 #show-inspector[hidden] { display: none; }
 /* أزرار الإدراج الأربعة تظهر فقط والمفتّش مخفيّ، كما في شريطهم */
 #toolbar-center .t70-insert { display: none; }
+/* Create 2D / Create 3D: في شريطهم ظاهران دائمًا 28×28 (قياس 2026-12-12)، لا يخضعان لقاعدة t70-insert */
+#toolbar-center .t70-shape { display: grid; width: 28px; height: 28px; place-items: center; }
 body.right-hidden #toolbar-center .t70-insert { display: grid; }
 body.inserts-off #toolbar-center .t70-insert { display: none; }
+/* Create 2D / Create 3D: في شريطهم ظاهران دائمًا 28×28 (قياس 2026-12-12)، لا يخضعان لقاعدة t70-insert */
+#toolbar-center .t70-shape { display: grid; width: 28px; height: 28px; place-items: center; }
 #perf-btn svg { width: 16px; height: 16px; }
 
 /* top bar: their measured geometry (title container, right-hand pair, zoom control) */
