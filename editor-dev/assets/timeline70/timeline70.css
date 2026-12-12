@@ -1,0 +1,88 @@
+/* timeline70: كل القواعد موسومة بنطاق .tl70 — بلا resets عامة ولا IDs متداخلة.
+   الرابط يُحقن من timeline.js (المملوك لهذه الميزة)؛ المنسّق قد ينقله لرابط static لاحقًا. */
+.tl70 { display: grid; grid-template-columns: 230px minmax(0, 1fr); grid-template-rows: 34px minmax(0, 1fr); height: 100%; background: var(--bg-panel, var(--bg-input)); color: var(--text, var(--text)); font-size: 12px; user-select: none; }
+.tl70 * { box-sizing: border-box; }
+.tl70-transport { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-bottom: 1px solid var(--border, var(--border)); min-height: 34px; }
+.tl70-transport .tl70-time { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; color: var(--text-dim, var(--text-dim)); background: var(--bg-input, var(--bg-input)); border-radius: 6px; padding: 3px 6px; }
+.tl70-transport .tl70-dur { width: 52px; background: var(--bg-input, var(--bg-input)); color: var(--text, var(--text)); border: 1px solid var(--border, var(--border)); border-radius: 6px; padding: 3px 6px; font-size: 12px; text-align: center; }
+.tl70-spacer { flex: 1; }
+.tl70-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 26px; padding: 0 6px; gap: 4px; background: none; border: none; border-radius: 6px; color: var(--text-dim, var(--text-dim)); cursor: pointer; font-size: 12px; }
+.tl70-btn:hover { background: var(--row-hover, var(--bg-panel2)); color: var(--text, var(--text)); }
+.tl70-btn.active { background: #243727; color: #41d97e; }
+.tl70-btn:disabled { opacity: 0.35; cursor: default; }
+.tl70-btn:disabled:hover { background: none; color: var(--text-dim, var(--text-dim)); }
+.tl70-btn svg { width: 15px; height: 15px; display: block; }
+
+.tl70-main { grid-column: 2; grid-row: 2; flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; }
+.tl70-ruler-wrap { height: 26px; position: relative; overflow: hidden; border-bottom: 1px solid var(--border, var(--border)); margin-inline-start: 270px; }
+.tl70-ruler { display: block; cursor: ew-resize; }
+.tl70-body { flex: 1; overflow: auto; position: relative; }
+.tl70-grid { display: grid; grid-template-columns: 270px 1fr; min-width: 100%; width: max-content; }
+.tl70-sidecol { position: sticky; inset-inline-start: 0; z-index: 5; background: var(--bg-panel, var(--bg-input)); border-inline-end: 1px solid var(--border, var(--border)); }
+.tl70-lanescol { position: relative; }
+
+.tl70-tlhead { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; color: var(--text-dim, var(--text-dim)); font-weight: 600; font-size: 11.5px; }
+.tl70-tlrow { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 6px; margin: 0 6px; color: var(--text-dim, var(--text-dim)); cursor: pointer; }
+.tl70-tlrow:hover { background: var(--row-hover, var(--bg-panel2)); }
+.tl70-tlrow.active { background: var(--bg-panel2, var(--bg-panel2)); color: var(--text, var(--text)); }
+
+.tl70-grow, .tl70-lane-grow { height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 10px; cursor: pointer; color: var(--text, var(--text)); }
+.tl70-grow .tl70-chev { width: 12px; color: var(--text-dim, var(--text-dim)); font-size: 9px; }
+.tl70-grow.orphan { color: var(--text-dim, var(--text-dim)); font-style: italic; }
+.tl70-prow, .tl70-lane { height: 30px; display: flex; align-items: center; }
+.tl70-prow { gap: 6px; padding: 0 10px 0 26px; color: var(--text-dim, var(--text-dim)); }
+.tl70-prow .tl70-pname { min-width: 58px; }
+.tl70-chip { display: flex; align-items: center; gap: 3px; background: var(--bg-input, var(--bg-input)); border: 1px solid var(--border, var(--border)); border-radius: 6px; padding: 2px 5px; font-size: 10.5px; }
+.tl70-chip b { font-weight: 600; color: var(--text-dim, var(--text-dim)); }
+.tl70-chip input { width: 44px; background: none; border: none; outline: none; color: var(--text, var(--text)); font-size: 11.5px; text-align: end; }
+.tl70-chip.keyed { border-color: #41d97e; }
+
+.tl70-lane { position: relative; border-bottom: 1px solid #232529; cursor: ew-resize; }
+.tl70-spanbar { position: absolute; top: 8px; height: 10px; border-radius: 5px; background: rgba(0,0,0,.1); pointer-events: none; }
+.tl-key { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; padding: 0; border: none; border-radius: 2.5px; background: var(--text-dim); transform: rotate(45deg); cursor: grab; }
+.tl-key:hover { background: var(--text); }
+.tl-key.selected { background: #41d97e; }
+
+.tl70-playhead { position: absolute; top: 0; bottom: 0; width: 1.5px; background: #41d97e; pointer-events: none; z-index: 6; }
+.tl70-playhead-label { position: absolute; top: 2px; transform: translateX(-50%); background: #41d97e; color: var(--sp-root-bg); font-size: 10.5px; font-weight: 600; border-radius: 4px; padding: 1px 5px; pointer-events: none; z-index: 7; font-variant-numeric: tabular-nums; }
+
+.tl70-animate-wrap { position: sticky; inset-inline-start: 0; padding: 8px 10px; border-top: 1px solid var(--border, var(--border)); background: var(--bg-panel, var(--bg-input)); }
+.tl70-animate-btn { width: 100%; background: var(--bg-input, var(--bg-input)); border: 1px solid var(--border, var(--border)); color: var(--text, var(--text)); border-radius: 8px; padding: 7px; cursor: pointer; font-size: 12.5px; }
+.tl70-animate-btn:disabled { opacity: 0.4; cursor: default; }
+.tl70-menu { position: fixed; z-index: 80; background: var(--bg-panel2, var(--bg-panel2)); border: 1px solid var(--border, var(--border)); border-radius: 9px; padding: 4px; min-width: 180px; box-shadow: 0 8px 24px rgba(0,0,0,.5); display: flex; flex-direction: column; }
+.tl70-menu button { display: flex; align-items: center; gap: 8px; background: none; border: none; color: var(--text, var(--text)); text-align: start; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+.tl70-menu button:hover { background: var(--row-hover, var(--bg-panel2)); }
+.tl70-menu button:disabled { color: var(--text-dim, var(--text-dim)); opacity: 0.5; cursor: default; }
+.tl70-menu button:disabled:hover { background: none; }
+.tl70-menu .tl70-menu-sep { height: 1px; background: var(--border, var(--border)); margin: 4px 6px; }
+.tl70-menu .tl70-menu-head { padding: 5px 10px; color: var(--text-dim, var(--text-dim)); font-size: 11px; font-weight: 600; }
+
+.tl70-curves { display: block; cursor: crosshair; }
+.tl70-empty { padding: 18px 14px; color: var(--text-dim, var(--text-dim)); }
+
+.tl70-list { grid-column: 1; grid-row: 1 / 3; overflow: auto; border-inline-end: 1px solid var(--border); }
+
+.tl70-grid { min-height: 100%; }
+.tl70-sidecol { display: flex; flex-direction: column; }
+.tl70-animate-wrap { margin-top: auto; }
+/* One property chip per lane; family labels do not consume a lane. */
+.tl70-lane-grow { height: 26px; }
+.tl70-prow { position: relative; display: grid; grid-template-columns: 1fr; grid-auto-rows: 30px; height: auto; gap: 0; }
+.tl70-prow .tl70-pname { position: absolute; left: 26px; top: 7px; }
+.tl70-prow .tl70-chip { margin-left: 64px; align-self: center; }
+/* Measured timeline-list header and selected-row geometry. */
+.tl70-tlhead { height: 48px; padding: 6px 12px; font-weight: 400; font-size: 11.5px; }
+.tl70-tlrow { height: 32px; margin: 0 12px; padding: 5px 12px; }
+.tl70-tlrow.active { background: #494949; }
+
+.tl70-animate-wrap.has-chip { display: flex; align-items: center; gap: 6px; padding: 4px; background: var(--bg-panel2, #25272c); border-radius: 10px; }
+.tl70-animate-wrap.has-chip .tl70-animate-btn { width: auto; flex: 0 0 auto; min-width: 100px; }
+.tl70-animate-chip { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 0 6px; color: var(--text-dim, var(--text-dim)); font-size: 12px; }
+.tl70-animate-chip svg { width: 15px; height: 15px; flex: none; }
+.tl70-animate-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl70-transport .tl70-dur{width:88px;min-width:88px}
+
+.tl70-window-notice679{flex:none;white-space:normal;overflow-wrap:anywhere;max-width:100%;padding:5px 10px;color:#edc986;background:#24211b;font:11px/1.4 system-ui;z-index:8}
+.tl70-window-notice679[hidden]{display:none}
+/* Long interpolation menus must stay reachable from the actual curve entry. */
+.tl70-menu { max-height: calc(100vh - 24px); overflow-y: auto; }
