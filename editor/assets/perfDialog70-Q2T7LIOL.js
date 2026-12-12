@@ -15,7 +15,7 @@ import"./chunk-WOT6VMZA.js";var S=t=>/Geometry$/.test(t)||/Geometry/.test(t),y=t
 .p70-estimate{margin:0 0 0 11px;font-weight:500;font-size:12.87px;line-height:16px;color:rgba(255,255,255,.95);display:flex;align-items:center;gap:4px}
 .p70-dot{width:8px;height:8px;border-radius:4px;background:rgb(0,163,118);display:inline-block}
 .p70-sub{margin:0 0 0 11px;font-weight:400;font-size:11px;line-height:16px;color:rgba(255,255,255,.6);height:16px}
-.p70-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0 12px}
+.p70-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 6px 12px 7px}
 .p70-pill{background:rgba(255,255,255,.03);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .p70-ring{width:88px;height:88px;border-radius:44px;background:rgba(0,163,118,.08);display:flex;align-items:center;
   justify-content:center;font-weight:400;font-size:14px;line-height:16px;color:rgb(56,226,179)}
