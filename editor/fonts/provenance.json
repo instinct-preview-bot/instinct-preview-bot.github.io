@@ -1,0 +1,51 @@
+{
+  "directory": "src/ui/fonts",
+  "licence": {
+    "file": "OFL.txt",
+    "name": "SIL Open Font License 1.1",
+    "copyright": "Copyright 2021 The Spline Sans Project Authors (https://github.com/SorkinType/SplineSans)"
+  },
+  "note": "Written 12 December 2026 to close the provenance gap on the faces that arrived with replay commit 8b35f92 with no recorded source. Hashes are of the files in this directory; each claim below was checked against the package contents, not assumed.",
+  "faces": [
+    {
+      "file": "spline-sans-latin-ext.woff2",
+      "bytes": 21112,
+      "sha256": "2c2e7ddfe8d6b0b445d29f0f73a8fe8fe2893d5c561fbe98644eda47a9a20f7f",
+      "provenance": "@fontsource-variable/spline-sans 5.3.1, files/spline-sans-latin-ext-wght-normal.woff2",
+      "check": "sha256 identical to the packaged file (npm pack @fontsource-variable/spline-sans@5.3.1)",
+      "used_by": "src/ui/styles.css @font-face 'Spline Sans', latin-ext unicode-range"
+    },
+    {
+      "file": "spline-sans-latin.woff2",
+      "bytes": 57984,
+      "sha256": "64513365c2d82a4ba56470e830577247342ffbf54ed8dc8df011957db5d65a9e",
+      "provenance": "@fontsource-variable/spline-sans 5.3.1, files/spline-sans-latin-wght-normal.woff2",
+      "check": "sha256 identical to the packaged file (npm pack @fontsource-variable/spline-sans@5.3.1)",
+      "used_by": "src/ui/styles.css @font-face 'Spline Sans', latin unicode-range"
+    },
+    {
+      "file": "spline-sans-static-light.woff2",
+      "bytes": 31760,
+      "sha256": "f2c3d7f4b1118b2c1e8d28b1c4fa9817e098f4ce785c523f519933e00a5e1ef3",
+      "provenance": "unrecorded",
+      "check": "not present in @fontsource/spline-sans 5.3.1 (sha256 differs from latin-300/400/500-normal.woff2); not present in @fontsource-variable/spline-sans 5.3.1",
+      "used_by": "no @font-face in the tree references it; scripts/build-dist.mjs copies this directory into dist, so it ships unused"
+    },
+    {
+      "file": "spline-sans-static-medium.woff2",
+      "bytes": 32640,
+      "sha256": "ab0a9759bd8c5b5c0f7f2c856c5bec392fcc41197a65dc31fca57c1120a5a9ba",
+      "provenance": "unrecorded",
+      "check": "not present in @fontsource/spline-sans 5.3.1 (sha256 differs from latin-300/400/500-normal.woff2); not present in @fontsource-variable/spline-sans 5.3.1",
+      "used_by": "no @font-face in the tree references it; scripts/build-dist.mjs copies this directory into dist, so it ships unused"
+    },
+    {
+      "file": "spline-sans-static-regular.woff2",
+      "bytes": 31792,
+      "sha256": "b8ebe19ae8fd9dfac51ab7cd6b2ad7d5d21543797476d05dc18b643cc56556f1",
+      "provenance": "unrecorded",
+      "check": "not present in @fontsource/spline-sans 5.3.1 (sha256 differs from latin-300/400/500-normal.woff2); not present in @fontsource-variable/spline-sans 5.3.1",
+      "used_by": "no @font-face in the tree references it; scripts/build-dist.mjs copies this directory into dist, so it ships unused"
+    }
+  ]
+}
