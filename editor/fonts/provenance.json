@@ -1,0 +1,36 @@
+{
+  "directory": "src/ui/fonts",
+  "licence": {
+    "file": "OFL.txt",
+    "name": "SIL Open Font License 1.1",
+    "copyright": "Copyright 2021 The Spline Sans Project Authors (https://github.com/SorkinType/SplineSans)"
+  },
+  "note": "Written 12 December 2026 to close the provenance gap on the faces that arrived with replay commit 8b35f92 with no recorded source. Hashes are of the files in this directory; each claim below was checked against the package contents, not assumed.",
+  "faces": [
+    {
+      "file": "spline-sans-latin-ext.woff2",
+      "bytes": 21112,
+      "sha256": "2c2e7ddfe8d6b0b445d29f0f73a8fe8fe2893d5c561fbe98644eda47a9a20f7f",
+      "provenance": "@fontsource-variable/spline-sans 5.3.1, files/spline-sans-latin-ext-wght-normal.woff2",
+      "check": "sha256 identical to the packaged file (npm pack @fontsource-variable/spline-sans@5.3.1)",
+      "used_by": "src/ui/styles.css @font-face 'Spline Sans', latin-ext unicode-range"
+    },
+    {
+      "file": "spline-sans-latin.woff2",
+      "bytes": 57984,
+      "sha256": "64513365c2d82a4ba56470e830577247342ffbf54ed8dc8df011957db5d65a9e",
+      "provenance": "@fontsource-variable/spline-sans 5.3.1, files/spline-sans-latin-wght-normal.woff2",
+      "check": "sha256 identical to the packaged file (npm pack @fontsource-variable/spline-sans@5.3.1)",
+      "used_by": "src/ui/styles.css @font-face 'Spline Sans', latin unicode-range"
+    }
+  ],
+  "removed": {
+    "date": "12 December 2026",
+    "files": [
+      "spline-sans-static-light.woff2",
+      "spline-sans-static-medium.woff2",
+      "spline-sans-static-regular.woff2"
+    ],
+    "why": "no @font-face in the tree named them, their sha256 matched no package we could find (@fontsource/spline-sans 5.3.1 and @fontsource-variable/spline-sans 5.3.1 both checked), and they shipped only because build-dist.mjs copies this directory. Unused, unrecorded and shipping is the worst of the three states; removing them changes nothing on screen."
+  }
+}
