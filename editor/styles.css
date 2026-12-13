@@ -369,7 +369,13 @@ button, input, select, textarea { font-family: inherit; }
    anything else; what to do when the row does not fit is a separate question (the four create controls their bar hides
    below its own threshold), not something this rule can answer by moving things on top of each other. */
 @media (max-width: 1599px) {
-  #topbar .right { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+  /* The camera pair is a child of #topbar, not of .right, and it is pinned to right:12 - so .right has to RESERVE its
+     space or the two tile on top of each other. 233 = 12 (bar padding) + 209 (Hide Inspector 28 + gap 8 + select 173,
+     their measured widths) + 12 (the gap between the two groups). With the space reserved the right row no longer fits
+     beside the four create controls at 1280, the bar's own overflow measurement sees it, and the cramped rule hides them -
+     which is the order the two rules have to act in. Measured at 1280: before this, Performance's centre hit Hide
+     Inspector and Share's and Export's hit the camera select. */
+  #topbar .right { right: 233px; display: flex; flex-direction: row; align-items: center; gap: 12px; }
   #topbar .right .tb-presence { order: 1; }
   #topbar .right .tb-rightside { order: 2; }
   #topbar .right .tb-campair { position: static; right: auto; order: 3; }
