@@ -359,3 +359,16 @@ button, input, select, textarea { letter-spacing: inherit; }
    on build f93d2cae4f with a computed-style walk over every visible control: 20 inputs in the inspector computed Arial
    while the panel around them computed its own face. One rule for the whole app, not one per surface. */
 button, input, select, textarea { font-family: inherit; }
+
+/* 13 Dec, measured in a 1280x720 iframe of our own page: .tb-campair is absolutely pinned at right:12 while .tb-rightside
+   (zoom, Performance, Share, Export) stays in flow, so at every width below the 1600 block the pair is drawn ON TOP of
+   those three. Hit tests at 1280 before this rule: Performance's centre -> Hide Inspector, Share's and Export's centres ->
+   the camera select. Below 1600 the three groups now sit in one row, in their order, so nothing can be painted over
+   anything else; what to do when the row does not fit is a separate question (the four create controls their bar hides
+   below its own threshold), not something this rule can answer by moving things on top of each other. */
+@media (max-width: 1599px) {
+  #topbar .right { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+  #topbar .right .tb-presence { order: 1; }
+  #topbar .right .tb-rightside { order: 2; }
+  #topbar .right .tb-campair { position: static; right: auto; order: 3; }
+}
