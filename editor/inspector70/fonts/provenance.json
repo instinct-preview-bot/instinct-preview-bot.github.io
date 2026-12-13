@@ -4,5 +4,5 @@
   "integrity": "sha512-a0EVY1u6qvI5uk66ImOKbh3QD8y3LtMpuqMMyN4OB9eJwivKPXNTn8rJUB+YLrJ5LxS85vqSmG1xeYG/mF8MDw==",
   "license": "OFL-1.1",
   "download": "npm pack --ignore-scripts",
-  "status": "independently distributed font, not extracted from Spline; was wired into src/ui/inspector70/inspector.css as a private family (InspectorSpline70) from 11 December 2026; that family was removed on 12 December 2026 and the inspector now inherits the app family "Spline Sans", so this file is no longer loaded"
+  "status": "independently distributed font, not extracted from Spline; not wired into editor yet"
 }

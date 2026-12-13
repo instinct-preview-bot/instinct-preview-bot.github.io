@@ -1,1 +1,0 @@
-function t(){if(typeof document>"u"||document.getElementById("toolbar70-css"))return;let e=document.createElement("link");e.id="toolbar70-css",e.rel="stylesheet",e.href=new URL("./toolbar70.css",import.meta.url),document.head.appendChild(e)}export{t as a};
