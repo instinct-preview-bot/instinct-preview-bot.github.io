@@ -354,3 +354,8 @@ button, input, select, textarea { letter-spacing: inherit; }
    live build 91b186b070: our Share and Export computed font-family Arial, line-height normal, against their
    Spline Sans and 16px. The tabs escaped it because #mode-seg button names the family itself. */
 #topbar button, #topbar select, #topbar input { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, Arial, sans-serif; }
+/* Swept 13 Dec: the same defect the topbar rule above fixes, everywhere else. Form controls do not inherit
+   font-family, so any button, input or select whose own rule did not name a family resolved to the UA default. Measured
+   on build f93d2cae4f with a computed-style walk over every visible control: 20 inputs in the inspector computed Arial
+   while the panel around them computed its own face. One rule for the whole app, not one per surface. */
+button, input, select, textarea { font-family: inherit; }
