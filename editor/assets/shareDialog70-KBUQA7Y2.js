@@ -4,18 +4,17 @@ import"./chunk-WOT6VMZA.js";var c=`
   border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.45);color:rgba(255,255,255,.95);font-size:11px;
   font-family:'Spline Sans',system-ui,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;overflow:hidden}
-.share70-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 0}
-.share70-title{margin:0;flex:1;font-weight:500;font-size:14px;line-height:24px;color:rgba(255,255,255,.95);height:24px}
-.share70-x{width:16px;height:16px;padding:0;border:0;background:none;color:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center}
+.share70-head{display:flex;align-items:center;justify-content:space-between;padding:16px}
+.share70-title{margin:0;flex:1;width:100%;padding-right:16px;box-sizing:border-box;font-weight:500;font-size:14px;line-height:24px;color:rgba(255,255,255,.95);height:24px}
+.share70-x{position:absolute;top:13px;right:16px;width:16px;height:16px;padding:0;border:0;background:none;color:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center}
 .share70-x:hover{color:#fff}
-.share70-tabs{display:flex;gap:8px;padding:16px 16px 0;box-sizing:border-box}
-.share70-tab{height:32px;flex:none;width:175.6px;padding:8px;border:0;border-radius:6px;background:none;color:rgba(255,255,255,.7);font-weight:400;font-size:11px;line-height:16px;
+.share70-tabs{display:flex;gap:12px;padding:0 16px 9px;box-sizing:border-box}
+.share70-tab{height:32px;flex:1 1 auto;min-width:0;padding:8px;border:0;border-radius:6px;background:none;color:rgba(255,255,255,.7);font-weight:400;font-size:11px;line-height:16px;
   display:flex;align-items:center;gap:8px;flex:1;justify-content:center}
 .share70-tab[aria-selected="true"]{background:rgba(255,255,255,.03)}
-.share70-tab[role="tab"]:last-child{width:183.4px}
 .share70-tab:hover{color:#fff}
-.share70-body{padding:0 16px;display:flex;flex-direction:column}
-.share70-linkrow{display:flex;gap:8px;margin-top:25px}
+.share70-body{padding:0 16px 16px;display:flex;flex-direction:column}
+.share70-linkrow{display:flex;gap:8px;margin-top:16px}
 .share70-url{flex:1;height:32px;padding:4px 8px;border:0;border-radius:6px;background:rgba(255,255,255,.03);
   color:rgba(255,255,255,.7);font-weight:400;font-size:11px;line-height:16px;outline:none;box-sizing:border-box;min-width:0}
 .share70-copy{height:32px;width:94px;flex:none;padding:0 16px;border:0;border-radius:6px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);
@@ -25,8 +24,8 @@ import"./chunk-WOT6VMZA.js";var c=`
   color:rgba(255,255,255,.7);font-weight:400;font-size:11px;line-height:16px;outline:none;appearance:none;width:100%}
 .share70-vis option{background:rgb(26,26,26);color:rgba(255,255,255,.8);font-size:11px}
 .share70-hr{border:0;height:1px;background:rgba(255,255,255,.05);margin:16px -16px 0}
-.share70-hr--in{margin:0}
-.share70-invite{display:flex;flex-direction:column;padding:0}
+.share70-hr--in{margin:20px 0}
+.share70-invite{display:flex;flex-direction:column;padding:0;margin-top:16px}
 .share70-invbox{position:relative;height:80px;border-radius:6px;background:rgba(255,255,255,.03);box-sizing:border-box}
 .share70-invleft{position:absolute;left:12px;top:24px;display:flex;flex-direction:column;gap:4px;width:182px}
 .share70-ph{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -38,12 +37,13 @@ import"./chunk-WOT6VMZA.js";var c=`
 .share70-inviterow{position:absolute;right:0;top:16px;display:flex;align-items:flex-start;gap:8px}
 .share70-invite-btn{min-width:94px;height:32px;padding:4px 16px;border:0;border-radius:6px;background:rgba(255,255,255,.2);color:#fff;font-weight:400;font-size:11px;line-height:16px}
 [data-inert]{opacity:.5;cursor:default}
-.share70-owner{display:flex;align-items:center;gap:8px;padding:32px 0 24px}
+.share70-owner{display:flex;align-items:center;gap:8px;margin-top:12px;height:32px;box-sizing:border-box}
 .share70-avatar{width:24px;height:24px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;
   font-weight:500;font-size:11px;line-height:24px;text-align:center;flex:none}
 .share70-name{font-weight:400;font-size:11px;line-height:16px;color:rgba(255,255,255,.95)}
 .share70-badge{font-weight:400;font-size:8px;line-height:9.2px;color:rgba(255,255,255,.6);background:rgba(255,255,255,.05);border-radius:26px;padding:4px 8px}
-.share70-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:32.7px 13px 29.3px}
+.share70-foot{display:flex;align-items:center;justify-content:space-between;gap:0;padding:12px;box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.05);border-radius:12px;background:rgba(255,255,255,.03)}
 .share70-seats{font-weight:400;font-size:11px;line-height:16px;color:rgba(255,255,255,.95)}
 .share70-subl{font-weight:400;font-size:11px;line-height:12.6px;color:rgba(255,255,255,.6);margin-top:6.3px;width:100%}
 .share70-up{min-width:76.7px;height:32px;padding:4px 16px;border:0;border-radius:6px;background:rgb(82,103,255);color:#fff;font-weight:400;font-size:11px;line-height:16px}

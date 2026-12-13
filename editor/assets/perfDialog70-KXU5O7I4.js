@@ -15,7 +15,8 @@ import"./chunk-WOT6VMZA.js";var S=t=>/Geometry$/.test(t)||/Geometry/.test(t),y=t
 .perf70-estimate{margin:0 0 0 11px;font-weight:500;font-size:12.87px;line-height:16px;color:rgba(255,255,255,.95);display:flex;align-items:center;gap:4px}
 .perf70-dot{width:8px;height:8px;border-radius:4px;background:rgb(0,163,118);display:inline-block}
 .perf70-sub{margin:0 0 0 11px;font-weight:400;font-size:11px;line-height:16px;color:rgba(255,255,255,.6);height:16px}
-.perf70-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 6px 12px 7px}
+/* \u062D\u0634\u0648 \u0623\u0641\u0642\u064A 7+7: (401 \u2212 14 \u2212 8)/2 = 189.5 \u0643\u0645\u0627 \u0642\u064A\u0633 \u0639\u0646\u062F\u0647\u0645 */
+.perf70-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 7px}
 .perf70-pill{background:rgba(255,255,255,.03);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .perf70-ring{width:88px;height:88px;border-radius:44px;background:rgba(0,163,118,.08);display:flex;align-items:center;
   justify-content:center;font-weight:400;font-size:14px;line-height:16px;color:rgb(56,226,179)}
@@ -34,7 +35,8 @@ import"./chunk-WOT6VMZA.js";var S=t=>/Geometry$/.test(t)||/Geometry/.test(t),y=t
 .perf70-mlabel{width:118.3px;flex:none;font-weight:400;font-size:11px;line-height:16px;color:rgba(255,255,255,.6)}
 .perf70-mval{flex:1;height:24px;line-height:24px;padding:0 8px;border-radius:6px;background:rgba(255,255,255,.03);
   color:rgba(255,255,255,.7);font-weight:400;font-size:11px;line-height:24px;box-sizing:border-box}
-.perf70-foot{display:flex;gap:8px;padding:14px 12px 12px}
+/* 13+23+12+1 = 49 \u0643\u0645\u0627 \u0642\u064A\u0633 \u0639\u0646\u062F\u0647\u0645 (14 \u0643\u0627\u0646 50 \u064812 \u0643\u0627\u0646 48) */
+.perf70-foot{display:flex;gap:8px;padding:13px 12px 12px}
 .perf70-btn{flex:1;height:24px;border:0;border-radius:6px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);
   font-weight:500;font-size:11px;line-height:12.65px;padding:4px 8px}
 .perf70-btn:hover{background:rgba(255,255,255,.14);color:#fff}

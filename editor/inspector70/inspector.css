@@ -6,11 +6,16 @@
 @font-face { font-family: InspectorSpline70; src: url(../fonts/SplineSans_Medium-s.p.2jwexduwiyum_-6862581d.woff2) format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
 /* Inspector-only Dark tokens measured from the supplied reference PNG. */
 .inspector70 { --i70-panel: var(--inspector-panel, var(--sp-menu-bg)); --i70-input: var(--inspector-input, var(--bg-input)); --i70-border: var(--inspector-border, var(--bg-input)); color: var(--text); background: var(--i70-panel); font: 11px/12.65px InspectorSpline70, system-ui, sans-serif; min-height: 100%; }
-.inspector70 > .rsec { border-bottom: 1px solid var(--i70-border); }
-.inspector70 .rsec > header { padding: 14px 12px 10px; min-height: 42px; gap: 6px; font: 500 11px/12.65px InspectorSpline70, system-ui, sans-serif; color: var(--text); outline: none; }
+.inspector70 > .rsec { border-bottom: 1px solid var(--i70-border); padding-top: 16px; }
+/* measured on their 2.0.237: the section header is 205 wide, inset 12 from the section's left edge and 16 from its top,
+   exactly 16 tall, title 55 wide, 4 px gap, a 146 wide attachment area at +59, and the 16x16 chevron right-aligned at
+   +189. The first row sits 11 px below the header. */
+.inspector70 .rsec > header { margin: 0 12px; padding: 0; height: 16px; min-height: 16px; gap: 4px; color: var(--text); outline: none;
+  font: 500 11px/12.65px InspectorSpline70, system-ui, sans-serif; }
 .inspector70 .rsec > header:focus-visible { box-shadow: inset 0 0 0 1px #54b8fb; }
-.inspector70 .rsec > header .chev { color: #888; font-size: 14px; }
-.inspector70 .rsec .body { padding: 0 12px 15px; }
+.inspector70 .rsec > header .chev { margin-left: auto; color: #888; font-size: 14px; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; flex: none; }
+.inspector70 .rsec > header > span:first-child { width: 55px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inspector70 .rsec .body { padding: 11px 12px 15px; }
 .inspector70 .rsec.closed .body { display: none; }
 .inspector70 .insp-row { min-height: 24px; padding: 0; gap: 4px; font: 11px/12.65px InspectorSpline70, system-ui, sans-serif; color: var(--text-dim); }
 /* 10 Dec: their row box is 24 tall on a 28 pitch with computed margin 0 on both sides, so the 4px between boxes is the

@@ -1,7 +1,13 @@
 /* Assets panel. Every number here is measured on their editor
    (app.spline.design file 27ef2673, 1280x720, dpr 1, dark theme) and listed
    in the report table. No value is guessed; the two tokens that could not be
-   read are named in the report as unmeasured and are not used here. */
+   read are named in the report as unmeasured and are not used here.
+
+   Every state below carries its source: the rule it was read from in their shipped CSS,
+   resolved against their own token values on their page. Removed 12 Dec for having no
+   source and put back the same night with one, except the search field's focus ring
+   (#2b99ff): their search field has no ring, its focus only returns the background to
+   --color-input-bg, so the ring stays out. */
 
 #left #assetsPanel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 #left .as70-root { display: flex; flex-direction: column; height: 100%; min-height: 0;
@@ -17,12 +23,14 @@
   align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px;
   border: 0; border-radius: 6px; background: rgba(255, 255, 255, .05);
   color: rgba(255, 255, 255, .7); font: inherit; cursor: pointer; overflow: hidden; }
-#left .as70-select:hover { background: rgba(255, 255, 255, .09); }
+#left .as70-select:hover { background: #ffffff17; } /* _6HTKhG_trigger:hover:not([data-disabled]) */
+#left .as70-select[data-disabled] { opacity: .5; } /* _6HTKhG_trigger[data-disabled] */
 #left .as70-select > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 #left .as70-select-icon { display: block; width: 16px; height: 16px; flex: none;
   color: #fff; opacity: .4; }
 #left .as70-select-icon svg { display: block; width: 6px; height: 3px; margin: 6.5px auto 0; }
 
+#left .as70-manage:hover { background: #ffffff1f; } /* UM6tdq_emphasized:hover:enabled -> elevation-4 */
 #left .as70-manage { height: 32px; box-sizing: border-box; padding: 4px 8px; border: 0;
   border-radius: 6px; background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .7);
   font: inherit; line-height: 16px; cursor: default; }
@@ -33,10 +41,10 @@
   padding: 4px 8px 4px 32px; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .05);
   color: rgba(255, 255, 255, .95); font: inherit; line-height: 16px; outline: none;
   appearance: none; }
+#left .as70-search input:hover { background: #ffffff17; } /* A9YJoG_input input:hover -> --color-input-bg-hover */
+#left .as70-search input:focus:hover { background: #ffffff0d; } /* A9YJoG_input input:focus:hover -> --color-input-bg */
 #left .as70-search input::placeholder { color: rgba(255, 255, 255, .52); }
 #left .as70-search input::-webkit-search-cancel-button { display: none; }
-#left .as70-search input:hover { background: rgba(255, 255, 255, .09); }
-#left .as70-search input:focus { box-shadow: inset 0 0 0 1px #2b99ff; }
 #left .as70-search-icon { position: absolute; left: 8px; top: 8px; width: 16px; height: 16px;
   display: flex; color: #fff; opacity: .6; pointer-events: none; }
 #left .as70-search-icon svg { display: block; width: 16px; height: 16px; }
@@ -46,28 +54,34 @@
 
 #left .as70-sec { position: relative; padding: 16px 12px; }
 #left .as70-sec:not(:last-child) { border-bottom: 1px solid rgba(255, 255, 255, .05); }
-#left .as70-head { display: flex; align-items: center; gap: 4px; height: 16px; }
+#left .as70-head { height: 16px; }
+#left .as70-head1, #left .as70-head2 { height: 16px; }
+#left .as70-headrow { display: flex; align-items: center; gap: 4px; height: 16px; }
 #left .as70-title { color: rgba(255, 255, 255, .92); font-weight: 500; line-height: 16px; }
 #left .as70-attach { flex: 1 1 0%; display: flex; align-items: center;
   justify-content: space-between; min-width: 0; }
 #left .as70-attach-group { display: flex; align-items: center; gap: 4px; }
+#left .as70-att:hover { opacity: 1; } /* cKu_Mq_attachmentButton:hover */
 #left .as70-att { width: 16px; height: 16px; padding: 0; border: 0; background: none;
   color: rgba(255, 255, 255, .95); opacity: .6; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; }
-#left .as70-att:hover { opacity: 1; }
 #left .as70-att svg { display: block; width: 16px; height: 16px; }
 
 #left .as70-items:not(:empty) { margin-top: 11px; }
 
 /* ---------- one asset row ---------- */
-#left .as70-itemwrap { position: relative; padding: 2px 0; }
+#left .as70-rowouter { padding: 2px 0; }
+#left .as70-rowcontainer { position: relative; }
+#left .as70-rowbox { height: 32px; }
+#left .as70-item:hover { background: #ffffff17; } /* REwpFq_container:hover -> --color-input-bg-hover */
+#left .as70-item:focus { outline: none; } /* REwpFq_container:focus */
 #left .as70-item { box-sizing: border-box; width: 100%; height: 32px; display: flex;
   align-items: center; padding-left: 8px; padding-right: 4px; border: 0; border-radius: 6px;
   background: rgba(255, 255, 255, .05); color: inherit; font: inherit; text-align: start;
   cursor: default; }
-#left .as70-item:hover { background: rgba(255, 255, 255, .09); }
 #left .as70-slot { width: 24px; height: 24px; flex: none; }
-#left .as70-thumb { width: 24px; height: 24px; border-radius: 4px; overflow: hidden;
+#left .as70-thumb { width: 24px; height: 24px; }
+#left .as70-thumbimg { width: 24px; height: 24px; border-radius: 4px; overflow: hidden;
   background-color: rgba(0, 0, 0, .2); background-position: 50% center; background-size: cover; }
 #left .as70-thumb img { display: block; width: 100%; height: 100%; }
 #left .as70-swatchslot { width: 24px; height: 16px; flex: none; }
@@ -81,19 +95,23 @@
   color: #fff; opacity: 0; cursor: pointer; position: relative; right: -2px;
   display: inline-flex; align-items: center; justify-content: center; }
 #left .as70-item:hover .as70-opt { opacity: .4; }
-#left .as70-opt:hover { opacity: 1; }
+#left .as70-opt:hover { opacity: 1; } /* REwpFq_icons > :hover */
 #left .as70-opt svg { display: block; width: 16px; height: 16px; }
 
 #left .as70-close { position: absolute; top: 2px; bottom: 2px; right: -12px; width: 12px;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
   border-radius: 6px 0 0 6px; color: rgba(255, 255, 255, .52); opacity: 0; cursor: pointer; }
-#left .as70-itemwrap:hover .as70-close { opacity: 1; }
+#left .as70-rowcontainer:hover .as70-close { opacity: 1; } /* mSxZ0W_container:hover .mSxZ0W_close */
 #left .as70-close:hover { background: #fd5b5d; color: #fff; opacity: 1; }
 #left .as70-close svg { display: block; width: 16px; height: 16px; position: absolute; }
 
 #left .as70-noresults { padding: 12px; text-align: center; color: rgba(255, 255, 255, .52); }
 
 /* ---------- menus (measured box: 200 wide, radius 10, padding 4, bg #252525) ---------- */
+/* Accepted rounding, 10 Dec, not a defect: their section menu measures 200x57.28 with items 24.64,
+   ours 200x57.31 with items 24.66; their row menu 140.56 vs ours 140.63. Sub-pixel line-height,
+   left as is on purpose rather than chased. Their separators carry margin 8px 12px (computed), so
+   each separator block is 17px and the row menu totals 140.56 in their editor. */
 .as70-menu { position: fixed; z-index: 300; width: 200px; box-sizing: border-box;
   padding: 4px; border-radius: 10px; background: #252525;
   box-shadow: 0 4px 12px 0 rgba(0, 0, 0, .075), inset 0 0 0 1px rgba(255, 255, 255, .1);
@@ -101,13 +119,61 @@
 .as70-menu[hidden] { display: none; }
 .as70-menuitem { display: flex; align-items: center; justify-content: space-between;
   width: 100%; box-sizing: border-box; padding: 6px 12px; border: 0; border-radius: 6px;
-  background: none; color: inherit; text-align: start;
-  /* measured: their item is 192x24.66, so a 12.66 line box plus the 6+6 padding. `font: inherit` took the
-     panel's 18.84 line-height and made our item 30.84 tall and the menu 69.69 instead of 57.31. */
-  font: inherit; font-size: 11px; line-height: 12.66px;
+  background: none; color: inherit; font: inherit; text-align: start;
   white-space: nowrap; cursor: default; }
 .as70-menuitem:hover { color: #fff; background: rgba(255, 255, 255, .1); }
 .as70-menuitem.is-checked { background: rgba(255, 255, 255, .1); color: #fff; }
-/* measured on theirs: the Row Options menu is 200x140.63 with four items at 24.66 and two separators 168x1 at 8px 12px.
-   With margin 0 the same menu measured 200x108.63 - the separators contributed 1px each and no gap. */
 .as70-separator { height: 1px; margin: 8px 12px; background: rgba(255, 255, 255, .05); }
+
+/* Their library listbox, measured live: 303 x 32.64 at (trigger x - 2, trigger y), radius 10,
+   padding 4, bg #252525; the one checked option 295 x 24.64, padding 6px 12px, radius 6,
+   background rgba(255,255,255,.1), white text (_6HTKhG_item[data-highlighted] sets
+   --color-text-opaque). Height comes from the padding, not a fixed number. */
+.as70-listbox { position: fixed; z-index: 300; width: 303px; box-sizing: border-box;
+  padding: 4px; border-radius: 10px; background: #252525;
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, .075), inset 0 0 0 1px rgba(255, 255, 255, .1);
+  color: rgba(255, 255, 255, .7); font: inherit; }
+.as70-listbox[hidden] { display: none; }
+.as70-option { display: flex; align-items: center; width: 100%;
+  box-sizing: border-box; padding: 6px 12px; border: 0; border-radius: 6px;
+  background: none; color: inherit; font: inherit; text-align: start;
+  white-space: nowrap; cursor: default; }
+.as70-option.is-checked { background: rgba(255, 255, 255, .1); color: #fff; } /* _6HTKhG_item[data-highlighted] -> --color-text-opaque */
+
+
+/* Their asset editor popover, measured on their page: container rgb(30,30,30),
+   radius 10, shadow 0 4px 12px rgba(0,0,0,.075), border 1px rgba(255,255,255,.08),
+   padding 0, overflow-y auto, Spline Sans 11px, text rgba(255,255,255,.95).
+   Title 11px/600 .95 line-height 16. Close 24x24 radius 6 colour .6 opacity .6,
+   hover opacity 1 on elevation-3 (#ffffff14) with --color-text-primary (#ffffffeb).
+   Name and number fields: background rgba(255,255,255,.05), radius 6, colour .7,
+   padding 4px 8px, line-height 16, no border; hover #ffffff17, focus inset 1px
+   #ffffff69 (--color-blue), disabled opacity .5. Labels 11px .6. Section titles
+   11px/500 .95. The preview and the mode mask paint nothing of their own. */
+.as70-edit { position: fixed; z-index: 320; box-sizing: border-box;
+  background: #1e1e1e; border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px;
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, .075); overflow: hidden auto;
+  color: rgba(255, 255, 255, .95); font: inherit; }
+.as70-edit:focus { outline: 0; }
+.as70-edit > * { position: absolute; box-sizing: border-box; margin: 0; }
+.as70-edit-title { font-size: 11px; font-weight: 600; line-height: 16px;
+  color: rgba(255, 255, 255, .95); }
+.as70-edit-icon { display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .6);
+  opacity: .6; cursor: pointer; }
+.as70-edit-icon:hover { opacity: 1; background: rgba(255, 255, 255, .14);
+  color: rgba(255, 255, 255, .92); border-radius: 6px; }
+.as70-edit-field { border: 0; border-radius: 6px; background: rgba(255, 255, 255, .05);
+  color: rgba(255, 255, 255, .7); font: inherit; line-height: 16px; padding: 4px 8px; }
+.as70-edit-field:hover { background: rgba(255, 255, 255, .09); }
+.as70-edit-field:focus { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .41); outline: none; }
+.as70-edit-field:disabled { opacity: .5; }
+.as70-edit-label { font-size: 11px; line-height: 16px; color: rgba(255, 255, 255, .6); }
+.as70-edit-sectitle { font-size: 11px; font-weight: 500; line-height: 16px;
+  color: rgba(255, 255, 255, .95); }
+.as70-edit-preview { display: block; object-fit: contain; }
+.as70-edit-puck { display: block; border-radius: 50%; }
+.as70-edit-mode { display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4px; border: 0; border-radius: 6px; background: none;
+  color: rgba(255, 255, 255, .7); font: inherit; cursor: default; }
+.as70-edit-close { border-radius: 6px; }
