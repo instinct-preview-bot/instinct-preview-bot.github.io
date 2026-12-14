@@ -41,7 +41,7 @@
 #toolbar-center .iconbtn { width: 28px; height: 28px; border-radius: 6px; }
 #toolbar-center { display: flex; align-items: center; gap: 8px; padding: 0 2px; } /* their container is 132 wide for 128 of content: 2 px each side, measured at 1280x720 */
 .t70-sep { width: 1px; height: 18px; background: var(--border, var(--border)); margin: 0 2px; align-self: center; flex: none; }
-#toolbar-center .iconbtn[data-action="timeline-toggle"].active { background: rgba(0,0,0,.1); color: var(--sp-text-primary); }
+#toolbar-center .iconbtn[data-action="timeline-toggle"].active { background: var(--color-panel-shadow-highlight-strong); color: var(--sp-text-primary); }
 
 /* قوائم منسدلة بمقاسات المصدر: خلفية var(--sp-menu-bg)، صف ~30px، خط Spline Sans ثم بدائل */
 .t70-menu { background: var(--t70-menu-bg, var(--sp-menu-bg)); font-family: 'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
@@ -76,21 +76,27 @@
 
 .t70-camera-review { margin-top:16px; padding:12px; border:1px solid var(--border); border-radius:8px; font-size:13px; line-height:1.45; }
 .t70-camera-review select,.t70-camera-review button { background:var(--bg-input); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px; margin:4px 6px 0 0; max-width:100%; }
-.t70-camera-review select:focus-visible,.t70-camera-review button:focus-visible { outline:2px solid #9177ff; }
+.t70-camera-review select:focus-visible,.t70-camera-review button:focus-visible { outline: 2px solid #9177ff; }
 .t70-camera-clear { background:var(--bg-input); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px; margin-top:12px; }
 
 /* قائمة الزر الأيمن: مقاسات محرّرهم المقيسة (عرض 221، نصف قطر 10، حشو 4، صفوف 29،
    خط 11 بوزن 500، حشو الصف 8/12، زوايا 6، فاصل 8 بلا خط، المعطّل بشفافية 0.5).
    الألوان باقية على سطحنا الحالي حتى يُحسم اتجاه الثيم. */
 .ctx70 { width: 221px; min-width: 221px; padding: 4px; border-radius: 10px; max-height: 432px; overflow-y: auto; }
-.ctx70 button { min-height: 29px; padding: 7px 12px 9px; border-radius: 6px; font-size: 11px; font-weight: 500; }
+/* قياس حيّ 14 ديسمبر: صفّهم 28.64px = حشو 8/12 + سطر 12.65 */
+.ctx70 button { height: 28.64px; min-height: 28.64px; box-sizing: border-box; padding: 8px 12px; line-height: 12.65px; border-radius: 6px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.ctx70 button .t70-item-label, .ctx70 button .t70-item-shortcut { white-space: nowrap; }
+/* صفّهم المخفَّف: 0.5 شفافية بلا data-disabled ولا aria-disabled، والمؤشّر حيّ (قياس حيّ 14 ديسمبر) */
+.ctx70 button[data-dim] { opacity: .5; }
 .ctx70 button[disabled] { opacity: .5; }
 .ctx70 .t70-item-shortcut { font-size: 11px; font-weight: 400; }
-.ctx70 .t70-menu-group { display: flex; flex-direction: column; gap: 2px; }
+/* صفوفهم متلاصقة: خطوة 29 بالضبط بين أعلى صفّ وأعلى الذي يليه (قياس حيّ 14 ديسمبر) */
+.ctx70 .t70-menu-group { display: flex; flex-direction: column; gap: 0; }
 /* قائمته المرصودة 11 Dec: 210x257 للقائمة الفارغة، وصفوفها 29 وpadding 4 كما عندنا. الفرق كله كان في
    المسافة بين المجموعات: 8px عندنا لكل حد (16 للحدّين) مقابل 5 إجمالًا عندهم. 2.5px يهبط بالقائمة إلى 257. */
-.ctx70 .t70-menu-group + .t70-menu-group { margin-top: 2.5px; }
-.ctx70 .t70-menu-head { text-transform: none; letter-spacing: 0; font-weight: 500; opacity: .5; color: inherit; }
+.ctx70 .t70-menu-group + .t70-menu-group { margin-top: 9px; }
+/* رأس قائمتهم: 11px/500، تباعد .3px، لون rgba(255,255,255,.7) على الغلاف بشفافية .5 (قياس حيّ 14 ديسمبر) */
+.ctx70 .t70-menu-head { font-size: 11px; text-transform: none; letter-spacing: .3px; font-weight: 500; opacity: .5; color: var(--color-text-secondary, rgba(255,255,255,.7)); }
 .ctx70.is-canvas { width: 210px; min-width: 210px; }
 .ctx70.is-scene { width: 85px; min-width: 85px; }
 
@@ -104,10 +110,10 @@
 .tbmenu.t70-menu.mainmenu70 { width: 220.5px; min-width: 0; padding: 4px; margin-top: 2px; border: 1px solid var(--sp-border-strong); border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.075); max-height: calc(85vh + 10px); overflow-y: auto; }
 .mainmenu70 .t70-menu-sep { flex: 0 0 9px; height: 9px; margin: 0; background: none; }
 .t70-menu.mainmenu70 button { min-height: 28.65px; padding: 8px 12px; border-radius: 6px; font-size: 11px; font-weight: 500; line-height: 12.65px; gap: 10px; color: var(--sp-text-secondary); }
-.t70-menu.mainmenu70 button:hover:not([disabled]) { background: rgba(255,255,255,.1); color: var(--sp-text); }
+.t70-menu.mainmenu70 button:hover:not([disabled]) { background: var(--color-panel-shadow-highlight-strong); color: var(--sp-text); }
 .mainmenu70 .t70-item-label { flex: 2 1 auto; }
 .mainmenu70 .t70-item-shortcut { margin: 0; color: rgba(255,255,255,.4); font-size: 11px; font-weight: 500; letter-spacing: .3px; }
-.mainmenu70 button:focus-visible { outline: none; background: rgba(255,255,255,.1); color: var(--sp-text); }
+.mainmenu70 button:focus-visible { outline: none; background: var(--color-panel-shadow-highlight-strong); color: var(--sp-text); }
 
 /* قوائم Create 2D / Create 3D: مقيسة من DOM محرّرهم 2026-12-12 (1600×813).
    القائمة 148 و173 عرضًا، حشو 5، الصف 32 وارتفاع صفّهم 32 بميل 32. */
