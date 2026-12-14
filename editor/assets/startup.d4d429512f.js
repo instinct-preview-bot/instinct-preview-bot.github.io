@@ -948,8 +948,11 @@ fun MyView() {
   background:linear-gradient(to right,rgba(255,255,255,.071) 0%,rgba(255,255,255,.071) var(--i70-from,0%),rgba(255,255,255,0) var(--i70-from,0%),rgba(255,255,255,0) 100%)}
 .i70-sthumb{position:absolute;top:0;left:0;width:16px;height:24px;border-radius:6px;background:rgb(80,80,80)}
 .i70-sthumb:hover{background:rgb(120,120,120)}
+/* measured live on their 2.0.237: the Shape action buttons (Edit, Convert to Path) rest at rgba(255,255,255,0.08)
+   and hover at rgba(255,255,255,0.12). Ours rested on --bg-input (#ffffff0d, 0.05) with no hover at all. */
 .i70-sbutton{display:block;width:100%;min-height:24px;margin-top:10px;border:0;border-radius:7px;
-  background:var(--bg-input);color:var(--text-dim);font:600 11px 'Spline Sans',system-ui,sans-serif;cursor:pointer}
+  background:rgba(255,255,255,0.08);color:var(--text-dim);font:600 11px 'Spline Sans',system-ui,sans-serif;cursor:pointer}
+.i70-sbutton:hover{background:rgba(255,255,255,0.12)}
 .i70-sbutton:disabled{opacity:.45;cursor:not-allowed}
 .i70-sradio{display:flex;gap:4px;min-width:0}
 .i70-sradio button{flex:1;min-width:0;height:24px;border:0;border-radius:6px;background:var(--i70-input);color:var(--text-dim);font:11px 'Spline Sans',system-ui,sans-serif;cursor:pointer}
