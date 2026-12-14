@@ -5,7 +5,7 @@
     "name": "SIL Open Font License 1.1",
     "copyright": "Copyright 2021 The Spline Sans Project Authors (https://github.com/SorkinType/SplineSans)"
   },
-  "note": "Written 12 December 2026 to close the provenance gap on the faces that arrived with replay commit 8b35f92 with no recorded source. Hashes are of the files in this directory; each claim below was checked against the package contents, not assumed.",
+  "note": "Written 12 December 2026 to close the provenance gap on the faces that arrived with replay commit 8b35f92 with no recorded source. Hashes are of the files in this directory; each claim below was checked against the package contents, not assumed. 14 December 2026: the eleven faces the corpus's text records name were added here so the page can resolve them without a third-party host; the record URL and sha256 of each are below.",
   "faces": [
     {
       "file": "spline-sans-latin-ext.woff2",
@@ -22,6 +22,105 @@
       "provenance": "@fontsource-variable/spline-sans 5.3.1, files/spline-sans-latin-wght-normal.woff2",
       "check": "sha256 identical to the packaged file (npm pack @fontsource-variable/spline-sans@5.3.1)",
       "used_by": "src/ui/styles.css @font-face 'Spline Sans', latin unicode-range"
+    },
+    {
+      "file": "Inter-Regular.ttf",
+      "bytes": 309828,
+      "sha256": "41ab0f707a2bfab8133ccdfcdab52282f5f79e5751f43a264805451c7bb95fb8",
+      "provenance": "https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf",
+      "record_name": "Inter_regular",
+      "licence": "SIL Open Font License 1.1",
+      "used_by": "src/core/text/fontStore.js BUNDLED map, served as editor/fonts/Inter-Regular.ttf"
+    },
+    {
+      "file": "Inter-Medium.ttf",
+      "bytes": 314712,
+      "sha256": "10d48331f5b3c7362ca357b00c17ac4863ad35199b13b0eceb0962c8c1ad7dc9",
+      "provenance": "https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf",
+      "record_name": "Inter_500",
+      "licence": "SIL Open Font License 1.1",
+      "used_by": "src/core/text/fontStore.js BUNDLED map, served as editor/fonts/Inter-Medium.ttf"
+    },
+    {
+      "file": "Roboto-Bold.ttf",
+      "bytes": 167336,
+      "sha256": "ec685a46105296fe46c8744da4a11cf8118ba6c11271941766f7a546df6aa7c7",
+      "provenance": "https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmWUlvAx05IsDqlA.ttf",
+      "record_name": "Roboto_700",
+      "licence": "Apache License 2.0",
+      "used_by": "src/core/text/fontStore.js BUNDLED map, served as editor/fonts/Roboto-Bold.ttf"
+    },
+    {
+      "file": "Roboto-Black.ttf",
+      "bytes": 168060,
+      "sha256": "5ace0d0833ab83ff18ea94e4a7745f919c458ae4eabc298218226df4275ccd4d",
+      "provenance": "https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmYUtvAx05IsDqlA.ttf",
+      "record_name": "Roboto_900",
+      "licence": "Apache License 2.0",
+      "used_by": "src/core/text/fontStore.js BUNDLED map, served as editor/fonts/Roboto-Black.ttf"
+    },
+    {
+      "file": "JetBrainsMono-Bold.ttf",
+      "bytes": 114828,
+      "sha256": "a2349098b9e45419e7bf0e2958d6c4937a049dded37387b08be725be4c7615f3",
+      "provenance": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8L6tjPVmUsaaDhw.ttf",
+      "record_name": "JetBrains Mono_700",
+      "licence": "SIL Open Font License 1.1",
+      "used_by": "src/core/text/fontStore.js BUNDLED map, served as editor/fonts/JetBrainsMono-Bold.ttf"
+    },
+    {
+      "file": "OdibeeSans-Regular.ttf",
+      "bytes": 45568,
+      "sha256": "987a98501277ad5082580df5d50c6a5d65c78150665da937864cad7df6d1945c",
+      "provenance": "https://fonts.gstatic.com/s/odibeesans/v14/neIPzCSooYAho6WvjeToRYkyepH9qGsf.ttf",
+      "record_name": "Odibee Sans_regular",
+      "licence": "SIL Open Font License 1.1",
+      "used_by": "src/core/text/fontStore.js BUNDLED map, served as editor/fonts/OdibeeSans-Regular.ttf"
+    },
+    {
+      "file": "ReadexPro-Regular.ttf",
+      "bytes": 101244,
+      "sha256": "89b019d3a3ea6b0ab01216aae7072ed3b236fb48b5cf1fca7b4f95d6a04a9c14",
+      "provenance": "https://fonts.gstatic.com/s/readexpro/v10/SLXYc1bJ7HE5YDoGPuzj_dh8na74KiwZQQxfm7w3bk38hTB8.ttf",
+      "record_name": "Readex Pro_regular",
+      "licence": "SIL Open Font License 1.1",
+      "used_by": "src/core/text/fontStore.js BUNDLED map, served as editor/fonts/ReadexPro-Regular.ttf"
+    },
+    {
+      "file": "ReadexPro-Bold.ttf",
+      "bytes": 101864,
+      "sha256": "0905fe1c6e12a8089210eb5a6e440b96b6ccc8bc8c3c11a99f5946859135ebb6",
+      "provenance": "https://fonts.gstatic.com/s/readexpro/v10/SLXYc1bJ7HE5YDoGPuzj_dh8na74KiwZQQy4nLw3bk38hTB8.ttf",
+      "record_name": "Readex Pro_700",
+      "licence": "SIL Open Font License 1.1",
+      "used_by": "src/core/text/fontStore.js BUNDLED map, served as editor/fonts/ReadexPro-Bold.ttf"
+    },
+    {
+      "file": "RubikDirt-Regular.ttf",
+      "bytes": 1492164,
+      "sha256": "51c5d63a8d3210d8883386ec40f5b1b66521771ac4456432b20b063d387d0967",
+      "provenance": "https://fonts.gstatic.com/s/rubikdirt/v1/DtVmJxC7WLEj1uIXEWAdulwm6gDXvwE.ttf",
+      "record_name": "Rubik Dirt_regular",
+      "licence": "SIL Open Font License 1.1",
+      "used_by": "src/core/text/fontStore.js BUNDLED map, served as editor/fonts/RubikDirt-Regular.ttf"
+    },
+    {
+      "file": "RubikMarkerHatch-Regular.ttf",
+      "bytes": 363748,
+      "sha256": "cc9bbf3b1c78255c8095d32a28471e776bb94eff1717e1d63e0ef0f647955aa2",
+      "provenance": "https://fonts.gstatic.com/s/rubikmarkerhatch/v1/QldTNSFQsh0B_bFXXWv6LAt-jswapJHQDL4iw0H6zw.ttf",
+      "record_name": "Rubik Marker Hatch_regular",
+      "licence": "SIL Open Font License 1.1",
+      "used_by": "src/core/text/fontStore.js BUNDLED map, served as editor/fonts/RubikMarkerHatch-Regular.ttf"
+    },
+    {
+      "file": "SplineSans-Bold.ttf",
+      "bytes": 57016,
+      "sha256": "83a743411aee674710ff8930eff8cdb7a745dc9e394ced8593c529e6d4663118",
+      "provenance": "copied 14 December 2026 from src/ui/assets/fonts/SplineSans-Bold.ttf (already in the tree; the record \"Spline Sans_700\" names /_assets/_fonts/SplineSans-Bold.ttf on their own site)",
+      "record_name": "Spline Sans_700",
+      "licence": "SIL Open Font License 1.1",
+      "used_by": "src/core/text/fontStore.js BUNDLED map, served as editor/fonts/SplineSans-Bold.ttf"
     }
   ],
   "removed": {
