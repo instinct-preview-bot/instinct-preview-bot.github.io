@@ -378,9 +378,3 @@ button, input, select, textarea { font-family: inherit; }
 #topbar #show-inspector { order: 3; flex: 0 0 auto; }
 #topbar .tb-campair { position: static; order: 4; flex: 0 0 auto; margin-left: auto; }
 #topbar .right { position: static; order: 5; flex: 0 0 auto; margin-left: 8px; }
-
-/* The fifth mode tab is ours, not theirs: their bar carries four (Preview, Edit, Code, Material) at every width from
-   700 to 1280, ours carries five, and the extra Render tab (66x28 at x=514 on the served build) is what pushed the camera
-   chip out of the frame at 800. Hidden here rather than deleted so the render mode keeps working for anyone calling it;
-   with it hidden the visible set at 800 matches theirs exactly - Untitled, the four tabs, Personal Camera. */
-#mode-seg [data-mode="render"] { display: none; }
