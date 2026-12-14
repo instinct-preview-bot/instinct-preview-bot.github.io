@@ -137,3 +137,23 @@
   border: 0; border-radius: 6px; box-shadow: none; }
 .c70-pop .c70-composer textarea { height: 42px; }
 .c70-pop .c70-send { right: 9px; top: 9px; }
+
+/* Per-message controls (their reply menu and edit field): the dots appear on the message under the pointer, and the edit
+   field replaces the message with Cancel and Save beneath it. */
+.c70-mrow{position:relative;display:flex;align-items:flex-start;gap:4px}
+.c70-mrow .c70-msg{flex:1 1 auto}
+.c70-mmore{opacity:0;width:20px;height:20px;flex:0 0 auto}
+.c70-mrow:hover .c70-mmore,.c70-mmore:focus-visible{opacity:1}
+.c70-medit{display:flex;flex-direction:column;gap:6px;width:100%}
+.c70-mfield{width:100%;resize:none;background:rgb(32,32,32);border:1px solid rgb(60,60,60);border-radius:6px;color:#fff;font:inherit;padding:6px 8px;outline:none}
+.c70-mgroup{display:flex;justify-content:flex-end;gap:6px}
+.c70-mbtn{background:none;border:0;color:rgba(255,255,255,.72);font:inherit;font-size:12px;padding:2px 6px;border-radius:4px;cursor:pointer}
+.c70-msave{background:#fff;color:#111;font-weight:500}
+/* The pin's hover preview: the same 20 px avatar header as the popover, above the first message. */
+.c70-preview{position:fixed;z-index:60;width:220px;background:rgb(26,26,26);border:1px solid rgb(44,44,44);border-radius:8px;padding:8px 10px;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.c70-pvhead{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.c70-pvav{width:20px;height:20px;border-radius:50%;background:#7ac943;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.c70-pvname{color:#fff;font-size:12px;font-weight:500}
+.c70-pvtime{color:rgba(255,255,255,.4);font-size:11px}
+.c70-pvmsg{color:rgba(255,255,255,.85);font-size:12px;line-height:1.35;word-break:break-word}
+.c70-pvreplies{color:rgba(255,255,255,.4);font-size:11px;margin-top:4px}
