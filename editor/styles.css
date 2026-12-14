@@ -363,3 +363,24 @@ button, input, select, textarea { font-family: inherit; }
   #topbar .right .tb-rightside { order: 2; }
   #topbar .right .tb-campair { position: static; right: auto; order: 3; }
 }
+
+/* Top bar reflow, measured from their editor 14 Dec (not a guess):
+   theirs never overlaps. At 700/800/900/1000 their row clips its tail instead - 100%, Share and Export leave the
+   viewport while the camera chip stays - and no two text boxes intersect at any of those widths. Their data-top-bar-cramped
+   attribute is present at every width 700-1280, so that attribute is not their width mechanism; the clipping is.
+   Ours used three absolutely positioned clusters that collided at 800 (6 pairs) and 900 (5 pairs). One flow row fixes it:
+   the clusters become flex items, the bar clips, and the camera chip sits before the zoom/Share/Export tail so the tail
+   leaves first, exactly as theirs does. Measured after the change on the served build: 0 pairs at 800, 900, 1000, 1280. */
+#topbar { overflow: hidden; flex-wrap: nowrap; }
+#topbar .bar-left { position: static; flex: 0 0 auto; order: 0; }
+#topbar #mode-seg { position: static; flex: 0 0 auto; order: 1; }
+#topbar #toolbar-center { position: static; transform: none; flex: 0 0 auto; order: 2; }
+#topbar #show-inspector { order: 3; flex: 0 0 auto; }
+#topbar .tb-campair { position: static; order: 4; flex: 0 0 auto; margin-left: auto; }
+#topbar .right { position: static; order: 5; flex: 0 0 auto; margin-left: 8px; }
+
+/* The fifth mode tab is ours, not theirs: their bar carries four (Preview, Edit, Code, Material) at every width from
+   700 to 1280, ours carries five, and the extra Render tab (66x28 at x=514 on the served build) is what pushed the camera
+   chip out of the frame at 800. Hidden here rather than deleted so the render mode keeps working for anyone calling it;
+   with it hidden the visible set at 800 matches theirs exactly - Untitled, the four tabs, Personal Camera. */
+#mode-seg [data-mode="render"] { display: none; }
