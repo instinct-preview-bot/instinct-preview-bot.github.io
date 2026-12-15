@@ -60,7 +60,7 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
    right edge, so it starts at x1021, and the content inside it is inset 30 from that edge - which leaves the content
    column at 229 on x1051, the row at 205 on x1063 and the control column at 141 on x1127, exactly where they were
    before the panel grew. Every inspector row is an offset from the row's own left edge. */
-#work { display: grid; grid-template-columns: 320px 1fr 230px; height: calc(100vh - 44px); }
+#work { display: grid; grid-template-columns: 320px minmax(0,1fr) 242px; height: calc(100vh - 44px); }
 /* per-mode panel width, measured on their page at 1280x720: Render is 260 at left 1020, every other mode is 230 at
    left 1050 (Object, Material, Preview, Code). Ours was 259 in every mode. */
 body[data-editor-tab="render"] #work { grid-template-columns: 320px 1fr 260px; }
@@ -181,7 +181,7 @@ body.ui-hidden #left, body.ui-hidden #right, body.ui-hidden #timeline { display:
 #code-output { max-height: 90px; overflow: auto; margin: 0; padding: 8px 10px; border-top: 1px solid var(--border); font: 11px ui-monospace, monospace; white-space: pre-wrap; }
 #code-output.ok { color: #3ecf6e; } #code-output.err { color: #ff6b6b; }
 
-body.left-hidden #work { grid-template-columns: 0 1fr 230px; }
+body.left-hidden #work { grid-template-columns: 0 minmax(0,1fr) 242px; }
 body.left-hidden[data-editor-tab="render"] #work { grid-template-columns: 0 1fr 260px; }
 body.left-hidden #left { display: none; }
 /* Their canvas keeps a 16 px gutter against the window edge only where a panel has gone: with both panels hidden the
@@ -214,9 +214,9 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 /* مُنتقي الكاميرا في طرف الشريط الأيمن كما عندهم (173x24، فتحة 6px، خط 12px) */
 #topbar .cam-select { height: 24px; min-width: 173px; max-width: 173px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text); font-size: 12px; padding: 0 6px; }
 /* their inspector header row: hide button first, camera select filling the rest of the row */
-#right .ins-head { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px 0 8px; border-bottom: 1px solid var(--border); }
+#right .ins-head { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px 0 57px; border-bottom: 1px solid var(--border); }
 #right .ins-head .iconbtn { flex: 0 0 auto; width: 28px; height: 28px; }
-#right .ins-head .cam-select { flex: 1 1 auto; min-width: 0; max-width: none; height: 24px; }
+#right .ins-head .cam-select { flex: 0 0 173px; width: 173px; min-width: 173px; max-width: 173px; height: 24px; }
 /* زر إظهار المفتّش: 28x28 على يمين الشريط، حدّه الأيمن 16 من حدّ النافذة، ويظهر فقط والمفتّش مخفيّ */
 #show-inspector { position: absolute; top: 14px; right: 16px; width: 28px; height: 28px; }
 #show-inspector[hidden] { display: none; }
