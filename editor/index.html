@@ -141,7 +141,8 @@ fetch('./version.json?_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:und
 </div>
 <span id="selinfo" hidden></span>
 <script type="module">(function(){var s='./assets/startup.26351065d0.js';
-function go(u){import(u).catch(function(e){if(u!==s)return import(s);throw e})}
+function go(u){var el=document.createElement('script');el.type='module';el.src=u;
+ el.onerror=function(){if(u!==s)go(s)};document.head.appendChild(el)}
 fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   var v=j&&j.startup;go(v&&v!=="26351065d0"?'./assets/startup.'+v+'.js':s)}).catch(function(){go(s)})})()</script>
 <script defer src="./offline665/entry.js"></script></body>
