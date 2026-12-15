@@ -218,6 +218,9 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 #right .ins-head { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px 0 21px; border-bottom: 1px solid var(--border); }
 #right .ins-head .iconbtn { flex: 0 0 auto; width: 28px; height: 28px; }
 #right .ins-head .cam-select { flex: 0 0 173px; width: 173px; min-width: 173px; max-width: 173px; height: 24px; }
+/* 15 Dec: the visible control is the drawn .cam-btn; the select above is its hidden value holder, so the fixed width has to
+   land on the button too or the chip comes out at its natural 124. Measured before this rule: chip 1316..1440 at 1500. */
+#right .ins-head .cam-btn { flex: 0 0 173px; width: 173px; min-width: 173px; max-width: 173px; }
 /* زر إظهار المفتّش: 28x28 على يمين الشريط، حدّه الأيمن 16 من حدّ النافذة، ويظهر فقط والمفتّش مخفيّ */
 #show-inspector { position: absolute; top: 14px; right: 16px; width: 28px; height: 28px; }
 #show-inspector[hidden] { display: none; }
