@@ -316,6 +316,11 @@ body.right-hidden #topbar .tb-campair { display: none; }
 @font-face { font-family: "Spline Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("./fonts/SplineSans_Medium-s.p.2jwexduwiyum_-6862581d.woff2") format("woff2"); }
 @font-face { font-family: "Spline Sans Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/SplineSansMono_Regular-s.p.0blrfqi0u4p3d-c01ed4b5.woff2") format("woff2"); }
 @font-face { font-family: "SplineSans Fallback"; src: local("Arial"); ascent-override: 95.85%; descent-override: 22.96%; line-gap-override: 0.0%; size-adjust: 99.74%; }
+/* The 2D family's own text faces. Every 2D payload in docs/evidence/published/ names a font we did not ship - Inter_regular
+   in four files, Geist_600 in the one with the Liquid Glass text - so every 2D text rendered in a system fallback. These are
+   the two the corpus actually asks for, latin subset, OFL (see fonts/OFL-2D.txt). */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/inter-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/geist-600-latin.woff2") format("woff2"); }
 body { font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 
 
