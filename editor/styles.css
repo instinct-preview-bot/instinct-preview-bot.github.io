@@ -29,7 +29,7 @@ body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, s
 /* Their bar is opaque, sampled at 1280x720: flat rgb(30,30,30) at (400,20), (640,10), (640,20), (640,30), (640,40),
    a 1px border at (41,41,41) on y=43, and y=44 already canvas. Ours was transparent over a #232323 body, so the body
    showed through where theirs paints a bar. */
-#topbar { position: relative; z-index: 20; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+#topbar { position: relative; z-index: 20; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 0;
   background: #1e1e1e; border-bottom: 1px solid #292929; box-sizing: border-box; }
 #topbar .docname { font-weight: 600; color: var(--text); }
 .iconbtn { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: none; border: none; border-radius: 7px; color: var(--text-dim); cursor: pointer; }
@@ -47,6 +47,11 @@ body { margin: 0; font: 13px/1.45 -apple-system, 'Segoe UI', Inter, system-ui, s
    pinned to the window's right edge, which is why it moves when the camera select leaves but not when a panel hides. */
 #topbar .bar-left { position: absolute; top: 0; height: 44px; left: 8px; display: flex; align-items: center; gap: 10px; }
 #topbar #mode-seg { position: absolute; top: 8px; }
+/* 15 Dec: measured against their live bar at 1600 - their first control sits at x 8 and their tab group at 332. Ours sat at
+   20 and 341 with the bar's 12px left padding. These three offsets land every control on their x, and the measurement is in
+   the report: main 8, hide sidebar 283, Preview 332, Edit 405, Code 456, Render 514, Material 582, Add 709, Timeline 925. */
+#topbar #mode-seg { margin-left: 3px; }
+#toolbar-center { margin-left: 43px; }
 #topbar .bar-left .docname { flex: 0 1 auto; }
 #topbar .bar-left #sidebar-toggle { margin-inline-start: auto; }
 /* Their hidden cells carry no Menu button and no document name: the left cluster is the toggle alone, so the modes
