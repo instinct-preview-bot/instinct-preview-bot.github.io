@@ -389,16 +389,34 @@ button, input, select, textarea { font-family: inherit; }
    Ours used three absolutely positioned clusters that collided at 800 (6 pairs) and 900 (5 pairs). One flow row fixes it:
    the clusters become flex items, the bar clips, and the camera chip sits before the zoom/Share/Export tail so the tail
    leaves first, exactly as theirs does. Measured after the change on the served build: 0 pairs at 800, 900, 1000, 1280. */
-#topbar { overflow: hidden; flex-wrap: nowrap; }
-#topbar .bar-left { position: static; flex: 0 0 auto; order: 0; }
-#topbar #mode-seg { position: static; flex: 0 0 auto; order: 1; }
+#topbar { overflow: hidden; flex-wrap: nowrap; gap: 12px; }
+/* 15 Dec, step 1 of their reflow: their bar is fixed at x 332 and the sidebar column is not part of it (their sidebar
+   controls sit at 0..319 outside the row). Ours ran from x 0 with a 10px gap, so every slot downstream of the left column
+   was 12px short and the gap arithmetic was theirs plus two. Measured: their bar 332..1588 at 1600. */
+#topbar .bar-left { position: static; flex: 0 0 320px; order: 0; }
+#topbar #mode-seg { position: static; flex: 0 0 auto; order: 1; margin-left: 0; }
 #topbar #toolbar-center { position: static; transform: none; flex: 0 0 auto; order: 2; }
 #topbar #show-inspector { order: 3; flex: 0 0 auto; }
 #topbar .tb-campair { position: static; order: 4; flex: 0 0 auto; margin-left: auto; }
-#topbar .right { position: static; order: 5; flex: 0 0 auto; margin-left: 8px; }
+/* 15 Dec, step 2 of their reflow: their three boxes are each `flex: 1 1 0` and the free space splits equally between
+   them (measured 334/334/334 at 1600 and 281/281/281 at 1440). The tab box shrinks below its content and lets the tabs
+   overflow; the centre and right boxes floor at their max-content. The middle sits centred inside its box, which is why
+   their Create New is at 707 inside a slot at 678. */
+/* 15 Dec: their tab box floors at 254 (measured at 1280, 1272 and 1220 with the inspector visible) and the tabs overflow
+   it; ours shrank to 36 instead, which let the centre slot keep its 276 and pushed the squeeze into the tab box. With the
+   same floor the squeeze lands where theirs does and the fold fires at the same widths. */
+#topbar #mode-seg { flex: 1 1 0; min-width: 254px; }
+#topbar #toolbar-center { flex: 1 1 0; min-width: max-content; justify-content: center; margin-left: 0; }
+#topbar .right { position: static; order: 5; flex: 1 1 0; min-width: max-content; margin-left: 0; justify-content: flex-end; }
 /* 15 Dec: the camera pair belongs at the end of the bar, after the right cluster, as theirs is (their Export 1298, Hide
    Inspector 1379, Select 1415). The old order put the pair before the cluster with a 234px reserve on the cluster's right,
    which parked the pair at x893 and left the centre 230px of room where theirs has 509. These two rules beat the order
    block above and the >=1600 reserve. */
 #topbar > .tb-campair { order: 6; margin-left: 0; margin-right: 12px; }
-#topbar > .right { order: 5; margin-left: auto; margin-right: 0; }
+/* 15 Dec, step 3: the right slot's right edge is the inspector's left edge in their bar - measured window-242 in all
+   five visible states and window-12 in all five hidden ones, which is the inspector's width either way. The width is read
+   from #right by the cramped observer (topbarCramped70.js) into --inspector-w; the 12 is the bar's own padding. Their two
+   slots floor at max-content: 267 with the inspector visible, 307 with it hidden (the Show Inspector button lives in that
+   slot there), so ours carries the same two floors. */
+#topbar > .right { order: 5; margin-left: 0; margin-right: max(0px, calc(var(--inspector-w, 0px) - 12px)); min-width: 267px; }
+body.right-hidden #topbar > .right { min-width: 307px; }

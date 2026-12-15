@@ -59,7 +59,9 @@ body[data-editor-tab="render"] #gizmo { display: none; }
    With the bar's 12px padding, 234 put our group's right edge at 1354 and Export's right edge there too, 4px short of
    theirs; 230 puts the edge at 1358. Measured on our build at 1600 before: zoom x 1137.75 w 47, Performance 1196.75 w 28,
    Share 1232.75 w 54.69, Export 1294.44 w 59.56 ending 1354. Theirs: 1141/47, 1200/28, 1236/55, 1298/60 ending 1358. */
-@media (min-width: 1600px) { #topbar .right { margin-right: 230px; } }
+/* 15 Dec: the 230px reserve at 1600 and above is gone; the reserve now follows the inspector at every width
+   (max(0px, inspectorWidth - 12px) in styles.css, fed by topbarCramped70.js). A second copy of it here overrode that at
+   1600 only, which is why the hidden state kept a 230px reserve there. */
 /* chrome batch 1: this rule was painting Share and Export 70 percent BLACK on the dark bar - the readability defect.
    Their Share is text rgba(255,255,255,.7) on rgba(255,255,255,.08), padding 6px 12px, 11 px weight 500, 55x28. */
 #topbar .right > .btn { border-radius: 6px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); font-size: 11px;
