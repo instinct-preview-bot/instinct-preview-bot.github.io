@@ -143,3 +143,7 @@
    by the box. The width is never hard-coded: it falls out of the stretch, so a different panel width still lands right. */
 .inspector70 .i70-autoplay .i70-segmented { width: 100%; }
 .inspector70 .i70-autoplay .i70-segmented button { padding: 4px 8px; line-height: 16px; box-sizing: border-box; }
+
+/* the Lathe Curve row's drawing box: their control measured 141x140, drawn in the record's own units */
+.inspector70 .i70-curve svg { display: block; width: 141px; height: 140px; background: var(--i70-input); border-radius: 6px; touch-action: none; }
+.inspector70 .i70-curve circle { cursor: pointer; }
