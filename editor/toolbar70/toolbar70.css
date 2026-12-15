@@ -114,6 +114,8 @@
 .mainmenu70 .t70-item-label { flex: 2 1 auto; }
 .mainmenu70 .t70-item-shortcut { margin: 0; color: rgba(255,255,255,.4); font-size: 11px; font-weight: 500; letter-spacing: .3px; }
 .mainmenu70 button:focus-visible { outline: none; background: var(--color-panel-shadow-highlight-strong); color: var(--sp-text); }
+/* Viewport-positioned so the top bar can still clip its own overflowing controls without clipping the menu. */
+.tbmenu.t70-menu.mainmenu70 { position: fixed; }
 
 /* قوائم Create 2D / Create 3D: مقيسة من DOM محرّرهم 2026-12-12 (1600×813).
    القائمة 148 و173 عرضًا، حشو 5، الصف 32 وارتفاع صفّهم 32 بميل 32. */
