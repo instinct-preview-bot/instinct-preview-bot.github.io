@@ -207,7 +207,7 @@ body.right-hidden #stage { margin-inline-end: 16px; }
    #toolbar-center .t70-shape { display: grid }. Scoped off them so they appear when the bar has room for them. */
 #toolbar-center .t70-dock-off:not(.t70-shape) { display: none !important; width: 0 !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; }
 /* Their top bar keeps the timeline switch inside a dock: 96x28, radius 10, #1e1e1e, switch inset 2px. */
-#topbar .tl-dock { width: 96px; min-width: 96px; height: 28px; border-radius: 10px; background: #1e1e1e; display: flex; align-items: center; padding: 0 2px; box-sizing: border-box; }
+#topbar .tl-dock { width: 132px; min-width: 132px; height: 28px; border-radius: 10px; background: #1e1e1e; display: flex; align-items: center; gap: 8px; padding: 0 2px; box-sizing: border-box; }
 #topbar .tl-dock .tl-switch { font-size: 11px; }
 #topbar .tl-switch { position: relative; width: 56px; height: 28px; padding: 0; border: none; border-radius: 6px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between; cursor: pointer; color: var(--text-dim); }
 #topbar .tl-switch .thumb { position: absolute; top: 0; left: 0; width: 28px; height: 28px; border-radius: 6px; background: rgba(255,255,255,0.2); transform: translateX(0); transition: transform .15s ease; }
@@ -296,7 +296,8 @@ body.right-hidden #topbar .tb-campair { display: none; }
 #topbar .tb-rightside { display: flex; align-items: center; gap: 12px; height: 28px; }
 #topbar .tb-headerbuttons { display: flex; align-items: center; gap: 8px; height: 28px; }
 /* their Export starts one pixel tighter than the row's 8 gap (measured 1280: Share ends 971, Export starts 978) */
-#topbar .tb-headerbuttons .btn.primary { margin-left: -1px; }
+/* 15 Dec: their editable bar keeps 8px between Share and Export; the -1px here made ours 6. Measured, then removed. */
+#topbar .tb-headerbuttons .btn.primary { margin-left: 1px; }
 
 /* the pair is a direct child of the top bar: .right is positioned at runtime from its own width */
 #topbar > .tb-campair { position: absolute; top: 0; right: 12px; height: 44px; display: flex; align-items: center; gap: 8px; }
