@@ -206,6 +206,9 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 /* 15 Dec: the four insert buttons carry both t70-dock-off and t70-shape, and this !important rule was silently beating
    #toolbar-center .t70-shape { display: grid }. Scoped off them so they appear when the bar has room for them. */
 #toolbar-center .t70-dock-off:not(.t70-shape) { display: none !important; width: 0 !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; }
+/* Their top bar keeps the timeline switch inside a dock: 96x28, radius 10, #1e1e1e, switch inset 2px. */
+#topbar .tl-dock { width: 96px; min-width: 96px; height: 28px; border-radius: 10px; background: #1e1e1e; display: flex; align-items: center; padding: 0 2px; box-sizing: border-box; }
+#topbar .tl-dock .tl-switch { font-size: 11px; }
 #topbar .tl-switch { position: relative; width: 56px; height: 28px; padding: 0; border: none; border-radius: 6px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between; cursor: pointer; color: var(--text-dim); }
 #topbar .tl-switch .thumb { position: absolute; top: 0; left: 0; width: 28px; height: 28px; border-radius: 6px; background: rgba(255,255,255,0.2); transform: translateX(0); transition: transform .15s ease; }
 #topbar .tl-switch[aria-checked="true"] .thumb { transform: translateX(28px); }
@@ -219,7 +222,7 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 /* مُنتقي الكاميرا في طرف الشريط الأيمن كما عندهم (173x24، فتحة 6px، خط 12px) */
 /* 15 Dec: their zoom chip is 47 wide and their right group ends 12 px before the inspector column; ours was 45 and ended
    16 px short, which put Export on 1354 against their 1358. Measured after: zoom 1141..1188, Export ends 1358. */
-#topbar #zoom-btn { width: 47px; min-width: 47px; }
+#topbar #zoom-btn { width: 44px; min-width: 44px; }
 #topbar .cam-select { height: 24px; min-width: 173px; max-width: 173px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text); font-size: 12px; padding: 0 6px; }
 /* their inspector header row: hide button first, camera select filling the rest of the row */
 /* their header at 1500: panel 1258..1500, hide toggle 28 at 1279 (21 of padding), 8 gap, camera chip 173 at 1315..1488, 12 to the edge */
