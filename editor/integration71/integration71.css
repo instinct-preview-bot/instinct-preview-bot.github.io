@@ -67,7 +67,9 @@ body[data-editor-tab="render"] #gizmo { display: none; }
 /* their Export is 60x28 with 4px 12px padding; Share is 55x28 with 6px 12px. */
 #topbar .right > .btn.primary { width: 60px; padding: 4px 12px; }
 #topbar .right > .btn.primary { background: var(--sp-elev-5); color: var(--sp-text); }
-#topbar .right > #zoom-btn { background: transparent; color: rgba(255,255,255,.95); font-size: 11px; font-weight: 400; width: 45px; }
+/* 15 Dec: the 45px zoom rule that stood here never matched. It was written `#topbar .right > #zoom-btn` and the button
+   is one level deeper, inside .tb-rightside, so no declaration in it applied - the acting width is 47 from
+   styles.css `#topbar #zoom-btn`, which is their measured 47. Removed rather than left to read as a live rule. */
 
 /* chrome batch 1: their object selector is a button plus popover, 173x24, radius 6, background #ffffff0d, text 11px
    #ffffffb3, chevron at the right. The popover is theirs in shape only where it was measured: an anchored panel with

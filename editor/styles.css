@@ -373,7 +373,10 @@ button, input, select, textarea { font-family: inherit; }
      Inspector and Share's and Export's hit the camera select. */
   /* 15 Dec: 229, not 233. Their right group's last control (Export) ends at 1358 and their camera container starts at 1371,
      so the group's right edge is 1371 and the gap to the camera is 13. Ours ended Export at 1354 with the edge at 1367. */
-  #topbar .right { right: 229px; display: flex; flex-direction: row; align-items: center; gap: 12px; }
+  /* 15 Dec: the `right: 229px` that stood here was inert - .right is static below 1600, so `right` never applied and
+     the reserve it was meant to express lives in integration71.css (`margin-right` at min-width 1600). The flex row
+     below is what this rule actually does. */
+  #topbar .right { display: flex; flex-direction: row; align-items: center; gap: 12px; }
   #topbar .right .tb-presence { order: 1; }
   #topbar .right .tb-rightside { order: 2; }
   #topbar .right .tb-campair { position: static; right: auto; order: 3; }
