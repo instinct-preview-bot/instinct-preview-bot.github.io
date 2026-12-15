@@ -1,4 +1,0 @@
-Inter and Geist, latin subsets, as served by Google Fonts on 15 Dec 2026.
-Both are licensed under the SIL Open Font License 1.1: https://openfontlicense.org
-Inter: https://fonts.google.com/specimen/Inter (v21)
-Geist: https://fonts.google.com/specimen/Geist (v5)
