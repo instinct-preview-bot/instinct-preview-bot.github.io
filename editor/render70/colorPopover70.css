@@ -7,6 +7,10 @@
    asset and not ours to serve, so --r70cp-checker below draws the same checker with gradients. No canvas is involved on
    either side: the square is a background and the two sliders are gradients. */
 :root { --r70cp-checker: repeating-conic-gradient(#3a3a3a 0% 25%, #2a2a2a 0% 50%) 0 0 / 12px 12px; }
+/* Our page has no reset for form controls, theirs does: measured on the served build, our buttons and inputs carried the
+   UA 2px border and 13.33px font, which made the tab row 53 high against their 48 and the field row 28 against their 24
+   (panel 424 against their 416). These are their computed values, applied to the picker only. */
+.r70cp button, .r70cp input { border: 0; font-size: 11px; font-family: inherit; letter-spacing: inherit; }
 .wAvsCG_container { border-radius: 6px; z-index: 1; pointer-events: none; background: #ffffff0d; position: absolute; inset: 0px; }
 .wAvsCG_container::before, .wAvsCG_container::after { content: ""; border-radius: 6px; position: absolute; inset: 0px; }
 .wAvsCG_container.wAvsCG_alpha::before, .wAvsCG_container.wAvsCG_hue::before { z-index: 1; background: var(--r70cp-checker); }
