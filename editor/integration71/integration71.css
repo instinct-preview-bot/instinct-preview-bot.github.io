@@ -134,6 +134,8 @@ button.r70-swatch { padding: 0; cursor: pointer; }
 .r70-stage { position: relative; }
 .r70-surface { position: absolute; left: 0; top: 0; width: 700px; height: 676px; background: #101010; }
 .r70-preview { position: absolute; left: 0; top: 0; width: 400px; height: 225px; background: #181818; }
+/* 15 Dec: the rendered frame sits on the stage at its own resolution, scaled to fit and never stretched. */
+.r70-frame { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; background: #101010; pointer-events: auto; }
 
 /* وضع Render عندهم: المفتّش يُستبدل بلوحة تصيير بثلاث تبويبات، ومساحة العرض بسطح تصيير، والشريط الزمني يبقى. */
 #render-inspector, #render-stage { display: none; }
