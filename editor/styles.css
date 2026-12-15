@@ -198,7 +198,9 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 
 /* شريط Spline: مفتاح Timeline 56x28 بمقبض وأيقونتين (سهم/مؤقّت) — مقاس من عنصرهم نفسه */
 /* their dock keeps the 2D/3D/Text/Pen controls in the DOM and hidden per control (display:none, width 0) */
-#toolbar-center .t70-dock-off { display: none !important; width: 0 !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; }
+/* 15 Dec: the four insert buttons carry both t70-dock-off and t70-shape, and this !important rule was silently beating
+   #toolbar-center .t70-shape { display: grid }. Scoped off them so they appear when the bar has room for them. */
+#toolbar-center .t70-dock-off:not(.t70-shape) { display: none !important; width: 0 !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; }
 #topbar .tl-switch { position: relative; width: 56px; height: 28px; padding: 0; border: none; border-radius: 6px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between; cursor: pointer; color: var(--text-dim); }
 #topbar .tl-switch .thumb { position: absolute; top: 0; left: 0; width: 28px; height: 28px; border-radius: 6px; background: rgba(255,255,255,0.2); transform: translateX(0); transition: transform .15s ease; }
 #topbar .tl-switch[aria-checked="true"] .thumb { transform: translateX(28px); }
@@ -377,3 +379,9 @@ button, input, select, textarea { font-family: inherit; }
 #topbar #show-inspector { order: 3; flex: 0 0 auto; }
 #topbar .tb-campair { position: static; order: 4; flex: 0 0 auto; margin-left: auto; }
 #topbar .right { position: static; order: 5; flex: 0 0 auto; margin-left: 8px; }
+/* 15 Dec: the camera pair belongs at the end of the bar, after the right cluster, as theirs is (their Export 1298, Hide
+   Inspector 1379, Select 1415). The old order put the pair before the cluster with a 234px reserve on the cluster's right,
+   which parked the pair at x893 and left the centre 230px of room where theirs has 509. These two rules beat the order
+   block above and the >=1600 reserve. */
+#topbar > .tb-campair { order: 6; margin-left: 0; margin-right: 12px; }
+#topbar > .right { order: 5; margin-left: auto; margin-right: 0; }
