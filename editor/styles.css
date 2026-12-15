@@ -214,7 +214,8 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 /* مُنتقي الكاميرا في طرف الشريط الأيمن كما عندهم (173x24، فتحة 6px، خط 12px) */
 #topbar .cam-select { height: 24px; min-width: 173px; max-width: 173px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text); font-size: 12px; padding: 0 6px; }
 /* their inspector header row: hide button first, camera select filling the rest of the row */
-#right .ins-head { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px 0 57px; border-bottom: 1px solid var(--border); }
+/* their header at 1500: panel 1258..1500, hide toggle 28 at 1279 (21 of padding), 8 gap, camera chip 173 at 1315..1488, 12 to the edge */
+#right .ins-head { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px 0 21px; border-bottom: 1px solid var(--border); }
 #right .ins-head .iconbtn { flex: 0 0 auto; width: 28px; height: 28px; }
 #right .ins-head .cam-select { flex: 0 0 173px; width: 173px; min-width: 173px; max-width: 173px; height: 24px; }
 /* زر إظهار المفتّش: 28x28 على يمين الشريط، حدّه الأيمن 16 من حدّ النافذة، ويظهر فقط والمفتّش مخفيّ */
