@@ -309,7 +309,7 @@ body.right-hidden #topbar .tb-campair { display: none; }
    969.4375, Export left 978.4375 -> 9; with the rule gone, 977.4375 -> 8). */
 
 /* the pair is a direct child of the top bar: .right is positioned at runtime from its own width */
-#topbar > .tb-campair { position: absolute; top: 0; right: 12px; height: 44px; display: flex; align-items: center; gap: 8px; }
+#topbar > .tb-campair { position: absolute; top: 0; right: 0; height: 44px; display: flex; align-items: center; gap: 8px; }
 #left .search .filter-menu .frow { border: none; background: none; width: 100%; text-align: start; cursor: pointer; }
 #left .search .filter-menu .frow:hover { background: #ffffff08; }
 #left .search .filter-menu .frow.on { background: #ffffff0d; }
@@ -354,8 +354,8 @@ button, input, select, textarea { letter-spacing: inherit; }
    Border-box 44 - 1 leaves 43 of content, so a centred 28px control sits at y 7.5 and the centred 24px
    select at y 9.5 - their numbers. Without the border our four controls sat 0.5 low at y 8. */
 #topbar .bar-left { left: 0; width: 319px; min-width: 319px; padding: 0 8px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,.05); }
-#topbar > .tb-campair { right: 0; width: 229px; padding: 0 12px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,.05); }
-#topbar > .tb-campair #inspector-toggle { margin-inline-start: -4px; }
+#topbar > .tb-campair { right: 0; width: max-content; padding: 0; box-sizing: border-box; border-bottom: 0; }
+#topbar > .tb-campair #inspector-toggle { margin-inline-start: 0; }
 
 /* their Share and Export, measured on app.spline.design (file 9540da2d, Edit, 1280x720 dpr1):
    Share  915.75,8,54.69x28  padding 6px 12px  weight 500  radius 6px  bg rgba(255,255,255,.08)  label advance 30.688
@@ -415,7 +415,9 @@ button, input, select, textarea { font-family: inherit; }
 #topbar #mode-seg { position: static; flex: 0 0 auto; order: 1; margin-left: 0; }
 #topbar #toolbar-center { position: static; transform: none; flex: 0 0 auto; order: 2; }
 #topbar #show-inspector { order: 3; flex: 0 0 auto; }
-#topbar .tb-campair { position: static; order: 4; flex: 0 0 auto; margin-left: auto; }
+#topbar .tb-campair { position: absolute; top: 0; right: 0; order: 6; margin-left: 0; }
+/* 15 Dec: the pair was an in-flow flex item here; as a flex item it shrank the centre slot, which collapsed the dock
+   to 132 at 1600. Out of flow it cannot. Their pair is 28 + 8 + 173 = 209 ending 12 px from the window edge. */
 /* 15 Dec, step 2 of their reflow: their three boxes are each `flex: 1 1 0` and the free space splits equally between
    them (measured 334/334/334 at 1600 and 281/281/281 at 1440). The tab box shrinks below its content and lets the tabs
    overflow; the centre and right boxes floor at their max-content. The middle sits centred inside its box, which is why
@@ -423,9 +425,21 @@ button, input, select, textarea { font-family: inherit; }
 /* 15 Dec: their tab box floors at 254 (measured at 1280, 1272 and 1220 with the inspector visible) and the tabs overflow
    it; ours shrank to 36 instead, which let the centre slot keep its 276 and pushed the squeeze into the tab box. With the
    same floor the squeeze lands where theirs does and the fold fires at the same widths. */
-#topbar #mode-seg { flex: 1 1 0; min-width: 254px; }
-#topbar #toolbar-center { flex: 1 1 0; min-width: max-content; justify-content: center; margin-left: 0; }
-#topbar .right { position: static; order: 5; flex: 1 1 0; min-width: max-content; margin-left: 0; justify-content: flex-end; }
+#topbar #mode-seg { flex: 0 0 auto; min-width: max-content; }
+/* 15 Dec: min-width was 254px while the five tabs need 322.28, so at 1280 the container shrank below its own
+   content, the tabs overflowed it and the centre dock covered the last 46 px of Material - unclickable, label
+   clipped to "Ma". max-content holds the tabs at their own width at every viewport. */
+#topbar #toolbar-center { flex: 0 0 auto; width: max-content; min-width: 0; justify-content: center; margin-left: 12px; padding: 0 29px; }
+/* 15 Dec: their centre slot is 334 wide at 678..1012 holding the 276 expanded dock at 707..983, and 132 wide at
+   666.28..798.28 holding the collapsed dock. Content-sized plus 29 px a side and a 12 px left offset reproduces both;
+   collapsed it is tabs + 12 with no padding, which is where their dock sits at 1280. */
+#topbar[data-top-bar-cramped] #toolbar-center { padding: 0; margin-left: 0; }
+#topbar .right { position: absolute; top: 0; right: 242px; left: auto; order: 5; min-width: 0; width: max-content; margin-left: 0; margin-right: 0; justify-content: flex-end; }
+/* 15 Dec: anchored 230 px from the bar's right padding edge, which puts its right edge at 1038 at 1280 and 1358 at
+   1600 - theirs exactly (12 pad + 21 gap + 28 toggle + 8 + 173 chip = 242 from the window edge). It used to be an
+   in-flow flex item held at that edge only by margin-right, which worked exactly while the row's content filled the
+   width - the moment the mode tabs kept their true 322 px the row was 43 px too wide and the cluster spilled into
+   the panel. Out of flow, its position no longer depends on the rest of the row. */
 /* 15 Dec: the camera pair belongs at the end of the bar, after the right cluster, as theirs is (their Export 1298, Hide
    Inspector 1379, Select 1415). The old order put the pair before the cluster with a 234px reserve on the cluster's right,
    which parked the pair at x893 and left the centre 230px of room where theirs has 509. These two rules beat the order
@@ -436,5 +450,8 @@ button, input, select, textarea { font-family: inherit; }
    from #right by the cramped observer (topbarCramped70.js) into --inspector-w; the 12 is the bar's own padding. Their two
    slots floor at max-content: 267 with the inspector visible, 307 with it hidden (the Show Inspector button lives in that
    slot there), so ours carries the same two floors. */
-#topbar > .right { order: 5; margin-left: 0; margin-right: max(0px, calc(var(--inspector-w, 0px) - 12px)); min-width: 267px; }
+#topbar > .right { order: 5; margin-left: 0; margin-right: 0; min-width: 0; }
 body.right-hidden #topbar > .right { min-width: 307px; }
+
+/* 15 Dec: the camera chip in the bar is their 173x24, not the 22 the panel row used */
+#topbar .tb-campair .cam-btn { height: 24px; }
