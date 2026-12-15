@@ -217,6 +217,9 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 #perf-btn { width: 28px; height: 28px; padding: 0; font-size: 11px; font-weight: 400; color: rgba(255,255,255,.7); }
 #topbar #inspector-toggle { width: 28px; height: 28px; }
 /* مُنتقي الكاميرا في طرف الشريط الأيمن كما عندهم (173x24، فتحة 6px، خط 12px) */
+/* 15 Dec: their zoom chip is 47 wide and their right group ends 12 px before the inspector column; ours was 45 and ended
+   16 px short, which put Export on 1354 against their 1358. Measured after: zoom 1141..1188, Export ends 1358. */
+#topbar #zoom-btn { width: 47px; min-width: 47px; }
 #topbar .cam-select { height: 24px; min-width: 173px; max-width: 173px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text); font-size: 12px; padding: 0 6px; }
 /* their inspector header row: hide button first, camera select filling the rest of the row */
 /* their header at 1500: panel 1258..1500, hide toggle 28 at 1279 (21 of padding), 8 gap, camera chip 173 at 1315..1488, 12 to the edge */
@@ -368,7 +371,9 @@ button, input, select, textarea { font-family: inherit; }
      beside the four create controls at 1280, the bar's own overflow measurement sees it, and the cramped rule hides them -
      which is the order the two rules have to act in. Measured at 1280: before this, Performance's centre hit Hide
      Inspector and Share's and Export's hit the camera select. */
-  #topbar .right { right: 233px; display: flex; flex-direction: row; align-items: center; gap: 12px; }
+  /* 15 Dec: 229, not 233. Their right group's last control (Export) ends at 1358 and their camera container starts at 1371,
+     so the group's right edge is 1371 and the gap to the camera is 13. Ours ended Export at 1354 with the edge at 1367. */
+  #topbar .right { right: 229px; display: flex; flex-direction: row; align-items: center; gap: 12px; }
   #topbar .right .tb-presence { order: 1; }
   #topbar .right .tb-rightside { order: 2; }
   #topbar .right .tb-campair { position: static; right: auto; order: 3; }
