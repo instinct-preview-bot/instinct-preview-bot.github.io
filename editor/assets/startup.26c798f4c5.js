@@ -432,7 +432,20 @@ vec3 gBlur136(sampler2D sp, vec2 U, vec2 scale, float lod, sampler2D dm, vec2 un
     // 25,167 at thickness 0). At U it responds: 53,431 against 2,110 with the occluder in front, startup 95413b934c.
     float opaqueDepth = unpackRGBAToDepth(texture(dm, U));
     gDbg136 = vec2(opaqueDepth, gl_FragCoord.z);
-    if (opaqueDepth != 0.0 && opaqueDepth < gl_FragCoord.z) {
+    // The occluder has to be NEARER by a real margin, not by a hair. Window depth spans the whole near-to-far range as
+    // 0..1, so a fraction of 1.0 is a fraction of the scene's depth range and holds at any near/far. Derivation from this
+    // row's own measurements (startup 900d58bebe local, startup 9d8b37c33b served): on the document's own scene the test
+    // was accepting differences of 0.004 and 0.008 in window depth - surfaces almost exactly on the glass, 35,247 px of
+    // them at thickness 30 - while a real occluder in front read 0.337.
+    // The margin was chosen from a sweep of the same operands, occluder in front at thickness 30 against the same wall at
+    // thickness 0 (glass-masked px): 0.002 53,431/2,110 - 0.005 29,123/2,094 - 0.01 24,841/2,093 - 0.015 18,761/2,090 -
+    // 0.02 3,086/2,088. The control is flat, so the sweep measures the signal: 0.02 collapses it to 1.5x the control,
+    // 0.01 keeps 11.9x while cutting the near-coincidence firing on the document scene from 35,247 to 6,944. 0.01 is
+    // 2.5x above the 0.004 cluster that started this and 34x below a real occluder at 0.337.
+    // The != 0 test stays exactly as it was: the plain scene (nothing but the pane) fires 0 of 215,554 glass px with it,
+    // which is a proof that empty depth is excluded, not a coincidence.
+    const float OCCL_MARGIN136 = 0.01;
+    if (opaqueDepth != 0.0 && opaqueDepth < gl_FragCoord.z - OCCL_MARGIN136) {
       uv = unrefractedU;
       lod = lod > 4.0 ? lod : lod / 2.0;
       gFell136 = 1.0;
