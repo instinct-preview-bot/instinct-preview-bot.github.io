@@ -1,0 +1,1 @@
+var n=null,o=new Set;function i(t){let e=typeof t=="string"&&t.trim()?t.trim():null;if(e!==n){n=e;for(let r of o)try{r(n)}catch{}}}function c(){return n}function u(t){return o.add(t),()=>o.delete(t)}export{i as a,c as b,u as c};

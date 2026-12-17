@@ -1,4 +1,4 @@
-import{a as z,b as w,c as H,d as j,e as ee,f as ne,h as te}from"./chunk-FHBL6EXM.js";import{a as Y}from"./chunk-BS7RWCPA.js";import{a as oe,b as B,c as ie}from"./chunk-VS6ADEUX.js";import"./chunk-E66R5KV2.js";import"./chunk-T72IW7ZN.js";import"./chunk-C77CTDP2.js";var u=p=>Number.isFinite(p)?p.toFixed(6):"0.0",D=p=>`vec3( ${u(p[0])}, ${u(p[1])}, ${u(p[2])} )`,ae=`vec3 scBlend136( vec3 a, vec3 b, float al, int mo ) {
+import{a as z,b as w,c as H,d as j,e as ee,f as ne,h as te}from"./chunk-FHBL6EXM.js";import{a as oe,b as B,c as ie}from"./chunk-VS6ADEUX.js";import{a as Y}from"./chunk-BS7RWCPA.js";import"./chunk-E66R5KV2.js";import"./chunk-T72IW7ZN.js";import"./chunk-C77CTDP2.js";var u=p=>Number.isFinite(p)?p.toFixed(6):"0.0",D=p=>`vec3( ${u(p[0])}, ${u(p[1])}, ${u(p[2])} )`,ae=`vec3 scBlend136( vec3 a, vec3 b, float al, int mo ) {
   if ( mo == 0 ) return mix( a, b, al );
   if ( mo == 1 ) return mix( a, a * b, al );
   if ( mo == 2 ) return mix( a, vec3(1.0) - (vec3(1.0) - a) * (vec3(1.0) - b), al );
