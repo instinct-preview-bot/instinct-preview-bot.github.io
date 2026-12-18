@@ -157,3 +157,11 @@
 .c70-pvtime{color:rgba(255,255,255,.4);font-size:11px}
 .c70-pvmsg{color:rgba(255,255,255,.85);font-size:12px;line-height:1.35;word-break:break-word}
 .c70-pvreplies{color:rgba(255,255,255,.4);font-size:11px;margin-top:4px}
+
+/* Their selection pill (0s3fce_st__kq.js@687545): a small numbered pill beside the selected object that opens its thread.
+   Sized to our own pin's type scale - 11 px label, 20 px tall, 10 px radius - because their pill's own box was not
+   measurable from the bundle. */
+.c70-pill { position: fixed; z-index: 5; pointer-events: auto; height: 20px; padding: 0 8px; box-sizing: border-box; border: 1px solid rgb(44,44,44);
+  border-radius: 10px; background: rgb(26,26,26); color: rgba(255,255,255,.86); font: 11px/18px 'Spline Sans', system-ui, sans-serif;
+  white-space: nowrap; cursor: pointer; }
+.c70-pill:hover { border-color: rgba(255,255,255,.41); color: #fff; }
