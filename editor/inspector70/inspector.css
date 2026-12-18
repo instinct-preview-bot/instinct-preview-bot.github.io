@@ -62,6 +62,7 @@
    51.61 / 40.70 / 40.69, where Grid and Off sit at the floor and Both clears it. min-width 40.7 reproduces all six. */
 .inspector70 .i70-segmented.i70-segmented-free button { flex:0 0 auto; min-width:40.7px; padding:0 8px; letter-spacing:.3px; }
 .inspector70 .i70-segmented button[aria-checked=true] { background:#4a4a4a; color:var(--text); }
+.inspector70 .i70-axes button[aria-pressed=true] { background:#4a4a4a; color:var(--text); }
 .inspector70 .i70-segmented button:focus-visible { outline:1px solid #54b8fb; }
 .inspector70 .i70-header-action { margin-left:auto; border:0; background:none; color:#aaa; padding:0; width:20px; height:20px; font:20px/20px system-ui,sans-serif; cursor:pointer; }
 .inspector70 .i70-header-action:disabled { opacity:.4; }
