@@ -14,7 +14,14 @@
   font: 500 11px/12.65px InspectorSpline70, system-ui, sans-serif; }
 .inspector70 .rsec > header:focus-visible { box-shadow: inset 0 0 0 1px #54b8fb; }
 .inspector70 .rsec > header .chev { margin-left: auto; color: #888; font-size: 14px; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; flex: none; }
-.inspector70 .rsec > header > span:first-child { width: 55px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 18 Dec: THE TITLE BOX IS 55 WIDE AND THE TEXT IS NOT CLIPPED. Measured on the served page at 1280: twelve section
+   headers, every one at clientWidth 55, four overflow it - "Ambient Shadows" scrollWidth 96, "Global Illumination" 101,
+   "Simulation" 57, "Global Settings" 82 - and the stored text was correct in all twelve. Their header is a 55-wide title
+   followed by a 146-wide attachment area at +59, and on a section with no attachments that area is empty, so their title
+   simply draws across it. Ours clipped at the box edge with an ellipsis, which turns a correct label into a cut one - a
+   first-second difference on a panel whose whole acceptance is that every label is theirs, in their letters.
+   So: keep their 55px box, drop the clipping. The title is allowed to draw past its box the way theirs does. */
+.inspector70 .rsec > header > span:first-child { width: 55px; flex: none; white-space: nowrap; }
 .inspector70 .rsec .body { padding: 11px 12px 15px; }
 .inspector70 .rsec.closed .body { display: none; }
 .inspector70 .insp-row { min-height: 24px; padding: 0; gap: 4px; font: 11px/12.65px InspectorSpline70, system-ui, sans-serif; color: var(--text-dim); }
