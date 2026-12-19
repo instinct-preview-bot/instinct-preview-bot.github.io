@@ -203,3 +203,5 @@
 
 /* separatorLarge wins over the per-panel separator rule: 16 above, 14 below (their Public URL 366, Viewer 422). */
 .x70-panel .x70-sep.large{margin:16px 0 14px}
+/* 19 Dec: a stacked field whose only value is fixed (STL's Format row) - a value, not a dropdown with one entry. */
+.x70-stackone{display:flex;align-items:center;height:32px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.95);font-size:12px}
