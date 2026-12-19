@@ -51,7 +51,15 @@
    the 8px scrub strip. */
 .inspector70 .i70-axis:not(:empty) { width: 20px; min-width: 20px; justify-content: center; padding: 0; }
 .inspector70 .i70-number input { background: none; width: 100%; min-width: 0; border: 0; padding: 0; letter-spacing: .3px; color: var(--sp-text-secondary); outline: none; font: 11px InspectorSpline70, system-ui, sans-serif; } /* 11 Dec: the 4px 8px padding measured on their field was tried and REVERTED - in our 44px field at our glyph widths it clipped "0.40" to "0.4(", so the 5px left offset stays and is named. Measured off their panel - value ink peaks at 187 on a 30 ground, which is white at .7; ours was black at .7, the same alpha on the opposite base */
-.inspector70 .i70-row > span:first-child { color: rgba(255,255,255,.6); } /* 11 Dec: a pixel comparison on the same string at 11px found the ink box identical to theirs and the ink DARK (14 on a 37 ground) where theirs is light (165) - the label was black at 60% on a dark panel */
+/* 11 Dec: a pixel comparison on the same string at 11px found the ink box identical to theirs and the ink DARK
+   (14 on a 37 ground) where theirs is light (165) - the label was black at 60% on a dark panel. */
+.inspector70 .i70-row > span:first-child { color: rgba(255,255,255,.6); }
+/* 19 Dec: their row label is 60% of the panel's own ink base, and that base flips with the theme. Measured on their live
+   editor in one session, dark column then light (app.spline.design/file/27ef2673, Fog section expanded): the label element
+   computes rgba(255,255,255,0.6) in dark and rgba(0,0,0,0.6) in light, 11px/400 in both. The dark value above was measured
+   11 Dec and STAYS as measured; this is the light half, which landed after it and was missing, so every labelled row drew
+   white on a white panel. Theme-scoped on purpose: a rule measured against one theme does not get rewritten for the other. */
+:root[data-theme=light] .inspector70 .i70-row > span:first-child { color: rgba(0,0,0,.6); }
 .inspector70 .i70-number input[aria-invalid=true] { color: #ff8d8d; }
 .inspector70 input:disabled, .inspector70 select:disabled, .inspector70 button:disabled { opacity: .45; cursor: not-allowed; }
 .inspector70 .i70-wide, .inspector70 .i70-asset { border: 0; border-radius: 7px; min-height: 25px; width: 100%; text-align: center; color: var(--text-dim); background: var(--bg-input); font: 600 11px InspectorSpline70, system-ui, sans-serif; cursor: pointer; margin-top: 11px; }
@@ -101,3 +109,9 @@
    cap here was what held ours at 80 through both a width rule and an inline width - max-width caps either. */
 .inspector70 .i70-auto-zoom { max-width:141px; }
 .inspector70 .i70-snapping { min-width:120px; max-width:141px; }
+
+/* 19 Dec: a section greyed because our renderer has no consumer for its record (Global Illumination, God Rays).
+   Their editor is live on these rows, so the section stays in the panel at its measured shape; only the label dims,
+   and each control keeps its own disabled opacity. The reason is on the header and on every row's title. */
+.inspector70 .rsec.rsec-unbuilt > header > span:first-child { opacity: .55; }
+.inspector70 .rsec.rsec-unbuilt > header { cursor: pointer; }
