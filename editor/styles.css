@@ -17,7 +17,7 @@
   --sp-input-bg: #ffffff0d; --sp-input-hover: #ffffff17; --sp-thumb: #505050;
   --sp-root-bg: #232323;
   /* their editor surround: 6px checker of #333333/#3e3e3e behind a transparent scene, #1e1e1e shell, #262626 inspector */
-  --shell-bg: #1e1e1e; --inspector-bg: #262626; --checker-a: #333333; --checker-b: #3e3e3e;
+  --shell-bg: #1e1e1e; --inspector-bg: #262626; --checker-a: #333333; --checker-b: #3e3e3e; --stage-bg: #1e1e1e;
   /* our semantic names, mapped onto their steps so the whole shell follows one ladder */
   --bg-panel: var(--sp-menu-bg); --bg-panel2: var(--sp-root-bg); --bg-input: var(--sp-input-bg); --border: var(--sp-border-strong);
   --text: var(--sp-text-primary); --text-dim: var(--sp-text-tertiary); --accent: var(--sp-accent-text);
@@ -66,7 +66,7 @@
   --inspector-bg: #fff;           /* --color-panel-background */
   /* their light checker is their own asset, fetched byte-for-byte from app.spline.design/_assets/_images/checkboard24-light.png
      (24x24 PNG, 178 bytes) and inlined so it cannot go missing from a build. */
-  --checker-a: transparent; --checker-b: transparent;
+  --checker-a: transparent; --checker-b: transparent; --stage-bg: #fff;
   --checker-img: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABHSURBVHgB7ZSxDQAgDMNcxMoD/P8hD/AAHSpAHZqMVSQPtWLA5Jzl3Eek3/gcAfIBhm9FyBavrx8UAHQe2YK2qC5AWyTAfTZvJwZx8F/JAAAAAABJRU5ErkJggg==");
   /* the alpha residue. Only .14 is published by their light block (--color-button-light-hover / --border-color-strong,
      both #00000014). The rest are NOT published, so each keeps its dark value in both themes rather than an invented
@@ -191,10 +191,7 @@ body[data-editor-tab="render"] #work { grid-template-columns: 320px 1fr 260px; }
 .xyz label { display: flex; align-items: center; gap: 4px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; font-size: 11px; color: var(--text-dim); }
 .xyz input { width: 100%; background: none; border: none; color: var(--text); font-size: 12.5px; outline: none; }
 .hint { color: var(--text-dim); padding: 14px 12px; }
-#stage { position: relative; min-width: 0; background-color: var(--checker-a);
-  background-image: var(--checker-img, none), linear-gradient(45deg, var(--checker-b) 25%, transparent 25%, transparent 75%, var(--checker-b) 75%),
-                    linear-gradient(45deg, var(--checker-b) 25%, transparent 25%, transparent 75%, var(--checker-b) 75%);
-  background-size: 12px 12px; background-position: 0 0, 6px 6px; }
+#stage { position: relative; min-width: 0; background-color: var(--stage-bg); }
 #view { width: 100%; height: 100%; display: block; touch-action: none; }
 #gpu-badge { pointer-events: none; position: absolute; top: 10px; inset-inline-start: 10px; background: #3a2f14; color: #ffd977; padding: 3px 10px; border-radius: 6px; font-size: 11.5px; }
 /* their view cube is 80x80 at [1278,721] and their projection control 38x32 at [1278,685], both measured at 1600x813 on 12 Dec */
