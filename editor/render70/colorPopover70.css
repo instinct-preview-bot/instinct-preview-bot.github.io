@@ -61,7 +61,7 @@
 ._6HTKhG_item { color: #ffffffb3; align-items: center; gap: 8px; min-width: unset; border-radius: 6px; padding: 6px 12px; display: flex; overflow: hidden; }
 ._6HTKhG_item span { overflow: hidden; }
 ._6HTKhG_item span:last-of-type { width: 100%; }
-._6HTKhG_item[data-highlighted] { color: white; background: rgba(255, 255, 255, 0.1); outline: none; }
+._6HTKhG_item[data-highlighted] { color: white; background: var(--sp-elev-3); outline: none; }
 :root[data-theme="light"] ._6HTKhG_item[data-highlighted] { background: rgba(0, 0, 0, 0.06); }
 ._2OUpBq_container { background: #ffffff0d; border-radius: 6px; color: #fff9; width: 24px; height: 24px; justify-content: center; align-items: center; margin: 0px; padding: 0px; display: flex; }
 ._2OUpBq_container:hover:enabled { background: #ffffff17; }

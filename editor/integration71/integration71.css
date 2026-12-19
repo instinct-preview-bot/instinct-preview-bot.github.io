@@ -40,17 +40,17 @@
 #mode-seg { background: none; padding: 0; gap: 2px; display: flex; align-items: center; height: 28px; }
 #mode-seg button { text-align: center; }
 /* أزرار النموذج في Chrome تحمل letter-spacing: normal من ورقة الوكيل، فلا ترث .3px من الشريط - يُعاد الوراثة صريحاً. */
-#mode-seg button { letter-spacing: inherit; font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, Arial, sans-serif; font-size: 11px; font-weight: 500; padding: 0 14px; height: 100%; line-height: 1; border: 0; border-radius: 6px; background: transparent; color: rgba(255,255,255,.7); cursor: pointer; }
-/* active: background var(--highlight-color) = #ffffff1a، والنص #ffffffeb. hover: color-mix(highlight 50%) = #ffffff0d. */
-#mode-seg button.on { background: rgba(255,255,255,.1); box-shadow: none; color: rgba(255,255,255,.92); }
-#mode-seg button:not(.on):enabled:hover { background: rgba(255,255,255,.05); color: rgba(255,255,255,.92); }
+#mode-seg button { letter-spacing: inherit; font-family: "Spline Sans", "SplineSans Fallback", system-ui, -apple-system, Arial, sans-serif; font-size: 11px; font-weight: 500; padding: 0 14px; height: 100%; line-height: 1; border: 0; border-radius: 6px; background: transparent; color: var(--sp-text-secondary); cursor: pointer; }
+/* active: background var(--highlight-color) = var(--sp-elev-3)، والنص #ffffffeb. hover: color-mix(highlight 50%) = var(--sp-elev-2). */
+#mode-seg button.on { background: var(--sp-elev-3); box-shadow: none; color: var(--sp-text-primary); }
+#mode-seg button:not(.on):enabled:hover { background: var(--sp-elev-2); color: var(--sp-text-primary); }
 /* Render: الشاشة تخرج من وضع التحرير فيختفي الجيزمو. لوحة المود نفسها لسه مواصفتها ما وصلتش. */
 body[data-editor-tab="render"] #gizmo { display: none; }
 /* شرائح المعاينة من نفس ملف CSS عندهم: .R_qsTq_chips { display:flex; align-items:center; gap:8px; margin-left:6px }
    و.R_qsTq_chip { 28x28، radius 6، background var(--color-toolbar)، colour secondary }، والأيقونة 14x14. */
 #mode-seg .mode-chips { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
-#mode-seg .mode-chip { width: 28px; height: 28px; border-radius: 6px; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--bg-panel, rgba(255,255,255,.06)); color: rgba(255,255,255,.7); cursor: pointer; }
-#mode-seg .mode-chip:hover { color: rgba(255,255,255,.92); }
+#mode-seg .mode-chip { width: 28px; height: 28px; border-radius: 6px; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--bg-panel, var(--sp-elev-2)); color: var(--sp-text-secondary); cursor: pointer; }
+#mode-seg .mode-chip:hover { color: var(--sp-text-primary); }
 #mode-seg .mode-chip svg { width: 14px; height: 14px; }
 @media (min-width: 1600px) { #mode-seg { position: absolute; left: 336px; } }
 
@@ -63,8 +63,8 @@ body[data-editor-tab="render"] #gizmo { display: none; }
    (max(0px, inspectorWidth - 12px) in styles.css, fed by topbarCramped70.js). A second copy of it here overrode that at
    1600 only, which is why the hidden state kept a 230px reserve there. */
 /* chrome batch 1: this rule was painting Share and Export 70 percent BLACK on the dark bar - the readability defect.
-   Their Share is text rgba(255,255,255,.7) on rgba(255,255,255,.08), padding 6px 12px, 11 px weight 500, 55x28. */
-#topbar .right > .btn { border-radius: 6px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); font-size: 11px;
+   Their Share is text var(--sp-text-secondary) on var(--sp-elev-2), padding 6px 12px, 11 px weight 500, 55x28. */
+#topbar .right > .btn { border-radius: 6px; background: var(--sp-elev-2); color: var(--sp-text-secondary); font-size: 11px;
   font-weight: 500; padding: 6px 12px; height: 28px; width: 55px; border: none; }
 /* their Export is 60x28 with 4px 12px padding; Share is 55x28 with 6px 12px. */
 #topbar .right > .btn.primary { width: 60px; padding: 4px 12px; }
@@ -73,16 +73,16 @@ body[data-editor-tab="render"] #gizmo { display: none; }
    is one level deeper, inside .tb-rightside, so no declaration in it applied - the acting width is 47 from
    styles.css `#topbar #zoom-btn`, which is their measured 47. Removed rather than left to read as a live rule. */
 
-/* chrome batch 1: their object selector is a button plus popover, 173x24, radius 6, background #ffffff0d, text 11px
-   #ffffffb3, chevron at the right. The popover is theirs in shape only where it was measured: an anchored panel with
+/* chrome batch 1: their object selector is a button plus popover, 173x24, radius 6, background var(--sp-elev-2), text 11px
+   var(--sp-text-secondary), chevron at the right. The popover is theirs in shape only where it was measured: an anchored panel with
    25 px rows and the current row marked. */
 #topbar .cam-holder { position: relative; display: inline-flex; }
-#topbar .cam-btn { width: 173px; height: 24px; border: 0; border-radius: 6px; background: #ffffff0d; color: #ffffffb3; font: 11px "Spline Sans", system-ui, sans-serif; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; cursor: pointer; }
+#topbar .cam-btn { width: 173px; height: 24px; border: 0; border-radius: 6px; background: var(--sp-elev-2); color: var(--sp-text-secondary); font: 11px "Spline Sans", system-ui, sans-serif; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; cursor: pointer; }
 #topbar .cam-btn-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
 #topbar .cam-btn-chev { width: 8px; height: 8px; flex: none; background: currentColor; opacity: .6; clip-path: polygon(0 25%, 100% 25%, 50% 75%); }
 #topbar .cam-menu { position: absolute; top: 28px; right: 0; z-index: 40; min-width: 173px; padding: 6px; background: var(--sp-menu-bg); border: 1px solid var(--sp-border-strong); border-radius: 8px; box-shadow: 0 6px 24px #00000080; }
-#topbar .cam-row { display: block; width: 100%; height: 25px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: #ffffffb3; font: 11px "Spline Sans", system-ui, sans-serif; text-align: left; cursor: pointer; }
-#topbar .cam-row:hover { background: #ffffff0d; }
+#topbar .cam-row { display: block; width: 100%; height: 25px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--sp-text-secondary); font: 11px "Spline Sans", system-ui, sans-serif; text-align: left; cursor: pointer; }
+#topbar .cam-row:hover { background: var(--sp-elev-2); }
 #topbar .cam-row[aria-selected="true"] { color: #ffffff; }
 #topbar .tb-campair #inspector-toggle { width: 28px; height: 28px; }
 
@@ -94,22 +94,22 @@ body[data-editor-tab="render"] #render-stage { display: block; position: absolut
 body[data-editor-tab="render"] #view { visibility: hidden; }
 .r70-panel { font-size: 11px; }
 .r70-tabs { display: flex; gap: 2px; height: 28px; align-items: center; padding: 6px 8px; }
-.r70-tab { border: 0; background: transparent; color: rgba(255,255,255,.7); font-size: 11px; font-weight: 500; height: 28px; padding: 0 10px; border-radius: 6px; cursor: pointer; letter-spacing: inherit; }
-.r70-tab.on { background: rgba(255,255,255,.1); color: rgba(255,255,255,.92); }
+.r70-tab { border: 0; background: transparent; color: var(--sp-text-secondary); font-size: 11px; font-weight: 500; height: 28px; padding: 0 10px; border-radius: 6px; cursor: pointer; letter-spacing: inherit; }
+.r70-tab.on { background: var(--sp-elev-3); color: var(--sp-text-primary); }
 .r70-scroll { flex: 1 1 auto; overflow-y: auto; }
-.r70-sec { border-top: 1px solid rgba(255,255,255,.06); }
+.r70-sec { border-top: 1px solid var(--sp-elev-2); }
 .r70-sech { display: flex; align-items: center; justify-content: space-between; height: 28px; padding: 0 10px; cursor: pointer; }
-.r70-sect { color: rgba(255,255,255,.92); font-size: 11px; font-weight: 500; letter-spacing: 0; }
-.r70-chev { width: 6px; height: 6px; border-right: 1px solid rgba(255,255,255,.5); border-bottom: 1px solid rgba(255,255,255,.5); transform: rotate(45deg); }
+.r70-sect { color: var(--sp-text-primary); font-size: 11px; font-weight: 500; letter-spacing: 0; }
+.r70-chev { width: 6px; height: 6px; border-right: 1px solid var(--sp-label-group); border-bottom: 1px solid var(--sp-label-group); transform: rotate(45deg); }
 .r70-sec.closed .r70-secb { display: none; }
 .r70-secb { padding: 0 10px 8px; }
 .r70-row { display: flex; align-items: center; justify-content: space-between; min-height: 26px; gap: 8px; }
 .r70-row[hidden] { display: none; } /* 1022: display:flex يتجاوز قاعدة [hidden] الافتراضية */
 .r70-sw.r70-headsw { width: 32px; margin-right: 8px; } /* 1030: 32x16 in their header, 32 wide + 8 = the 40 between it and the chevron */
 .r70-sw.r70-headsw.on .r70-knob { transform: translateX(16px); } /* 1030: 32 - 2 padding - 14 knob */
-.r70-label { color: rgba(255,255,255,.7); font-size: 11px; letter-spacing: .3px; }
-.r70-val { color: rgba(255,255,255,.92); font-size: 11px; }
-.r70-select, .r70-num { background: rgba(255,255,255,.06); border: 0; border-radius: 6px; color: rgba(255,255,255,.92); font-size: 11px; height: 24px; padding: 0 8px; letter-spacing: inherit; }
+.r70-label { color: var(--sp-text-secondary); font-size: 11px; letter-spacing: .3px; }
+.r70-val { color: var(--sp-text-primary); font-size: 11px; }
+.r70-select, .r70-num { background: var(--sp-elev-2); border: 0; border-radius: 6px; color: var(--sp-text-primary); font-size: 11px; height: 24px; padding: 0 8px; letter-spacing: inherit; }
 .r70-num { width: 64px; text-align: right; }
 .r70-slider { display: flex; align-items: center; gap: 6px; }
 .r70-array { display: flex; align-items: center; gap: 6px; }
@@ -118,21 +118,21 @@ body[data-editor-tab="render"] #view { visibility: hidden; }
 .r70-track { width: 93px; height: 24px; display: flex; align-items: center; }
 .r70-range { width: 93px; height: 24px; margin: 0; }
 .r70-seg { display: flex; gap: 2px; height: 24px; }
-.r70-segb { border: 0; background: transparent; color: rgba(255,255,255,.7); font-size: 11px; padding: 0 10px; border-radius: 6px; cursor: pointer; letter-spacing: inherit; }
-.r70-segb.on { background: rgba(255,255,255,.1); color: rgba(255,255,255,.92); }
+.r70-segb { border: 0; background: transparent; color: var(--sp-text-secondary); font-size: 11px; padding: 0 10px; border-radius: 6px; cursor: pointer; letter-spacing: inherit; }
+.r70-segb.on { background: var(--sp-elev-3); color: var(--sp-text-primary); }
 .r70-color { display: flex; align-items: center; gap: 6px; }
-.r70-swatch { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(255,255,255,.2); }
+.r70-swatch { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--sp-elev-5); }
 /* the puck is the picker's trigger, so it is a button now: no chrome of its own, just the swatch */
 button.r70-swatch { padding: 0; cursor: pointer; }
-.r70-hex, .r70-pct { font-size: 11px; color: rgba(255,255,255,.92); }
+.r70-hex, .r70-pct { font-size: 11px; color: var(--sp-text-primary); }
 /* 15 Dec: the percent cell is a control now, as theirs is - an input and a drag handle, not a display. */
-input.r70-pct { width: 40px; height: 18px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 11px; color: rgba(255,255,255,.92); text-align: left; }
-input.r70-pct:focus { outline: 1px solid rgba(255,255,255,.35); border-radius: 3px; }
-.r70-pctdrag { width: 7px; height: 14px; cursor: ew-resize; border-radius: 2px; background: linear-gradient(90deg, rgba(255,255,255,.28) 0 1px, transparent 1px 3px, rgba(255,255,255,.28) 3px 4px, transparent 4px 6px, rgba(255,255,255,.28) 6px 7px); }
-.r70-empty { color: rgba(255,255,255,.5); font-size: 11px; padding: 8px 0; }
-.r70-foot { border-top: 1px solid rgba(255,255,255,.08); padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; }
-.r70-status { color: rgba(255,255,255,.5); font-size: 11px; }
-.r70-cta { height: 28px; border: 0; border-radius: 6px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); font-size: 11px; font-weight: 500; letter-spacing: inherit; }
+input.r70-pct { width: 40px; height: 18px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 11px; color: var(--sp-text-primary); text-align: left; }
+input.r70-pct:focus { outline: 1px solid var(--sp-label); border-radius: 3px; }
+.r70-pctdrag { width: 7px; height: 14px; cursor: ew-resize; border-radius: 2px; background: linear-gradient(90deg, var(--sp-label) 0 1px, transparent 1px 3px, var(--sp-label) 3px 4px, transparent 4px 6px, var(--sp-label) 6px 7px); }
+.r70-empty { color: var(--sp-label-group); font-size: 11px; padding: 8px 0; }
+.r70-foot { border-top: 1px solid var(--sp-elev-2); padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; }
+.r70-status { color: var(--sp-label-group); font-size: 11px; }
+.r70-cta { height: 28px; border: 0; border-radius: 6px; background: var(--sp-elev-2); color: var(--sp-text-secondary); font-size: 11px; font-weight: 500; letter-spacing: inherit; }
 .r70-cta:disabled { opacity: .5; }
 /* سطح التصيير: 700x676، والمعاينة 400x225 - وEdit عنده 730x676. */
 .r70-stage { position: relative; }
@@ -149,11 +149,11 @@ body[data-editor-tab="render"] #render-stage { display: block; position: absolut
 body[data-editor-tab="render"] #view { visibility: hidden; }
 
 .r70-bares { padding: 0 10px; }
-.r70-sw { width: 26px; height: 16px; border-radius: 8px; border: 0; background: rgba(255,255,255,.16); padding: 1px; display: flex; align-items: center; cursor: pointer; }
-.r70-sw.on { background: rgba(255,255,255,.5); }
+.r70-sw { width: 26px; height: 16px; border-radius: 8px; border: 0; background: var(--sp-elev-4); padding: 1px; display: flex; align-items: center; cursor: pointer; }
+.r70-sw.on { background: var(--sp-label-group); }
 .r70-knob { width: 14px; height: 14px; border-radius: 50%; background: #e6e6e6; transition: transform .12s; }
 .r70-sw.on .r70-knob { transform: translateX(10px); }
-.r70-blank { width: 64px; height: 24px; border-radius: 6px; background: rgba(255,255,255,.04); }
+.r70-blank { width: 64px; height: 24px; border-radius: 6px; background: var(--sp-elev-1); }
 
 /* وضع Material عندهم: مساحة العرض محرّر عقد 730x676، الشريط أعلى اليسار، وحالة فارغة بزر واحد. */
 #material-surface { display: none; }
@@ -162,15 +162,15 @@ body[data-editor-tab="shader"] #view { visibility: hidden; }
 body[data-editor-tab="shader"] #timeline { display: none; }
 /* measured on theirs: 106.16x26.80 at 631.92/368.60, centring on 685/382 - the exact centre of their 730x676 graph
    area. padding 13 + letter-spacing .3 puts our text (75.2) at 105.7 wide; height 27 is theirs rounded. */
-.m70-create { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 27px; padding: 0 13px; border: 0; border-radius: 6px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.92); font-size: 11px; cursor: pointer; letter-spacing: .3px; }
-.m70-card { position: absolute; left: 176px; top: 226px; width: 266px; background: #1d1d1d; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 6px 0; }
-.m70-cardhead { height: 34px; display: flex; align-items: center; padding: 0 14px; color: rgba(255,255,255,.92); font-size: 12px; font-weight: 600; }
-.m70-nrow { height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 14px; color: rgba(255,255,255,.86); font-size: 11px; }
+.m70-create { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 27px; padding: 0 13px; border: 0; border-radius: 6px; background: var(--sp-elev-3); color: var(--sp-text-primary); font-size: 11px; cursor: pointer; letter-spacing: .3px; }
+.m70-card { position: absolute; left: 176px; top: 226px; width: 266px; background: #1d1d1d; border: 1px solid var(--sp-elev-2); border-radius: 10px; padding: 6px 0; }
+.m70-cardhead { height: 34px; display: flex; align-items: center; padding: 0 14px; color: var(--sp-text-primary); font-size: 12px; font-weight: 600; }
+.m70-nrow { height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 14px; color: var(--sp-text-tertiary); font-size: 11px; }
 .m70-nrow > span:nth-child(2) { flex: 1 1 auto; }
 .m70-dot { width: 8px; height: 8px; border-radius: 50%; background: #8a8f98; }
 .m70-dot.color { background: #e0a33a; } .m70-dot.socket { background: #3ba55d; }
 .m70-swatch { width: 76px; height: 22px; border-radius: 5px; background: #4a4f57; }
-.m70-field { width: 76px; height: 22px; border: 0; border-radius: 5px; background: rgba(255,255,255,.06); color: rgba(255,255,255,.92); font-size: 11px; padding: 0 8px; letter-spacing: inherit; }
+.m70-field { width: 76px; height: 22px; border: 0; border-radius: 5px; background: var(--sp-elev-2); color: var(--sp-text-primary); font-size: 11px; padding: 0 8px; letter-spacing: inherit; }
 /* .m70-group كان 34px وdisplay:flex وborder-top، أي ترويسة قسم لا حاوية صفوف: كل صفوف المجموعة كانت
    تتكدّس فوق بعضها في ارتفاع 34. الحاوية الآن block بلا حدّ ولا ارتفاع، والفاصل عنصر مستقل في panel70.js. */
 .m70-group { display: block; }
@@ -191,22 +191,22 @@ body[data-editor-tab="shader"] {
   /* الـ16 خاصية التي تستخدمها قواعدهم ولم تكن معرّفة عندنا: قيمها المحسوبة من محررهم 2026-12-13.
      --z-index-modal غير معرّفة عندهم على body/root فلم تُضف. */
   --color-white-060: #fff9;
-  --color-text-tertiary: #ffffff85;
+  --color-text-tertiary: var(--sp-text-tertiary);
   --color-text-opaque: white;
-  --color-text-properties: #ffffffb3;
-  --color-input-bg: #ffffff0d;
+  --color-text-properties: var(--sp-text-secondary);
+  --color-input-bg: var(--sp-elev-2);
   --color-input-bg-hover: #ffffff17;
   --color-menu-background-translucent: #252525;
   --color-opaque-elevation-3: color-mix(in srgb, white 8%, #1a1a1a);
-  --color-separators: #ffffff0d;
+  --color-separators: var(--sp-elev-2);
   --border-color-strong: #ffffff14;
   --radius-1: 6px;
   --space-1: 4px;
   --space-2: 8px;
   --space-2-b: 12px;
-  --pixel-border: 1px solid #ffffff0d;
+  --pixel-border: 1px solid var(--sp-elev-2);
   --color-opacities-elevation-1: #ffffff08;
-  --color-opacities-elevation-2: #ffffff0d;
+  --color-opacities-elevation-2: var(--sp-elev-2);
   --color-opacities-elevation-3: #ffffff14;
   --color-opacities-elevation-4: #ffffff1f;
   --color-opacities-elevation-5: #fff3;
@@ -215,7 +215,7 @@ body[data-editor-tab="shader"] {
   --color-red-600: #fd7d7f;
   --color-text-input: #fffc;
   --color-text-primary: #ffffffeb;
-  --color-text-secondary: #ffffffb3;
+  --color-text-secondary: var(--sp-text-secondary);
   --color-ui-bg-darker: color-mix(in srgb, black 10%, #1a1a1a);
   --color-yellow-500: #ffb221;
   --menu-box-shadow: 0px 4px 12px 0px #00000013;
@@ -374,7 +374,7 @@ body[data-editor-tab="shader"] {
 ._6HTKhG_trigger ._6HTKhG_componentTypeIcon { opacity: 1; color: var(--color-text-opaque); }
 :root[data-theme="light"] ._6HTKhG_trigger:hover:not([data-disabled]) { background: var(--color-input-bg); box-shadow: inset 0 0 0 1px var(--border-color-strong); }
 ._6HTKhG_viewport { padding: 0px; }
-._6HTKhG_content { z-index: 101; background: var(--color-menu-background-translucent); backdrop-filter: blur(16px); scrollbar-width: none; box-shadow: var(--menu-box-shadow), inset 0 0 0 1px #ffffff1a; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 10px; padding: 4px; overflow-y: auto; }
+._6HTKhG_content { z-index: 101; background: var(--color-menu-background-translucent); backdrop-filter: blur(16px); scrollbar-width: none; box-shadow: var(--menu-box-shadow), inset 0 0 0 1px var(--sp-elev-3); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 10px; padding: 4px; overflow-y: auto; }
 ._6HTKhG_content ._6HTKhG_icon > * { opacity: 0.6; color: var(--color-text-opaque); }
 ._6HTKhG_content ._6HTKhG_typeIcon { opacity: 0.4; color: var(--color-text-opaque); }
 ._6HTKhG_content ._6HTKhG_componentTypeIcon { opacity: 1; color: var(--color-text-opaque); }
@@ -386,7 +386,7 @@ body[data-editor-tab="shader"] {
 ._6HTKhG_item { color: var(--color-text-properties); align-items: center; gap: var(--space-2); min-width: unset; border-radius: 6px; padding: 6px 12px; display: flex; overflow: hidden; }
 ._6HTKhG_item span { overflow: hidden; }
 ._6HTKhG_item span:last-of-type { width: 100%; }
-._6HTKhG_item[data-highlighted] { color: var(--color-text-opaque); background: rgba(255, 255, 255, 0.1); outline: none; }
+._6HTKhG_item[data-highlighted] { color: var(--color-text-opaque); background: var(--sp-elev-3); outline: none; }
 ._6HTKhG_item[data-highlighted] ._6HTKhG_icon > *, ._6HTKhG_item[data-highlighted] ._6HTKhG_typeIcon, ._6HTKhG_item[data-highlighted] ._6HTKhG_componentTypeIcon { opacity: 1; color: var(--color-text-opaque); }
 :root[data-theme="light"] ._6HTKhG_item[data-highlighted] { background: rgba(0, 0, 0, 0.06); }
 ._6HTKhG_item[data-state="unchecked"]._6HTKhG_showIndicator ._6HTKhG_itemTextInner { padding-left: 24px; }

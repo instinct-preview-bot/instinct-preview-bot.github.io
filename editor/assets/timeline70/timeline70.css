@@ -26,7 +26,7 @@
   left: 0;
   right: 0;
   overflow: hidden;
-  color: rgba(255, 255, 255, 0.95);
+  color: var(--sp-text);
   font-size: 11px;
   user-select: none;
 }
@@ -36,7 +36,7 @@
 
 /* ── Timelines column ───────────────────────────────────────────────── */
 .tlx-timelines { width: var(--timeline-list-width); border-right: 1px solid #ffffff0d; height: 100%; padding: 16px 0 16px 12px; }
-.tlx-header { color: rgba(255, 255, 255, 0.7); justify-content: space-between; margin-bottom: 16px; padding-right: 16px; line-height: 16px; display: flex; }
+.tlx-header { color: var(--sp-text-secondary); justify-content: space-between; margin-bottom: 16px; padding-right: 16px; line-height: 16px; display: flex; }
 .tlx-createBtn { opacity: 0.4; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; display: flex; width: 16px; height: 17px; }
 .tlx-createBtn:hover { opacity: 0.6; }
 .tlx-createBtn svg { width: 16px; height: 16px; }
@@ -44,12 +44,12 @@
 .tlx-animationList { flex-direction: column; gap: 2px; width: calc(100% - 12px); margin: 0; padding: 0 0 16px; list-style: none; display: flex; }
 .tlx-panelItem { position: relative; }
 .tlx-animationItem { border-radius: 6px; opacity: 0.6; align-items: center; width: 100%; min-height: 32px; padding: 0 8px; display: flex; cursor: pointer; }
-.tlx-animationItem .tlx-play { stroke: rgba(255, 255, 255, 0.52); flex-shrink: 0; margin-left: 4px; margin-right: 8px; width: 16px; height: 16px; }
+.tlx-animationItem .tlx-play { stroke: var(--sp-text-tertiary); flex-shrink: 0; margin-left: 4px; margin-right: 8px; width: 16px; height: 16px; }
 .tlx-animationItem .tlx-play path { fill: none; }
 .tlx-animationItem.tlx-isSelected { color: #fff; background-color: #fff3; opacity: 1; }
 .tlx-animationItem.tlx-isSelected .tlx-play { stroke: #fff; }
-.tlx-panelItem:hover .tlx-animationItem:not(.tlx-isSelected) { background-color: #ffffff0f; color: rgba(255, 255, 255, 0.7); opacity: 0.8; }
-.tlx-delete { border-radius: 6px 0 0 6px; height: 100%; color: rgba(255, 255, 255, 0.7); top: 0; bottom: 0; left: 100%; width: 12px; cursor: pointer; opacity: 0; justify-content: center; align-items: center; display: flex; position: absolute; }
+.tlx-panelItem:hover .tlx-animationItem:not(.tlx-isSelected) { background-color: #ffffff0f; color: var(--sp-text-secondary); opacity: 0.8; }
+.tlx-delete { border-radius: 6px 0 0 6px; height: 100%; color: var(--sp-text-secondary); top: 0; bottom: 0; left: 100%; width: 12px; cursor: pointer; opacity: 0; justify-content: center; align-items: center; display: flex; position: absolute; }
 .tlx-delete:hover { background: #fd5b5d; color: #fff; }
 .tlx-panelItem:hover .tlx-delete { opacity: 1; }
 .tlx-delete svg { width: 8px; height: 8px; }
@@ -75,8 +75,8 @@
 .tlx-button.tlx-active svg { opacity: 1; color: #fff; }
 
 /* number field (their DbZsLa_ field, sizeS / hasDragLabel) */
-.tlx-numfield { width: 100%; color: rgba(255, 255, 255, 0.7); position: relative; height: 22px; }
-.tlx-numfield input { appearance: none; padding: 4px 8px; background: #ffffff0d; border: 0; border-radius: 6px; width: 100%; color: rgba(255, 255, 255, 0.7); cursor: default; outline: none; line-height: 1rem; font: inherit; }
+.tlx-numfield { width: 100%; color: var(--sp-text-secondary); position: relative; height: 22px; }
+.tlx-numfield input { appearance: none; padding: 4px 8px; background: #ffffff0d; border: 0; border-radius: 6px; width: 100%; color: var(--sp-text-secondary); cursor: default; outline: none; line-height: 1rem; font: inherit; }
 .tlx-numfield input::-webkit-inner-spin-button { appearance: none; margin: 0; }
 .tlx-numfield input:hover:enabled { background: #ffffff17; }
 .tlx-numfield input:focus { box-shadow: inset 0 0 0 1px #ffffff69; outline: none; }
@@ -145,7 +145,7 @@
 .tlx-tracksEmptySlider { justify-content: center; align-items: center; width: 100%; max-width: 520px; display: flex; position: relative; }
 .tlx-tracksEmptyList { gap: 8px; padding: 0; list-style: none; display: flex; overflow: auto hidden; }
 .tlx-tracksEmptyItem { justify-content: center; align-items: center; gap: 8px; margin-bottom: 16px; color: #ffffff85; flex-direction: column; display: flex; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
-.tlx-tracksEmptyItem:hover { color: rgba(255, 255, 255, 0.7); }
+.tlx-tracksEmptyItem:hover { color: var(--sp-text-secondary); }
 .tlx-tracksEmptyItemPreview { border-radius: 6px; background-color: #ffffff08; justify-content: center; align-items: center; width: 80px; height: 80px; display: flex; overflow: hidden; }
 .tlx-tracksEmptyItemBox { border-radius: 4px; background-color: #ffffff1f; width: 34px; height: 34px; }
 
@@ -155,7 +155,7 @@
 .tlx-group { display: block; }
 .tlx-propertiesNameWrapper { justify-content: center; align-items: center; display: flex; position: relative; }
 .tlx-groupName { width: 100%; height: var(--tracks-height); text-transform: capitalize; align-items: center; margin-bottom: 4px; padding: 4px; display: flex; }
-.tlx-groupName:hover { color: rgba(255, 255, 255, 0.7); }
+.tlx-groupName:hover { color: var(--sp-text-secondary); }
 .tlx-propertiesTrigger { background: none; border: 0; padding: 0; display: flex; cursor: pointer; color: inherit; }
 .tlx-arrowWrapper { border: 1px solid #ffffff1f; border-radius: 4px; justify-content: center; align-items: center; display: flex; width: 14px; height: 14px; }
 .tlx-arrowWrapper svg { width: 14px; height: 14px; opacity: 0.4; }
@@ -165,7 +165,7 @@
 .tlx-wrapper { width: 100%; height: var(--tracks-height); text-transform: capitalize; align-items: center; gap: 4px; margin-bottom: 4px; padding-left: 23px; display: flex; position: relative; }
 .tlx-wrapper .tlx-delete { width: 12px; height: 12px; }
 .tlx-wrapper:hover .tlx-delete { opacity: 1; }
-.tlx-label { min-width: 56px; color: rgba(255, 255, 255, 0.7); white-space: nowrap; text-overflow: ellipsis; flex-shrink: 0; align-items: center; gap: 4px; display: flex; overflow: hidden; }
+.tlx-label { min-width: 56px; color: var(--sp-text-secondary); white-space: nowrap; text-overflow: ellipsis; flex-shrink: 0; align-items: center; gap: 4px; display: flex; overflow: hidden; }
 .tlx-fields { gap: 4px; display: flex; }
 .tlx-fields .tlx-numfield { width: 49px; height: 24px; flex: 0 0 auto; }
 
