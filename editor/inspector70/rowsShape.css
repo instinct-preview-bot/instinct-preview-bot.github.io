@@ -58,7 +58,9 @@
 .inspector70 .i70-rail { position: absolute; left: 8px; top: 0; width: 77px; height: 24px; border-radius: 6px; background: var(--sp-elev-2); }
 .inspector70 .i70-thumb { background: rgb(80,80,80); }
 .inspector70 .i70-puck { width: 24px; height: 24px; }
-.inspector70 .i70-hex { width: 113px; }
+/* 19 Dec: this rule set EVERY .i70-hex to 113 and, sitting after the 42 px and 63 px rules at equal specificity, it
+   won for all of them - the material hex measured 113 against their 42 and BG Color measured 113 against their 63. The
+   113 field is .i70-hex-wide, which every wide caller already carries. */
 .inspector70 .i70-pct { width: 46px; text-align: right; }
 /* Their panel's scroll column is 229 inside a 230 panel - the scrollbar is an overlay, it takes no width, so the
    content column is the full 205 and every row ends flush at x 1268. Ours lost 16px to a classic scrollbar (panel 214,
