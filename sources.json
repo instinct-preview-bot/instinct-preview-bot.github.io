@@ -1,5 +1,13 @@
 [
  {
+  "startup": "8f4d068299",
+  "commit": "ce440e39ff375c4fac998732a948605c8134df71",
+  "commit7": "ce440e3",
+  "file": "source-8f4d068299-ce440e3.tar.gz",
+  "bytes": 10575335,
+  "at": "2026-12-20T01:06:26.426Z"
+ },
+ {
   "startup": "be060fe9ac",
   "commit": "e33818c89c416f9fe90fec8cf17742439b919d22",
   "commit7": "e33818c",
