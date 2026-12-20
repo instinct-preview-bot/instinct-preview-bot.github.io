@@ -1,5 +1,13 @@
 [
  {
+  "startup": "c7b99cd241",
+  "commit": "fba6eb1a6d357eff41742a7ada5a76a70f399b83",
+  "commit7": "fba6eb1",
+  "file": "source-c7b99cd241-fba6eb1.tar.gz",
+  "bytes": 10575132,
+  "at": "2026-12-20T00:49:18.588Z"
+ },
+ {
   "startup": "513b93b05e",
   "commit": "6d4133a32c7dcc0a079e79faab4b97e1decc0beb",
   "commit7": "6d4133a",
