@@ -1,5 +1,13 @@
 [
  {
+  "startup": "cc4368fad4",
+  "commit": "434f1ec49d867673d1132353d7d086104e6a134f",
+  "commit7": "434f1ec",
+  "file": "source-cc4368fad4-434f1ec.tar.gz",
+  "bytes": 10566210,
+  "at": "2026-12-20T00:31:53.324Z"
+ },
+ {
   "startup": "120482fd35",
   "commit": "375ec460a5630eaef820eb76a3c7b918733d0f83",
   "commit7": "375ec46",
