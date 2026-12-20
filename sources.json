@@ -1,5 +1,13 @@
 [
  {
+  "startup": "cf19a514b6",
+  "commit": "da99296a105c09ecba92d196ab70059feb820dc4",
+  "commit7": "da99296",
+  "file": "source-cf19a514b6-da99296.tar.gz",
+  "bytes": 10657362,
+  "at": "2026-12-20T21:54:09.985Z"
+ },
+ {
   "startup": "01df021938",
   "commit": "b9a93524330bed157b97585243db04d19b1163b2",
   "commit7": "b9a9352",
@@ -310,13 +318,5 @@
   "file": "source-60dc34dcaf-6737ac2.tar.gz",
   "bytes": 10877320,
   "at": "2026-12-20T09:20:50.187Z"
- },
- {
-  "startup": "3f969304da",
-  "commit": "ac1a43e59637d26265d20acd06e3eba778ba7277",
-  "commit7": "ac1a43e",
-  "file": "source-3f969304da-ac1a43e.tar.gz",
-  "bytes": 10665072,
-  "at": "2026-12-20T09:02:26.089Z"
  }
 ]
