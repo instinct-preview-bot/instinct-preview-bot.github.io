@@ -115,7 +115,11 @@ body.left-hidden #topbar .bar-left > .iconbtn:not(#sidebar-toggle), body.left-hi
    right edge, so it starts at x1021, and the content inside it is inset 30 from that edge - which leaves the content
    column at 229 on x1051, the row at 205 on x1063 and the control column at 141 on x1127, exactly where they were
    before the panel grew. Every inspector row is an offset from the row's own left edge. */
-#work { display: grid; grid-template-columns: 320px minmax(0,1fr) 242px; height: calc(100vh - 44px); }
+#work { display: grid; grid-template-columns: 320px minmax(0,1fr) 320px; height: calc(100vh - 44px); }
+/* 20 Dec: THE RIGHT RAIL IS THEIR 320 BORDER-BOX, NOT 242. Their panel root is 319 with 12px section padding,
+   which is what makes their asset row 295 wide; at 242 ours rendered the same row at 217 - the component matched
+   its measurement inside a container 78px narrower than the surface it was measured on. 320 border-box leaves a
+   319 root after the 1px divider, the same arithmetic their left aside uses. */
 /* per-mode panel width, measured on their page at 1280x720: Render is 260 at left 1020, every other mode is 230 at
    left 1050 (Object, Material, Preview, Code). Ours was 259 in every mode. */
 body[data-editor-tab="render"] #work { grid-template-columns: 320px 1fr 260px; }
@@ -231,7 +235,7 @@ body.ui-hidden #left, body.ui-hidden #right, body.ui-hidden #timeline { display:
 #code-output { max-height: 90px; overflow: auto; margin: 0; padding: 8px 10px; border-top: 1px solid var(--border); font: 11px ui-monospace, monospace; white-space: pre-wrap; }
 #code-output.ok { color: #3ecf6e; } #code-output.err { color: #ff6b6b; }
 
-body.left-hidden #work { grid-template-columns: 0 minmax(0,1fr) 242px; }
+body.left-hidden #work { grid-template-columns: 0 minmax(0,1fr) 320px; }
 body.left-hidden[data-editor-tab="render"] #work { grid-template-columns: 0 1fr 260px; }
 body.left-hidden #left { display: none; }
 /* Their canvas keeps a 16 px gutter against the window edge only where a panel has gone: with both panels hidden the
