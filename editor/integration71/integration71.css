@@ -134,10 +134,9 @@ input.r70-pct:focus { outline: 1px solid var(--sp-label); border-radius: 3px; }
 .r70-status { color: var(--sp-label-group); font-size: 11px; }
 .r70-cta { height: 28px; border: 0; border-radius: 6px; background: var(--sp-elev-2); color: var(--sp-text-secondary); font-size: 11px; font-weight: 500; letter-spacing: inherit; }
 .r70-cta:disabled { opacity: .5; }
-/* سطح التصيير: 700x676، والمعاينة 400x225 - وEdit عنده 730x676. */
+/* سطح التصيير: 700x676 - وEdit عنده 730x676. (حُذفت معاينة 400x225 في 20 Dec: لم يكن لها كاتب ولا محتوى.) */
 .r70-stage { position: relative; }
 .r70-surface { position: absolute; left: 0; top: 0; width: 700px; height: 676px; background: #101010; }
-.r70-preview { position: absolute; left: 0; top: 0; width: 400px; height: 225px; background: #181818; }
 /* 15 Dec: the rendered frame sits on the stage at its own resolution, scaled to fit and never stretched. */
 .r70-frame { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; background: #101010; pointer-events: auto; }
 
