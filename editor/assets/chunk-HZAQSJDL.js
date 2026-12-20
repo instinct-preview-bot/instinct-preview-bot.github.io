@@ -1,4 +1,4 @@
-var P=[["<map_fragment>",10],["<color_fragment>",20],["<normal_fragment_begin>",30],["<lights_fragment_end>",40],["<opaque_fragment>",50],["<output_fragment>",50],["<tonemapping_fragment>",60],["<dithering_fragment>",70]],$={COMP136:50,TEXEL136:50,DUAL136:50,SENT136:50,SMP136:50,OUTL136:50,GUARD136:50,GUARDT136:50,LIT136:50,ALB136:50,LIGHTA136:50,HEMI136:50,CAL136:50,UVP136:50,MCPIN136:30,MCPOUT136:30,MCPPRE136:30};function b(t){if(typeof t!="string")return 0;let e=0;for(let[c,s]of P)t.includes(c)&&s>e&&(e=s);return e}var v=new WeakMap,u=0;function g(t){let e=v.get(t);return e||(e={patches:[],stashes:[]},v.set(t,e)),e}function w(t,e,c,s,o){let a=g(t),n={tag:o,stage:b(c),seq:++u,status:"threw"};n.probes=Object.keys($).filter(r=>globalThis["__"+r]!==void 0&&globalThis["__"+r]!==!1&&String(s).includes(r));try{typeof c!="string"||!c||!e.fragmentShader.includes(c)?n.status="marker-absent":(e.fragmentShader=e.fragmentShader.replace(c,s),n.status="installed")}catch(r){n.status="threw",n.error=String(r&&r.message||r)}return a.patches.push(n),n.status!=="installed"&&typeof window<"u"&&(window.__patchFail136=window.__patchFail136||[]).push({mat:t.name||t.uuid,tag:o,status:n.status,error:n.error||null}),n.status==="installed"}function S(t,e,c,s){return g(t).stashes.push({tag:c,stage:Number.isFinite(s)?s:0,seq:++u,len:e.fragmentShader.length}),e.fragmentShader}function F(t,e,c){let s=g(t),o=s.patches.filter(a=>a.status==="installed").slice(-1)[0];(s.declared=s.declared||[]).push({name:e,readStage:c,atStage:o?o.stage:0})}function T(t){if(!t)return;let e=globalThis.__auditMats136=globalThis.__auditMats136||[];e.includes(t)||e.push(t)}var d=(t,e=0)=>Number.isFinite(Number(t))?Number(t):e,i=(t,e,c)=>{let s=Array.isArray(t)?t:t&&typeof t.r=="number"?[t.r,t.g,t.b]:null,o=[];for(let a=0;a<e;a++)o.push(d(s?.[a],c[a]));return o},x=t=>`vec3( ${t.map(e=>e.toFixed(6)).join(", ")} )`,A=`
+var v=(e,c=0)=>Number.isFinite(Number(e))?Number(e):c,n=(e,c,o)=>{let i=Array.isArray(e)?e:e&&typeof e.r=="number"?[e.r,e.g,e.b]:null,r=[];for(let x=0;x<c;x++)r.push(v(i?.[x],o[x]));return r},s=e=>`vec3( ${e.map(c=>c.toFixed(6)).join(", ")} )`,P=`
 vec3 scRandom3_136( vec3 c ) {
   float j = 4096.0 * sin( dot( c, vec3( 17.0, 59.4, 15.0 ) ) );
   vec3 r;
@@ -76,7 +76,7 @@ float scPerlin_136( vec3 P ) {
   float n_xyz = mix( n_yz.x, n_yz.y, fade_xyz.x );
   return 2.2 * n_xyz;
 }
-`,j=`
+`,p=`
 vec3 scBlend136( vec3 a, vec3 b, float al, int mo ) {
   if ( mo == 0 ) return mix( a, b, al );
   if ( mo == 1 ) return mix( a, a * b, al );
@@ -87,20 +87,20 @@ vec3 scBlend136( vec3 a, vec3 b, float al, int mo ) {
   }
   return vec3( 1.0 );
 }
-`;function B(t,e){let c=Math.round(d(t.noiseType))===4?"scPerlin_136":"scSimplexFast_136",s=Math.max(Math.abs(d(t.scale,.1)),.001),o=i(t.size,3,[1,1,1]),a=d(t.move),n=i(t.fA,2,[0,0]),r=i(t.fB,2,[0,0]),l=i(t.distortion,2,[1,1]),m=i(t.colorA,3,[0,0,0]),p=i(t.colorB,3,[1,1,1]),y=i(t.colorC,3,[1,1,1]),z=globalThis.__NZCD136==="c"?i(t.colorC,3,[1,1,1]):i(t.colorD,3,[1,1,1]),_=d(t.alpha,1),h=Math.round(d(t.mode));return`{
-  vec3 nst${e} = vObj136 / ${x(o)};
-  nst${e} /= ${s.toFixed(6)};
-  vec3 nq${e} = vec3( ${c}( nst${e} ), ${c}( nst${e} + vec3( 1.0 ) ), ${c}( nst${e} + vec3( 1.0 ) ) );
-  vec3 nr${e} = vec3(
-    ${c}( nst${e} + vec3( ${l.map(f=>f.toFixed(6)).join(", ")}, 1.0 ) * nq${e} + vec3( ${n.map(f=>f.toFixed(6)).join(", ")}, 1.0 ) + ${a.toFixed(6)} ),
-    ${c}( nst${e} + vec3( ${l.map(f=>f.toFixed(6)).join(", ")}, 1.0 ) * nq${e} + vec3( ${r.map(f=>f.toFixed(6)).join(", ")}, 1.0 ) + ${a.toFixed(6)} ),
-    ${c}( nst${e} * nq${e} ) );
-  float nf${e} = ${c}( nst${e} + nr${e} );
-  vec3 nc${e} = mix( ${x(m)}, ${x(p)}, clamp( ( nf${e} * nf${e} ) * 4.0, 0.0, 1.0 ) );
-  nc${e} = mix( nc${e}, ${x(y)}, clamp( length( nq${e} ), 0.0, 1.0 ) );
-  nc${e} = mix( nc${e}, ${x(z)}, clamp( length( nr${e}.x ), 0.0, 1.0 ) );
-  float la${e} = ${_.toFixed(6)};
-  float ca${e} = la${e} / clamp( la${e} + acc136, 0.00001, 1.0 );
-  comp136 = scBlend136( comp136, clamp( nc${e}, 0.0, 1.0 ), ca${e}, ${h} );
-  acc136 = acc136 + ( 1.0 - acc136 ) * la${e};
-}`}export{b as a,w as b,S as c,F as d,T as e,A as f,j as g,B as h};
+`;function _(e,c){let o=Math.round(v(e.noiseType))===4?"scPerlin_136":"scSimplexFast_136",i=Math.max(Math.abs(v(e.scale,.1)),.001),r=n(e.size,3,[1,1,1]),x=v(e.move),a=n(e.fA,2,[0,0]),f=n(e.fB,2,[0,0]),y=n(e.distortion,2,[1,1]),d=n(e.colorA,3,[0,0,0]),z=n(e.colorB,3,[1,1,1]),g=n(e.colorC,3,[1,1,1]),m=globalThis.__NZCD136==="c"?n(e.colorC,3,[1,1,1]):n(e.colorD,3,[1,1,1]),$=v(e.alpha,1),l=Math.round(v(e.mode));return`{
+  vec3 nst${c} = vObj136 / ${s(r)};
+  nst${c} /= ${i.toFixed(6)};
+  vec3 nq${c} = vec3( ${o}( nst${c} ), ${o}( nst${c} + vec3( 1.0 ) ), ${o}( nst${c} + vec3( 1.0 ) ) );
+  vec3 nr${c} = vec3(
+    ${o}( nst${c} + vec3( ${y.map(t=>t.toFixed(6)).join(", ")}, 1.0 ) * nq${c} + vec3( ${a.map(t=>t.toFixed(6)).join(", ")}, 1.0 ) + ${x.toFixed(6)} ),
+    ${o}( nst${c} + vec3( ${y.map(t=>t.toFixed(6)).join(", ")}, 1.0 ) * nq${c} + vec3( ${f.map(t=>t.toFixed(6)).join(", ")}, 1.0 ) + ${x.toFixed(6)} ),
+    ${o}( nst${c} * nq${c} ) );
+  float nf${c} = ${o}( nst${c} + nr${c} );
+  vec3 nc${c} = mix( ${s(d)}, ${s(z)}, clamp( ( nf${c} * nf${c} ) * 4.0, 0.0, 1.0 ) );
+  nc${c} = mix( nc${c}, ${s(g)}, clamp( length( nq${c} ), 0.0, 1.0 ) );
+  nc${c} = mix( nc${c}, ${s(m)}, clamp( length( nr${c}.x ), 0.0, 1.0 ) );
+  float la${c} = ${$.toFixed(6)};
+  float ca${c} = la${c} / clamp( la${c} + acc136, 0.00001, 1.0 );
+  comp136 = scBlend136( comp136, clamp( nc${c}, 0.0, 1.0 ), ca${c}, ${l} );
+  acc136 = acc136 + ( 1.0 - acc136 ) * la${c};
+}`}export{P as a,p as b,_ as c};
