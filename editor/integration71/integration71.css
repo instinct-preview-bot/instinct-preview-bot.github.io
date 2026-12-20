@@ -80,10 +80,18 @@ body[data-editor-tab="render"] #gizmo { display: none; }
 #topbar .cam-btn { width: 173px; height: 24px; border: 0; border-radius: 6px; background: var(--sp-elev-2); color: var(--sp-text-secondary); font: 11px "Spline Sans", system-ui, sans-serif; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; cursor: pointer; }
 #topbar .cam-btn-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
 #topbar .cam-btn-chev { width: 8px; height: 8px; flex: none; background: currentColor; opacity: .6; clip-path: polygon(0 25%, 100% 25%, 50% 75%); }
-#topbar .cam-menu { position: absolute; top: 28px; right: 0; z-index: 40; min-width: 173px; padding: 6px; background: var(--sp-menu-bg); border: 1px solid var(--sp-border-strong); border-radius: 8px; box-shadow: 0 6px 24px #00000080; }
-#topbar .cam-row { display: block; width: 100%; height: 25px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--sp-text-secondary); font: 11px "Spline Sans", system-ui, sans-serif; text-align: left; cursor: pointer; }
-#topbar .cam-row:hover { background: var(--sp-elev-2); }
-#topbar .cam-row[aria-selected="true"] { color: #ffffff; }
+/* 20 Dec: THE POPOVER WAS CLIPPED AND COULD NOT BE USED. #topbar is 44 px tall with overflow:hidden, and this panel was
+   absolutely positioned inside it at top 28 px - so a 9-row menu drew 6 px of itself and the camera could not be picked
+   with a mouse at all. It is now a fixed-position panel parented to <body> (the top bar clips anything inside it) and
+   placed under the button by the control itself; the selector moved off `#topbar` because the panel no longer lives
+   there. The 24 px gutter is the measured one: their active row carries its check in a 24 px left gutter. */
+.cam-menu { position: fixed; left: 0; top: 0; z-index: 60; min-width: 173px; padding: 6px; background: var(--sp-menu-bg); border: 1px solid var(--sp-border-strong); border-radius: 8px; box-shadow: 0 6px 24px #00000080; }
+.cam-menu .cam-row { display: flex; align-items: center; width: 100%; height: 25px; padding: 0 8px 0 0; border: 0; border-radius: 6px; background: none; color: var(--sp-text-secondary); font: 11px "Spline Sans", system-ui, sans-serif; text-align: left; cursor: pointer; }
+.cam-menu .cam-row-check { flex: 0 0 24px; width: 24px; text-align: center; }
+.cam-menu .cam-row:hover { background: var(--sp-elev-2); }
+/* 20 Dec: the checked row was #ffffff, which was the dark theme's primary text written as a literal - on this build's
+   light menu the selected row was white on white and the check row could not be read. The token is the rule. */
+.cam-menu .cam-row[aria-selected="true"] { color: var(--sp-text); }
 #topbar .tb-campair #inspector-toggle { width: 28px; height: 28px; }
 
 /* وضع Render عندهم: المفتّش يُستبدل بلوحة تصيير بثلاث تبويبات، ومساحة العرض بسطح تصيير، والشريط الزمني يبقى. */
