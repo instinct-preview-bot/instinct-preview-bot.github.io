@@ -1,5 +1,13 @@
 [
  {
+  "startup": "e992ecac34",
+  "commit": "83c78b2318e058221a2516ab5569964fbe377a90",
+  "commit7": "83c78b2",
+  "file": "source-e992ecac34-83c78b2.tar.gz",
+  "bytes": 10632121,
+  "at": "2026-12-20T04:10:21.564Z"
+ },
+ {
   "startup": "c900dfd570",
   "commit": "8b4ff20a1aba9a62843c65a92a0b71cedabe61ed",
   "commit7": "8b4ff20",
