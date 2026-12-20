@@ -9,103 +9,103 @@
    (#2b99ff): their search field has no ring, its focus only returns the background to
    --color-input-bg, so the ring stays out. */
 
-#left #assetsPanel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-#left .as70-root { display: flex; flex-direction: column; height: 100%; min-height: 0;
+:is(#left,.as70-host) #assetsPanel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+:is(#left,.as70-host) .as70-root { display: flex; flex-direction: column; height: 100%; min-height: 0;
   font-family: "Spline Sans", system-ui, -apple-system, sans-serif; font-size: 11px;
   line-height: 12.65px; color: var(--sp-text); }
 
 /* ---------- sticky top: library select + Manage Libraries + search ---------- */
-#left .as70-sticky { display: flex; flex-direction: column; flex: none; }
-#left .as70-group { display: flex; flex-direction: column; gap: 8px; padding: 12px;
+:is(#left,.as70-host) .as70-sticky { display: flex; flex-direction: column; flex: none; }
+:is(#left,.as70-host) .as70-group { display: flex; flex-direction: column; gap: 8px; padding: 12px;
   border-bottom: 1px solid var(--sp-elev-2); }
 
-#left .as70-select { width: 100%; height: 32px; box-sizing: border-box; display: flex;
+:is(#left,.as70-host) .as70-select { width: 100%; height: 32px; box-sizing: border-box; display: flex;
   align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px;
   border: 0; border-radius: 6px; background: var(--sp-elev-2);
   color: var(--sp-text-secondary); font: inherit; cursor: pointer; overflow: hidden; }
-#left .as70-select:hover { background: #ffffff17; } /* _6HTKhG_trigger:hover:not([data-disabled]) */
-#left .as70-select[data-disabled] { opacity: .5; } /* _6HTKhG_trigger[data-disabled] */
-#left .as70-select > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-#left .as70-select-icon { display: block; width: 16px; height: 16px; flex: none;
+:is(#left,.as70-host) .as70-select:hover { background: #ffffff17; } /* _6HTKhG_trigger:hover:not([data-disabled]) */
+:is(#left,.as70-host) .as70-select[data-disabled] { opacity: .5; } /* _6HTKhG_trigger[data-disabled] */
+:is(#left,.as70-host) .as70-select > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+:is(#left,.as70-host) .as70-select-icon { display: block; width: 16px; height: 16px; flex: none;
   color: #fff; opacity: .4; }
-#left .as70-select-icon svg { display: block; width: 6px; height: 3px; margin: 6.5px auto 0; }
+:is(#left,.as70-host) .as70-select-icon svg { display: block; width: 6px; height: 3px; margin: 6.5px auto 0; }
 
-#left .as70-manage:hover { background: #ffffff1f; } /* UM6tdq_emphasized:hover:enabled -> elevation-4 */
-#left .as70-manage { height: 32px; box-sizing: border-box; padding: 4px 8px; border: 0;
+:is(#left,.as70-host) .as70-manage:hover { background: #ffffff1f; } /* UM6tdq_emphasized:hover:enabled -> elevation-4 */
+:is(#left,.as70-host) .as70-manage { height: 32px; box-sizing: border-box; padding: 4px 8px; border: 0;
   border-radius: 6px; background: var(--sp-elev-3); color: var(--sp-text-secondary);
   font: inherit; line-height: 16px; cursor: default; }
 
-#left .as70-searchrow { padding: 12px 12px 4px; flex: none; }
-#left .as70-search { position: relative; display: flex; align-items: center; }
-#left .as70-search input { width: 100%; height: 32px; box-sizing: border-box;
+:is(#left,.as70-host) .as70-searchrow { padding: 12px 12px 4px; flex: none; }
+:is(#left,.as70-host) .as70-search { position: relative; display: flex; align-items: center; }
+:is(#left,.as70-host) .as70-search input { width: 100%; height: 32px; box-sizing: border-box;
   padding: 4px 8px 4px 32px; border: 0; border-radius: 6px; background: var(--sp-elev-2);
   color: var(--sp-text); font: inherit; line-height: 16px; outline: none;
   appearance: none; }
-#left .as70-search input:hover { background: #ffffff17; } /* A9YJoG_input input:hover -> --color-input-bg-hover */
-#left .as70-search input:focus:hover { background: #ffffff0d; } /* A9YJoG_input input:focus:hover -> --color-input-bg */
-#left .as70-search input::placeholder { color: var(--sp-text-tertiary); }
-#left .as70-search input::-webkit-search-cancel-button { display: none; }
-#left .as70-search-icon { position: absolute; left: 8px; top: 8px; width: 16px; height: 16px;
+:is(#left,.as70-host) .as70-search input:hover { background: #ffffff17; } /* A9YJoG_input input:hover -> --color-input-bg-hover */
+:is(#left,.as70-host) .as70-search input:focus:hover { background: #ffffff0d; } /* A9YJoG_input input:focus:hover -> --color-input-bg */
+:is(#left,.as70-host) .as70-search input::placeholder { color: var(--sp-text-tertiary); }
+:is(#left,.as70-host) .as70-search input::-webkit-search-cancel-button { display: none; }
+:is(#left,.as70-host) .as70-search-icon { position: absolute; left: 8px; top: 8px; width: 16px; height: 16px;
   display: flex; color: #fff; opacity: .6; pointer-events: none; }
-#left .as70-search-icon svg { display: block; width: 16px; height: 16px; }
+:is(#left,.as70-host) .as70-search-icon svg { display: block; width: 16px; height: 16px; }
 
 /* ---------- scroll body ---------- */
-#left .as70-scroll { overflow: hidden auto; }
+:is(#left,.as70-host) .as70-scroll { overflow: hidden auto; }
 
-#left .as70-sec { position: relative; padding: 16px 12px; }
-#left .as70-sec:not(:last-child) { border-bottom: 1px solid var(--sp-elev-2); }
-#left .as70-head { height: 16px; }
-#left .as70-head1, #left .as70-head2 { height: 16px; }
-#left .as70-headrow { display: flex; align-items: center; gap: 4px; height: 16px; }
-#left .as70-title { color: var(--sp-text-primary); font-weight: 500; line-height: 16px; }
-#left .as70-attach { flex: 1 1 0%; display: flex; align-items: center;
+:is(#left,.as70-host) .as70-sec { position: relative; padding: 16px 12px; }
+:is(#left,.as70-host) .as70-sec:not(:last-child) { border-bottom: 1px solid var(--sp-elev-2); }
+:is(#left,.as70-host) .as70-head { height: 16px; }
+:is(#left,.as70-host) .as70-head1, :is(#left,.as70-host) .as70-head2 { height: 16px; }
+:is(#left,.as70-host) .as70-headrow { display: flex; align-items: center; gap: 4px; height: 16px; }
+:is(#left,.as70-host) .as70-title { color: var(--sp-text-primary); font-weight: 500; line-height: 16px; }
+:is(#left,.as70-host) .as70-attach { flex: 1 1 0%; display: flex; align-items: center;
   justify-content: space-between; min-width: 0; }
-#left .as70-attach-group { display: flex; align-items: center; gap: 4px; }
-#left .as70-att:hover { opacity: 1; } /* cKu_Mq_attachmentButton:hover */
-#left .as70-att { width: 16px; height: 16px; padding: 0; border: 0; background: none;
+:is(#left,.as70-host) .as70-attach-group { display: flex; align-items: center; gap: 4px; }
+:is(#left,.as70-host) .as70-att:hover { opacity: 1; } /* cKu_Mq_attachmentButton:hover */
+:is(#left,.as70-host) .as70-att { width: 16px; height: 16px; padding: 0; border: 0; background: none;
   color: var(--sp-text); opacity: .6; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; }
-#left .as70-att svg { display: block; width: 16px; height: 16px; }
+:is(#left,.as70-host) .as70-att svg { display: block; width: 16px; height: 16px; }
 
-#left .as70-items:not(:empty) { margin-top: 11px; }
+:is(#left,.as70-host) .as70-items:not(:empty) { margin-top: 11px; }
 
 /* ---------- one asset row ---------- */
-#left .as70-rowouter { padding: 2px 0; }
-#left .as70-rowcontainer { position: relative; }
-#left .as70-rowbox { height: 32px; }
-#left .as70-item:hover { background: #ffffff17; } /* REwpFq_container:hover -> --color-input-bg-hover */
-#left .as70-item:focus { outline: none; } /* REwpFq_container:focus */
-#left .as70-item { box-sizing: border-box; width: 100%; height: 32px; display: flex;
+:is(#left,.as70-host) .as70-rowouter { padding: 2px 0; }
+:is(#left,.as70-host) .as70-rowcontainer { position: relative; }
+:is(#left,.as70-host) .as70-rowbox { height: 32px; }
+:is(#left,.as70-host) .as70-item:hover { background: #ffffff17; } /* REwpFq_container:hover -> --color-input-bg-hover */
+:is(#left,.as70-host) .as70-item:focus { outline: none; } /* REwpFq_container:focus */
+:is(#left,.as70-host) .as70-item { box-sizing: border-box; width: 100%; height: 32px; display: flex;
   align-items: center; padding-left: 8px; padding-right: 4px; border: 0; border-radius: 6px;
   background: var(--sp-elev-2); color: inherit; font: inherit; text-align: start;
   cursor: default; }
-#left .as70-slot { width: 24px; height: 24px; flex: none; }
-#left .as70-thumb { width: 24px; height: 24px; }
-#left .as70-thumbimg { width: 24px; height: 24px; border-radius: 4px; overflow: hidden;
+:is(#left,.as70-host) .as70-slot { width: 24px; height: 24px; flex: none; }
+:is(#left,.as70-host) .as70-thumb { width: 24px; height: 24px; }
+:is(#left,.as70-host) .as70-thumbimg { width: 24px; height: 24px; border-radius: 4px; overflow: hidden;
   background-color: rgba(0, 0, 0, .2); background-position: 50% center; background-size: cover; }
-#left .as70-thumb img { display: block; width: 100%; height: 100%; }
-#left .as70-swatchslot { width: 24px; height: 16px; flex: none; }
-#left .as70-swatch { width: 16px; height: 16px; margin: 0 4px; border-radius: 4px; }
-#left .as70-content { flex: 1 1 0%; min-width: 0; display: flex; align-items: center;
+:is(#left,.as70-host) .as70-thumb img { display: block; width: 100%; height: 100%; }
+:is(#left,.as70-host) .as70-swatchslot { width: 24px; height: 16px; flex: none; }
+:is(#left,.as70-host) .as70-swatch { width: 16px; height: 16px; margin: 0 4px; border-radius: 4px; }
+:is(#left,.as70-host) .as70-content { flex: 1 1 0%; min-width: 0; display: flex; align-items: center;
   justify-content: space-between; gap: 8px; padding: 0 4px; overflow: hidden; }
-#left .as70-name { display: block; margin-left: 2px; color: var(--sp-text-secondary);
+:is(#left,.as70-host) .as70-name { display: block; margin-left: 2px; color: var(--sp-text-secondary);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#left .as70-icons { flex: none; display: flex; align-items: center; }
-#left .as70-opt { width: 16px; height: 16px; padding: 0; border: 0; background: none;
+:is(#left,.as70-host) .as70-icons { flex: none; display: flex; align-items: center; }
+:is(#left,.as70-host) .as70-opt { width: 16px; height: 16px; padding: 0; border: 0; background: none;
   color: #fff; opacity: 0; cursor: pointer; position: relative; right: -2px;
   display: inline-flex; align-items: center; justify-content: center; }
-#left .as70-item:hover .as70-opt { opacity: .4; }
-#left .as70-opt:hover { opacity: 1; } /* REwpFq_icons > :hover */
-#left .as70-opt svg { display: block; width: 16px; height: 16px; }
+:is(#left,.as70-host) .as70-item:hover .as70-opt { opacity: .4; }
+:is(#left,.as70-host) .as70-opt:hover { opacity: 1; } /* REwpFq_icons > :hover */
+:is(#left,.as70-host) .as70-opt svg { display: block; width: 16px; height: 16px; }
 
-#left .as70-close { position: absolute; top: 2px; bottom: 2px; right: -12px; width: 12px;
+:is(#left,.as70-host) .as70-close { position: absolute; top: 2px; bottom: 2px; right: -12px; width: 12px;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
   border-radius: 6px 0 0 6px; color: var(--sp-text-tertiary); opacity: 0; cursor: pointer; }
-#left .as70-rowcontainer:hover .as70-close { opacity: 1; } /* mSxZ0W_container:hover .mSxZ0W_close */
-#left .as70-close:hover { background: #fd5b5d; color: #fff; opacity: 1; }
-#left .as70-close svg { display: block; width: 16px; height: 16px; position: absolute; }
+:is(#left,.as70-host) .as70-rowcontainer:hover .as70-close { opacity: 1; } /* mSxZ0W_container:hover .mSxZ0W_close */
+:is(#left,.as70-host) .as70-close:hover { background: #fd5b5d; color: #fff; opacity: 1; }
+:is(#left,.as70-host) .as70-close svg { display: block; width: 16px; height: 16px; position: absolute; }
 
-#left .as70-noresults { padding: 12px; text-align: center; color: var(--sp-text-tertiary); }
+:is(#left,.as70-host) .as70-noresults { padding: 12px; text-align: center; color: var(--sp-text-tertiary); }
 
 /* ---------- menus (measured box: 200 wide, radius 10, padding 4, bg #252525) ---------- */
 /* Accepted rounding, 10 Dec, not a defect: their section menu measures 200x57.28 with items 24.64,
@@ -177,3 +177,18 @@
   padding: 0 4px; border: 0; border-radius: 6px; background: none;
   color: var(--sp-text-secondary); font: inherit; cursor: default; }
 .as70-edit-close { border-radius: 6px; }
+
+/* ---------- the scene panel's copy (20 Dec) ----------
+   Their five asset sections live in the RIGHT-hand scene panel, below Variables & Data, each
+   with its own search box, its own kebab and its own plus, and no library selector. It is the
+   same component and the same measurements as the left tab's, so every rule above serves both
+   through :is(#left,.as70-host); what differs is the container. The right rail scrolls as one
+   surface (#inspector), so this copy must not claim the viewport height and must not open a
+   second scrollbar inside it. */
+:is(#left,.as70-host) .as70-root.as70-flat { display: block; height: auto; min-height: 0; }
+:is(#left,.as70-host) .as70-root.as70-flat .as70-scroll { overflow: visible; }
+/* The per-section search sits inside the section, under its 16px header row. Their scene panel's
+   own placement for that field was NOT measured; the numbers here are the two measured ones that
+   compose it - the 11px gap between a header and its item list, and the search row's own 4px
+   bottom padding - rather than a new spacing value. */
+:is(#left,.as70-host) .as70-searchrow--sec { padding: 11px 0 4px; }
