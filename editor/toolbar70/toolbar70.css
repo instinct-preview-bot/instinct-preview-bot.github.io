@@ -124,3 +124,22 @@
 .t70-menu-3d { width: 173px; }
 .t70-shape-menu button { height: 32px; padding: 0 10px; }
 .t70-shape-menu .t70-item-shortcut { margin-inline-start: auto; }
+
+/* === Theme row (their main dropdown's last group). Their DOM is a label wrapping a three-option group; ours is the
+   segmented control the inspector already uses, so it takes that control's measured values (24 px, radius 6, 11/12.65,
+   selected #4a4a4a) rather than a second set invented for the menu. Scoped through .t70-menu.mainmenu70 so it outranks the
+   28.64 px menu row rule. The label has no style anywhere else because the block was never mounted before. */
+.t70-menu.mainmenu70 .i70-theme-block { display: flex; flex-direction: column; gap: 6px; padding: 6px 12px 8px; }
+.t70-menu.mainmenu70 .i70-theme-label { font-size: 11px; font-weight: 500; line-height: 12.64px; color: var(--color-text-tertiary); }
+.t70-menu.mainmenu70 .i70-theme-block .i70-segmented { display: flex; gap: 4px; min-width: 0; }
+.t70-menu.mainmenu70 .i70-theme-block .i70-segmented button { flex: 1; width: auto; min-width: 0; white-space: nowrap; height: 24px; min-height: 0; border: 0; border-radius: 6px; padding: 0 3px; background: var(--bg-input); color: var(--text-dim); font: 11px/12.65px 'Spline Sans', system-ui, sans-serif; cursor: pointer; }
+/* The selected chip is the one value NOT copied from the inspector: its #4a4a4a is a dark literal, and in the light theme
+   it draws black text on a dark chip (1.3:1). Their own active-background token is what a selected surface reads, so the
+   chip takes elevation-5 and the primary glyph. In dark that resolves to rgb(81,81,81) against their measured #4a4a4a -
+   7/255 lighter, stated rather than hidden. */
+/* Three-segment groups size each segment to its own text in their control (measured: 49.09 / 51.11 / 40.92 in a 141
+   area), which is what segmented70's i70-segmented-free class encodes. Without this the three theme labels split 187 px
+   evenly and "System Theme" wraps inside a 24 px chip - seen on the first build of this row. */
+.t70-menu.mainmenu70 .i70-theme-block .i70-segmented.i70-segmented-free button { flex: 0 0 auto; width: auto; min-width: 40.7px; padding: 0 8px; letter-spacing: .3px; }
+.t70-menu.mainmenu70 .i70-theme-block .i70-segmented button[aria-checked=true] { background: var(--color-opacities-elevation-5); color: var(--color-text-primary); }
+.t70-menu.mainmenu70 .i70-theme-block .i70-segmented button:focus-visible { outline: 1px solid #54b8fb; }
