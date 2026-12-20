@@ -1,5 +1,13 @@
 [
  {
+  "startup": "7999c23fbd",
+  "commit": "3ea97ce3e3673c4284bd3bb6589b761b106f2977",
+  "commit7": "3ea97ce",
+  "file": "source-7999c23fbd-3ea97ce.tar.gz",
+  "bytes": 10635576,
+  "at": "2026-12-20T06:33:02.859Z"
+ },
+ {
   "startup": "e7eb4b4752",
   "commit": "7efef62a486a79b8c0988a93a6ea24cc9155ae8d",
   "commit7": "7efef62",
