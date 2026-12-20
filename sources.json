@@ -1,5 +1,13 @@
 [
  {
+  "startup": "e1c0deb97c",
+  "commit": "61ccaaf44df650dfddffd373cfb5d04659d3ac5a",
+  "commit7": "61ccaaf",
+  "file": "source-e1c0deb97c-61ccaaf.tar.gz",
+  "bytes": 10633110,
+  "at": "2026-12-20T04:24:59.791Z"
+ },
+ {
   "startup": "bdcf0426e4",
   "commit": "590c8d51fa9e2c39e85807953311229f818be45e",
   "commit7": "590c8d5",
