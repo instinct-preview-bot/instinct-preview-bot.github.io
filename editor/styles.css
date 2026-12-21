@@ -537,3 +537,6 @@ body.right-hidden #topbar > .right { min-width: 307px; }
 .lighting-float .insp-row[data-row=emissive] { padding-left: 0; }
 .lighting-float .insp-row[data-row=occlusion],
 .lighting-float .insp-row[data-row=emitLight] { height: 45px; }
+
+/* هوية المستند: إشعار سطر واحد حين لا يوجد المستند المطلوب في العنوان. */
+.doc-notice70 { position: fixed; inset-block-end: 16px; inset-inline-start: 50%; translate: -50% 0; z-index: 80; background: #1e1e1e; color: #e6e6e6; border: 1px solid #ffffff26; border-radius: 8px; padding: 8px 12px; font: 12px/1.4 system-ui; box-shadow: 0 6px 18px #00000066; }
