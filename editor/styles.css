@@ -540,3 +540,46 @@ body.right-hidden #topbar > .right { min-width: 307px; }
 
 /* هوية المستند: إشعار سطر واحد حين لا يوجد المستند المطلوب في العنوان. */
 .doc-notice70 { position: fixed; inset-block-end: 16px; inset-inline-start: 50%; translate: -50% 0; z-index: 80; background: #1e1e1e; color: #e6e6e6; border: 1px solid #ffffff26; border-radius: 8px; padding: 8px 12px; font: 12px/1.4 system-ui; box-shadow: 0 6px 18px #00000066; }
+
+/* 21 Dec: the Variables and Data modal - 516 px, three tabs, a two-column table with NO column headers (their panel's
+   apparent header is an 8px spacer band), 32px row minimum, and two controls that stay hidden until the row is hovered. */
+.v70-overlay { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #00000066; }
+.v70-modal { position: relative; width: 516px; max-height: 70vh; display: flex; flex-direction: column; background: var(--bg-panel2); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 32px #00000080; overflow: hidden; }
+.v70-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.v70-tabs { display: flex; gap: 4px; flex: 1; }
+.v70-tab { background: none; border: none; color: var(--text-dim); font-size: 12px; padding: 6px 10px; border-radius: 7px; cursor: pointer; }
+.v70-tab.on { background: #ffffff14; color: var(--text); }
+.v70-close { background: none; border: none; color: var(--text-dim); font-size: 16px; cursor: pointer; padding: 2px 6px; }
+.v70-body { position: relative; overflow: auto; min-height: 220px; }
+.v70-empty { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 20px; }
+.v70-empty-icon { width: 28px; height: 28px; border-radius: 8px; background: #ffffff1f; }
+.v70-empty-title { margin: 0; font-size: 13px; font-weight: 600; }
+.v70-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.v70-type { display: flex; align-items: center; justify-content: center; height: 34px; background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 12px; cursor: pointer; }
+.v70-type:hover { background: #ffffff10; }
+.v70-table { display: flex; flex-direction: column; padding: 8px 10px; gap: 2px; }
+.v70-row { display: grid; grid-template-columns: 50% 50%; min-height: 32px; align-items: center; border-radius: 6px; }
+.v70-row:hover { background: #ffffff0d; }
+.v70-cell { display: flex; align-items: center; gap: 6px; padding: 0 6px; min-width: 0; }
+.v70-typeicon { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 5px; background: #ffffff14; font-size: 10px; color: var(--text-dim); cursor: grab; }
+.v70-name { font-size: 12px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v70-value { flex: 1; min-width: 0; }
+.v70-input { width: 100%; background: #ffffff0d; border: 1px solid transparent; border-radius: 6px; color: var(--text); font-size: 12px; padding: 4px 6px; }
+.v70-input:focus { border-color: #ffffff40; outline: none; }
+.v70-switch { background: #ffffff0d; border: 1px solid transparent; border-radius: 6px; color: var(--text-dim); font-size: 11px; padding: 3px 8px; cursor: pointer; }
+.v70-switch.on { color: var(--text); background: #ffffff1f; }
+.v70-hover-btn { opacity: 0; background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 12px; padding: 0 4px; }
+.v70-row:hover .v70-hover-btn, .v70-hover-btn.on { opacity: 1; }
+.v70-plus { position: sticky; bottom: 8px; float: right; margin: 8px; width: 24px; height: 24px; border-radius: 7px; background: #ffffff14; border: none; color: var(--text); cursor: pointer; }
+.v70-add-menu { position: fixed; z-index: 95; width: 200px; background: var(--bg-panel2); border: 1px solid var(--border); border-radius: 9px; padding: 6px; display: flex; flex-direction: column; box-shadow: 0 8px 24px #00000080; }
+.v70-add-group { font-size: 10px; color: var(--text-dim); padding: 6px 8px 2px; text-transform: uppercase; letter-spacing: .04em; }
+.v70-add-row { background: none; border: none; color: var(--text); text-align: start; padding: 6px 8px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+.v70-add-row:hover:not(:disabled) { background: #ffffff14; }
+.v70-add-row:disabled { opacity: .45; cursor: default; }
+.v70-note { padding: 24px; margin: 0; color: var(--text-dim); font-size: 12px; }
+
+.v70-chip { background: #ffffff1f; border: 1px solid #ffffff26; border-radius: 999px; color: var(--text); font-size: 11px; padding: 3px 9px; cursor: default; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v70-chip.broken { border-color: #ff6b6b88; color: #ff9b9b; }
+.v70-chip-collapse { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 11px; padding: 0 2px; }
+.v70-dot { background: none; border: none; color: #ffffff33; cursor: pointer; font-size: 8px; padding: 0 3px; }
+.v70-row:hover .v70-dot { color: #ffffff99; }
