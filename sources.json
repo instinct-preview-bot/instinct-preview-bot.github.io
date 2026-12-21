@@ -1,5 +1,13 @@
 [
  {
+  "startup": "c72beeddc2",
+  "commit": "532be0f97ada707422f529bef31aa428dee7f38d",
+  "commit7": "532be0f",
+  "file": "source-c72beeddc2-532be0f.tar.gz",
+  "bytes": 10682066,
+  "at": "2026-12-21T06:14:08.439Z"
+ },
+ {
   "startup": "3087a68ebe",
   "commit": "5223af384d01d628bee943d71ad9fee5c35e174a",
   "commit7": "5223af3",
