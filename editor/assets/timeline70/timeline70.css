@@ -11,7 +11,7 @@
   --top-bar-height: 52px;
   --inspector-width: 266px;
   --timeline-list-width: 230px;
-  --tracks-height: 24px;
+  --tracks-height: 28px; /* 21 Dec: their row is 28px (rows are 28 with 2 rows of overscan); ours was 24 */
   --space-layers-tracks: 24px;
   --size-2: 12px;
   z-index: 8;
@@ -122,7 +122,7 @@
 
 /* rows (their O0IZ5G_) */
 .tlx-tracksWrapper { color: #000; margin: 0 0 0 var(--space-layers-tracks); width: calc(100% - var(--space-layers-tracks)); padding-bottom: 56px; padding-left: 0; list-style: none; position: relative; }
-.tlx-trackItemOuter { width: calc(100% - var(--space-layers-tracks)); background-color: #ffffff08; border-radius: 6px; position: absolute; left: 0; height: 24px; }
+.tlx-trackItemOuter { width: calc(100% - var(--space-layers-tracks)); background-color: #ffffff08; border-radius: 6px; position: absolute; left: 0; height: 28px; }
 .tlx-trackItem { height: var(--tracks-height); border-radius: 6px; background-color: #ffffff14; color: #fff; touch-action: none; margin-bottom: 4px; position: relative; left: -5.5px; cursor: grab; }
 .tlx-trackItem:hover { background-color: #ffffff1f; }
 .tlx-trackItem.tlx-isObjectSelected { background-color: #143d66; }
@@ -133,7 +133,7 @@
 .tlx-trackItem:hover .tlx-trackItemHandle::before { background-color: #fff; }
 .tlx-trackItemHandleLeft { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
 .tlx-trackItemHandleRight { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
-.tlx-trackItemKeyframes { height: 24px; margin-bottom: 4px; position: relative; }
+.tlx-trackItemKeyframes { height: 28px; margin-bottom: 4px; position: relative; }
 .tlx-markers { width: 100%; height: var(--tracks-height); pointer-events: none; --key: color-mix(in srgb, white 40%, #1a1a1a); --segment: #ffffff0d; display: block; overflow: visible; }
 .tlx-markers.tlx-isObjectSelected { --key: #287acc; --segment: #143d66; }
 .tlx-markers [data-marker="key"] { pointer-events: stroke; }
