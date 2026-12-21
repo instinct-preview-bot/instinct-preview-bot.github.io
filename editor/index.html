@@ -76,9 +76,9 @@ fetch('./version.json?_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:und
    el.querySelector('button').addEventListener('click',function(){location.reload()});
    document.body.appendChild(el)}
   if(tries<40)setTimeout(tick,1000)}
- setTimeout(tick,1000)})()})()</script>  <meta name="build" content="e7ecaa6305 b298b58a">
+ setTimeout(tick,1000)})()})()</script>  <meta name="build" content="e7ecaa6305 3f06f916">
 <link rel="stylesheet" href="./offline665/status.css?v=e7ecaa6305"></head>
-<script>window.__build={"startup":"e7ecaa6305","commit":"b298b58a"}</script>
+<script>window.__build={"startup":"e7ecaa6305","commit":"3f06f916"}</script>
 <body>
 <!-- 21 Dec: THE SHELL USED TO LOOK LIKE A FINISHED EDITOR WITH NOTHING IN IT. A cold boot measured 34 s with no visible
      progress, and the static chrome differs from the booted editor's (this markup carried a Render chip the editor removes
@@ -183,7 +183,11 @@ function go(u,retried){var el=document.createElement('script');el.type='module';
 fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   var v=j&&j.startup;
   if(v&&v!==H){var k='svboot'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v);return}
-   fail('This page is not the published build. Close this tab and open the editor again.');return}
+   /* 21 Dec, corrected: a guard must not refuse to work. This branch used to show a red banner telling the person to close
+      the tab, and it fires whenever a deploy lands while a tab is open - the run that found it saw it live between two
+      builds, with the viewport empty and every panel blank. If the reload already happened this session, boot the build this
+      page carries: its own assets are on disk and a mixed set is not created by running the page's own startup. */
+   go(s,false);return}
   go(s,false)}).catch(function(){go(s,false)})})()</script>
 <script defer src="./offline665/entry.js"></script></body>
 </html>
