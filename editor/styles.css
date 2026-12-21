@@ -234,13 +234,26 @@ body[data-editor-tab="render"] #work { grid-template-columns: 320px 1fr 260px; }
 .ctxmenu button:hover { background: var(--row-hover); }
 
 body.ui-hidden #left, body.ui-hidden #right, body.ui-hidden #timeline { display: none; }
-#codepanel { position: absolute; top: 8px; right: 8px; bottom: 8px; width: 380px; z-index: 25; display: flex; flex-direction: column; background: var(--bg-panel2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+/* 21 Dec: THEIR CODE TAB TAKES THE VIEWPORT'S SPACE, NOT A CARD BESIDE IT. Measured on their editor: the object list
+   on the left and the inspector on the right stay exactly as they are and the tab fills what is between them, with no
+   border, no radius and no gutter. Ours was a 380px card floating over the stage, which is a different surface. */
+#codepanel { position: absolute; inset: 0; z-index: 25; display: flex; flex-direction: column; background: var(--stage-bg); }
 #codepanel[hidden] { display: none; }
-.cp-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--border); }
-.cp-bar span { flex: 1; font-weight: 600; }
-#code-editor { flex: 1; background: #14171d; color: var(--text); border: none; outline: none; resize: none; padding: 10px; font: 12px/1.5 ui-monospace, monospace; }
-#code-output { max-height: 90px; overflow: auto; margin: 0; padding: 8px 10px; border-top: 1px solid var(--border); font: 11px ui-monospace, monospace; white-space: pre-wrap; }
-#code-output.ok { color: #3ecf6e; } #code-output.err { color: #ff6b6b; }
+.cp-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; }
+.cp-empty-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.cp-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 460px; }
+.cp-pill { background: var(--bg-panel2); border: 1px solid var(--border); color: var(--text-dim); border-radius: 999px; padding: 7px 12px; font-size: 12px; cursor: pointer; }
+.cp-pill:hover { color: var(--text); border-color: #ffffff2e; }
+.cp-new { background: #0b0d12; color: #fff; border: 1px solid #ffffff1f; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.cp-new:hover { background: #151922; }
+.cp-strip { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 10px; border-bottom: 1px solid var(--border); background: var(--bg-panel2); }
+.cp-file { background: none; border: none; color: var(--text); font-size: 12px; padding: 4px 6px; border-radius: 6px; }
+.cp-file.on { background: #ffffff14; }
+.cp-state { flex: 1; font-size: 11px; color: var(--text-dim); }
+.cp-icon { width: 22px; height: 22px; display: grid; place-items: center; background: none; border: none; border-radius: 6px; color: var(--text-dim); cursor: pointer; }
+.cp-icon:hover { background: #ffffff14; color: var(--text); }
+.cp-icon.confirm { color: #ff6b6b; }
+.cp-editor { flex: 1; background: #14171d; color: var(--text); border: none; outline: none; resize: none; padding: 12px; font: 12px/1.6 ui-monospace, monospace; tab-size: 2; }
 
 body.left-hidden #work { grid-template-columns: 0 minmax(0,1fr) 242px; }
 body.left-hidden[data-editor-tab="render"] #work { grid-template-columns: 0 1fr 260px; }
