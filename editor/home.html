@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" dir="ltr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editor | Template library</title><link rel="stylesheet" href="./home699.css?v=215430fd5f"><script>(function(){var h='215430fd5f';try{console.info('[build '+h+'] the live page is the last boundary')}catch(e){}
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editor | Template library</title><link rel="stylesheet" href="./home699.css?v=8b76711272"><script>(function(){var h='8b76711272';try{console.info('[build '+h+'] the live page is the last boundary')}catch(e){}
 /* Version check, bounded and off the boot path. It used to navigate the page with location.replace() whenever the
    served stamp differed from the baked hash - and index.html and version.json have separate cache lifetimes, so
    right after a deploy a browser could hold the new html with an old stamp and replace itself mid-boot. The
@@ -32,8 +32,20 @@ fetch('./version.json?_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:und
      which is the case a person actually has to act on. */
   /* A document that is still loading is work in progress, not a stalled page: while the import marker is set the
      watchdog neither navigates nor shows the alarm. A dead boot with nothing staged is unaffected. */
-  if(sessionStorage.getItem('importInFlight638')){if(tries<400)setTimeout(tick,1000);return}
-  if(tries>12&&!el&&!sessionStorage.getItem('bootretry')){sessionStorage.setItem('bootretry','1');location.replace(location.pathname+location.search+(location.search?'&':'?')+'r='+Date.now());return}
+  /* 21 Dec: the marker carries a timestamp (documentOpen.js) but was read as a bare flag. A boot that died between
+     setting it and clearing it (app.js, recovery.js) left it set for the rest of the session, and this branch then
+     held the watchdog silent for 400 ticks: a drawn shell, nothing in it, and no alarm. Stale after 60 s is not work
+     in progress. */
+  var imp=Number(sessionStorage.getItem('importInFlight638')||0);
+  if(imp&&Date.now()-imp<60000){if(tries<400)setTimeout(tick,1000);return}
+  if(imp){try{sessionStorage.removeItem('importInFlight638')}catch(e){}}
+  /* 21 Dec: the silent retry reloaded the same document, so a mixed set (stale html, new build published) came back
+     identical and stalled again - the retry could not fix the case it exists for. Ask version.json for the published
+     build and retry onto that; fall back to the cache-busted same-URL retry if that fetch fails. */
+  if(tries>12&&!el&&!sessionStorage.getItem('bootretry')){sessionStorage.setItem('bootretry','1');
+   fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var v=j&&j.startup;location.replace(location.pathname+'?v='+(v||'')+'&r='+Date.now())
+   }).catch(function(){location.replace(location.pathname+location.search+(location.search?'&':'?')+'r='+Date.now())});return}
   if(tries>12&&!el){el=document.createElement('div');el.setAttribute('role','alert');
    el.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;background:#3a1d1d;color:#fff;border:1px solid #6b2b2b;border-radius:8px;padding:10px 14px;font:13px system-ui,sans-serif;display:flex;gap:10px;align-items:center';
    el.innerHTML='<span>The editor did not start.</span><button type="button" style="background:#6b2b2b;color:#fff;border:0;border-radius:6px;padding:4px 10px;cursor:pointer">Reload</button>';
@@ -54,4 +66,4 @@ fetch('./version.json?_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:und
   <script type="importmap">
 { "imports": { "msgpackr": "../../node_modules/msgpackr/index.js", "three": "../../node_modules/three/build/three.module.js", "three/webgpu": "../../node_modules/three/build/three.webgpu.js", "three/tsl": "../../node_modules/three/build/three.tsl.js", "three/addons/": "../../node_modules/three/examples/jsm/", "three/examples/jsm/": "../../node_modules/three/examples/jsm/", "three-mesh-bvh": "../../node_modules/three-mesh-bvh/build/index.module.js", "webm-muxer": "../../node_modules/webm-muxer/build/webm-muxer.mjs", "fflate": "../../node_modules/fflate/esm/browser.js", "opentype.js": "../../node_modules/opentype.js/dist/opentype.module.js", "@dimforge/rapier3d-compat": "../../node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs" } }
 </script>
-  <script type="module" src="./assets/home699.215430fd5f.js"></script></body></html>
+  <script type="module" src="./assets/home699.8b76711272.js"></script></body></html>
