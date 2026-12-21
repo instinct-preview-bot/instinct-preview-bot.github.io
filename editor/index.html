@@ -7,24 +7,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="./styles.css?v=30c771429a">
-<link rel="stylesheet" href="./inspector70/inspector.css?v=30c771429a">
-<link rel="stylesheet" href="./inspector70/rowsShape.css?v=30c771429a">
-<link rel="stylesheet" href="./inspector70/panelChrome.css?v=30c771429a">
-<link rel="stylesheet" href="./image70/image70.css?v=30c771429a">
-<link rel="stylesheet" href="./assets70/assets70.css?v=30c771429a">
-<link rel="stylesheet" href="./video70/video70.css?v=30c771429a">
-<link id="toolbar70-css" rel="stylesheet" href="./toolbar70/toolbar70.css?v=30c771429a">
-<link id="comment70-css" rel="stylesheet" href="./comment/comment70.css?v=30c771429a">
+<link rel="stylesheet" href="./styles.css?v=b21da9904e">
+<link rel="stylesheet" href="./inspector70/inspector.css?v=b21da9904e">
+<link rel="stylesheet" href="./inspector70/rowsShape.css?v=b21da9904e">
+<link rel="stylesheet" href="./inspector70/panelChrome.css?v=b21da9904e">
+<link rel="stylesheet" href="./image70/image70.css?v=b21da9904e">
+<link rel="stylesheet" href="./assets70/assets70.css?v=b21da9904e">
+<link rel="stylesheet" href="./video70/video70.css?v=b21da9904e">
+<link id="toolbar70-css" rel="stylesheet" href="./toolbar70/toolbar70.css?v=b21da9904e">
+<link id="comment70-css" rel="stylesheet" href="./comment/comment70.css?v=b21da9904e">
 <!-- 15 Dec: IMAGEREF136 on for this build. An imported document stores each image's bytes once at scene level and
      references them by id, instead of copying them into every layer (e93: 153.08 MiB -> 1.33 MiB on the same ten nodes
      and six meshes). The registry resolves three images and the matcap id resolves 992,623 bytes; the pixels and the
      reopen are what this build proves. Flip this one line back to false to publish with the store off. -->
 <script>globalThis.__IMAGEREF136 = true</script>
-  <link rel="stylesheet" href="./integration71/integration71.css?v=30c771429a">
-  <link rel="stylesheet" href="./render70/colorPopover70.css?v=30c771429a">
-  <link rel="stylesheet" data-timeline70="1" href="./timeline70/timeline70.css?v=30c771429a">
-<script>(function(){var h='30c771429a';try{console.info('[build '+h+'] the live page is the last boundary')}catch(e){}
+  <link rel="stylesheet" href="./integration71/integration71.css?v=b21da9904e">
+  <link rel="stylesheet" href="./render70/colorPopover70.css?v=b21da9904e">
+  <link rel="stylesheet" data-timeline70="1" href="./timeline70/timeline70.css?v=b21da9904e">
+<script>(function(){var h='b21da9904e';try{console.info('[build '+h+'] the live page is the last boundary')}catch(e){}
 /* Version check, bounded and off the boot path. It used to navigate the page with location.replace() whenever the
    served stamp differed from the baked hash - and index.html and version.json have separate cache lifetimes, so
    right after a deploy a browser could hold the new html with an old stamp and replace itself mid-boot. The
@@ -76,9 +76,9 @@ fetch('./version.json?_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:und
    el.querySelector('button').addEventListener('click',function(){location.reload()});
    document.body.appendChild(el)}
   if(tries<40)setTimeout(tick,1000)}
- setTimeout(tick,1000)})()})()</script>  <meta name="build" content="30c771429a 66ff2a22">
-<link rel="stylesheet" href="./offline665/status.css?v=30c771429a"></head>
-<script>window.__build={"startup":"30c771429a","commit":"66ff2a22"}</script>
+ setTimeout(tick,1000)})()})()</script>  <meta name="build" content="b21da9904e 5afb497c">
+<link rel="stylesheet" href="./offline665/status.css?v=b21da9904e"></head>
+<script>window.__build={"startup":"b21da9904e","commit":"5afb497c"}</script>
 <body>
 <!-- 21 Dec: THE SHELL USED TO LOOK LIKE A FINISHED EDITOR WITH NOTHING IN IT. A cold boot measured 34 s with no visible
      progress, and the static chrome differs from the booted editor's (this markup carried a Render chip the editor removes
@@ -167,7 +167,7 @@ setTimeout(tick,250)})()
   <div id="timeline" hidden class="t70-hidden"></div>
 </div>
 <span id="selinfo" hidden></span>
-<script type="module">(function(){var s='./assets/startup.30c771429a.js',H="30c771429a";
+<script type="module">(function(){var s='./assets/startup.b21da9904e.js',H="b21da9904e";
 /* A mixed set is never booted. This page is stamped H; if version.json names another build, this document's html and
    the published build disagree, and importing that build's startup here loads its chunks into a page whose own markup
    is older - or 404s, and the old onerror chain ended with a drawn shell and no message. Now: reload once per session
