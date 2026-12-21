@@ -5238,7 +5238,14 @@ void main(){
     }
   }
   if (uFresOn > 0.5) {                                    // fresnel: their emitted law, coverage gate (not a tint)
-    float fd = dot(normalize(v), n);                      // vWorldViewDir . vWNormal
+    // 21 Dec: THE VIEW VECTOR POINTS THE OTHER WAY IN THEIR LAW, and getting it backwards turned every imported
+    // project white. Measured on their own exported probe (instinct_parameter_probe-0ec20388, schema 139): the fresnel
+    // layer carries colour #ffffff, bias .1, scale .6, intensity 2, FACTOR 1, alpha 1. With the dot below POSITIVE the
+    // mask saturates everywhere - |1 + fd| is 1..2 over the whole surface, so ff clamps to 1 and the object renders
+    // 255,255,255 (sampled through gl.readPixels at the sphere's centre). Negating it gives |1 - fd|, which is 0 where
+    // the surface faces the camera and 1 at the silhouette: the sphere renders its own #e8503a with a white rim, which
+    // is what their editor shows. Same record, same shader, one sign.
+    float fd = -dot(normalize(v), n);                     // vWNormal . vWorldViewDir, view direction camera -> surface
     float ff = uFresBias + uFresScale * pow(abs(uFresFactor + fd), uFresIntensity);
     float lalpha = clamp(ff, 0.0, 1.0) * uFresAlpha;      // mask is the literal 1.0 in their call
     float calpha = lalpha / clamp(lalpha + 1.0, 0.00001, 1.0);  // over-composite against an opaque colour layer
