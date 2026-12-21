@@ -115,3 +115,15 @@
    and each control keeps its own disabled opacity. The reason is on the header and on every row's title. */
 .inspector70 .rsec.rsec-unbuilt > header > span:first-child { opacity: .55; }
 .inspector70 .rsec.rsec-unbuilt > header { cursor: pointer; }
+
+/* 21 Dec: rsec-toggle HAD NO RULE AT ALL. Measured live: BUTTON.rsec-toggle 67x22 with border 2px OUTSET rgb(255,255,255),
+   background rgb(107,107,107), radius 0, font-size 13.3333px and appearance AUTO - the classic UA button face. It ignored the
+   theme, which is why it looked like a theme bug and survived a theme switch. Their collapsible header is a 205x16 row: no
+   border, no background, no radius, label 11px weight 500 at 70% white, caret a small chevron at the right edge. */
+.inspector70 .rsec > header .rsec-toggle { appearance: none; -webkit-appearance: none; display: flex; align-items: center;
+  gap: 4px; flex: 1 1 auto; min-width: 0; height: 16px; margin: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: var(--text-dim, rgba(255,255,255,.7)); font: 500 11px/16px InspectorSpline70, system-ui, sans-serif;
+  text-align: left; cursor: auto; }
+.inspector70 .rsec > header .rsec-toggle > span[aria-hidden] { margin-left: auto; width: 16px; height: 16px; flex: none;
+  display: flex; align-items: center; justify-content: center; color: #888; font-size: 10px; line-height: 1; }
+.inspector70 .rsec > header .rsec-toggle:focus-visible { outline: none; box-shadow: inset 0 0 0 1px #54b8fb; }
