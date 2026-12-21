@@ -586,3 +586,9 @@ body.right-hidden #topbar > .right { min-width: 307px; }
 .v70-chip-collapse { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 11px; padding: 0 2px; }
 .v70-dot { background: none; border: none; color: #ffffff33; cursor: pointer; font-size: 8px; padding: 0 3px; }
 .v70-row:hover .v70-dot { color: #ffffff99; }
+/* 21 Dec: the boot overlay. It exists so a slow cold boot reads as loading instead of as a dead editor: fixed, out of the
+   way, never in front of a click, and removed by its own script the moment window.__app exists. */
+#bootload{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9998;pointer-events:none;
+  display:flex;gap:8px;align-items:center;background:#262626;color:#e6e6e6;border:1px solid #3a3a3a;border-radius:8px;
+  padding:8px 14px;font:13px system-ui,-apple-system,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#bootload-sec{color:#9a9a9a;font-variant-numeric:tabular-nums}
