@@ -1,5 +1,13 @@
 [
  {
+  "startup": "f908d1632b",
+  "commit": "302afcdd46809c443156d5032ce7602817c19baf",
+  "commit7": "302afcd",
+  "file": "source-f908d1632b-302afcd.tar.gz",
+  "bytes": 10702111,
+  "at": "2026-12-21T09:17:56.229Z"
+ },
+ {
   "startup": "f83b87c91e",
   "commit": "7164a5cccf397a5fed8cb4acde40718ab1dd8f61",
   "commit7": "7164a5c",
