@@ -1,5 +1,13 @@
 [
  {
+  "startup": "1245cf90a5",
+  "commit": "a22654fd04cdd363286ed4a7b06f52939a73dff5",
+  "commit7": "a22654f",
+  "file": "source-1245cf90a5-a22654f.tar.gz",
+  "bytes": 10734571,
+  "at": "2026-12-21T14:17:30.455Z"
+ },
+ {
   "startup": "b23b62053b",
   "commit": "8e9a243ffc2d2dd341038eed8b06bddc0580020b",
   "commit7": "8e9a243",
