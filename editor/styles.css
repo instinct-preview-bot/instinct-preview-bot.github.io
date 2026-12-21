@@ -13,11 +13,14 @@
   --sp-label-group: #fff9; --sp-accent: #fff3; --sp-accent-text: #fff;
   --sp-separator: #ffffff0d; --sp-border: #ffffff0d; --sp-border-strong: #ffffff14;
   --sp-sidebar-edge: #ffffff0f; --sp-panel-shadow: #0000001a;
-  --sp-menu-bg: #252525; --sp-menu-hover: #303030f2;
+  --sp-menu-bg: #1e1e1e; --sp-menu-hover: #303030f2;
   --sp-input-bg: #ffffff0d; --sp-input-hover: #ffffff17; --sp-thumb: #505050;
   --sp-root-bg: #232323;
-  /* their editor surround: 6px checker of #333333/#3e3e3e behind a transparent scene, #1e1e1e shell, #262626 inspector */
-  --shell-bg: #1e1e1e; --inspector-bg: #262626; --checker-a: #333333; --checker-b: #3e3e3e; --stage-bg: #1e1e1e;
+  /* their editor surround: 6px checker of #333333/#3e3e3e behind a transparent scene, #1e1e1e shell.
+     21 Dec: THE INSPECTOR IS #1E1E1E TOO, NOT #262626. Their editor is FLAT - one surface edge to edge, with a 1px #292929
+     hairline as the only separation - and an elevated panel is our invention, not their look. Measured on the live build
+     before this change: inspector rgb(37,37,37) = #252525 with its group header at rgb(38,38,38), against their flat #1E1E1E. */
+  --shell-bg: #1e1e1e; --inspector-bg: #1e1e1e; --checker-a: #333333; --checker-b: #3e3e3e; --stage-bg: #1e1e1e;
   /* our semantic names, mapped onto their steps so the whole shell follows one ladder */
   --bg-panel: var(--sp-menu-bg); --bg-panel2: var(--sp-root-bg); --bg-input: var(--sp-input-bg); --border: var(--sp-border-strong);
   --text: var(--sp-text-primary); --text-dim: var(--sp-text-tertiary); --accent: var(--sp-accent-text);
