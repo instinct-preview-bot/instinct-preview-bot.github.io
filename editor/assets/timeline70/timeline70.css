@@ -171,3 +171,9 @@
 
 /* their curves sheet keeps the same ruler; the curve body itself is a separate surface */
 .tlx-curves { display: block; }
+
+/* 21 Dec: the Active Camera row sits above the track sheet, so its three controls take real pointer input. Measured
+   before this: a coordinate click on the row's buttons reached nothing while a direct .click() worked - the row was
+   drawing under the sheet layer. */
+.tlx-cameraRow { z-index: 4; }
+.tlx-cameraRow .tlx-trackItem, .tlx-cameraRow button { pointer-events: auto; position: relative; z-index: 5; }
