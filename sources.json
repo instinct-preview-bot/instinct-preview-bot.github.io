@@ -1,5 +1,13 @@
 [
  {
+  "startup": "058532608e",
+  "commit": "c06e5cf1cc64ec83af4902f24410ac0b783164ef",
+  "commit7": "c06e5cf",
+  "file": "source-058532608e-c06e5cf.tar.gz",
+  "bytes": 10700507,
+  "at": "2026-12-21T07:59:32.687Z"
+ },
+ {
   "startup": "0602d7f557",
   "commit": "e3d3df71d5e852f763301ea07c70c7f5ae3c7730",
   "commit7": "e3d3df7",
