@@ -196,9 +196,9 @@ body[data-editor-tab="render"] #work { grid-template-columns: 320px 1fr 260px; }
 .rsec .body { padding: 2px 12px 12px; }
 .insp-title { font-weight: 600; padding: 10px 12px 4px; }
 .insp-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; color: var(--text-dim); font-size: 12.5px; }
-.insp-row input[type=number] { width: 74px; background: var(--bg-input); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 7px; font-size: 12.5px; }
+.insp-row input[type=number] { width: 74px; background: var(--bg-input); color: var(--text); border: 0; border-radius: 6px; padding: 4px 7px; font-size: 12.5px; } /* 21 Dec: their fields have NO border - rgba(255,255,255,0.05) fill, radius 6, nothing else */
 .insp-row input[type=range] { width: 130px; accent-color: var(--accent); }
-.insp-row input[type=color] { width: 40px; height: 24px; border: 1px solid var(--border); border-radius: 6px; background: none; padding: 0; }
+.insp-row input[type=color] { width: 40px; height: 24px; border: 0; border-radius: 6px; background: none; padding: 0; }
 .xyz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px 0; }
 .xyz label { display: flex; align-items: center; gap: 4px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; font-size: 11px; color: var(--text-dim); }
 .xyz input { width: 100%; background: none; border: none; color: var(--text); font-size: 12.5px; outline: none; }
@@ -298,7 +298,7 @@ body.right-hidden #stage { margin-inline-end: 16px; }
 /* 15 Dec: their zoom chip is 47 wide and their right group ends 12 px before the inspector column; ours was 45 and ended
    16 px short, which put Export on 1354 against their 1358. Measured after: zoom 1141..1188, Export ends 1358. */
 #topbar #zoom-btn { width: 44px; min-width: 44px; }
-#topbar .cam-select { height: 24px; min-width: 173px; max-width: 173px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text); font-size: 12px; padding: 0 6px; }
+#topbar .cam-select { height: 24px; min-width: 173px; max-width: 173px; border-radius: 6px; border: 0; background: var(--bg-input); color: var(--text); font-size: 12px; padding: 0 6px; }
 /* their inspector header row: hide button first, camera select filling the rest of the row */
 /* their header at 1500: panel 1258..1500, hide toggle 28 at 1279 (21 of padding), 8 gap, camera chip 173 at 1315..1488, 12 to the edge */
 #right .ins-head { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px 0 21px; border-bottom: 1px solid var(--border); }

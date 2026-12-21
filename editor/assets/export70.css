@@ -155,7 +155,7 @@
 .x70-sectgap{height:33px}
 .x70-secttoggle{width:32px;height:16px;border:0;border-radius:20px;background:rgba(255,255,255,.08);position:relative;cursor:pointer;padding:0}
 .x70-secttoggle::after{content:'';position:absolute;left:0;top:0;width:16px;height:16px;border-radius:2000px;background:rgba(255,255,255,.12)}
-.x70-secttoggle[aria-pressed="true"]{background:#2589ff}
+.x70-secttoggle[aria-pressed="true"]{background:rgba(255,255,255,0.2)} /* 21 Dec: #2589FF is THEIR "on" pill and nothing else in their editor is blue; a blue section toggle was ours alone */
 .x70-secttoggle[aria-pressed="true"]::after{left:16px;background:#fff}
 .x70-sliderrow{display:flex;align-items:center;gap:4px;width:185px}
 .x70-slidernum{width:44px;height:24px;background:rgba(255,255,255,.05);border:0;border-radius:6px;color:rgba(255,255,255,.7);font-size:11px;padding:0 8px;box-sizing:border-box}
