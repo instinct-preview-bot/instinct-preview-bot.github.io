@@ -592,3 +592,7 @@ body.right-hidden #topbar > .right { min-width: 307px; }
   display:flex;gap:8px;align-items:center;background:#262626;color:#e6e6e6;border:1px solid #3a3a3a;border-radius:8px;
   padding:8px 14px;font:13px system-ui,-apple-system,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #bootload-sec{color:#9a9a9a;font-variant-numeric:tabular-nums}
+/* 21 Dec: NO MODE CHIPS UNTIL THE APP BUILDS ITS OWN. The static set is not the editor's set - it carried a Render chip the
+   editor removes when the account cannot render - and a load that shows the wrong set reads as a panel regression. The
+   markup stays (the app mounts into it), but it is invisible until modeTabs70 runs. */
+#mode-seg{visibility:hidden}
